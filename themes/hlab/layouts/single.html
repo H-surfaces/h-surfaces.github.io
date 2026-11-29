@@ -1,0 +1,6 @@
+{{ define "main" }}
+<article class="entry">
+  {{ partial "page-head.html" (dict "title" .Title "lead" .Params.summary) }}
+  <div class="wrap narrow"><div class="prose">{{ .Content }}</div></div>
+</article>
+{{ end }}

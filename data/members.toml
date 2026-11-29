@@ -1,0 +1,95 @@
+# Group members shown on the home page (in this order).
+#
+# Available fields:
+#   name, role, institution, photo (path inside static/), bio (short text, markdown allowed),
+#   url (personal website), email, orcid, mrauthid (MathSciNet), zbmathid, arxiv, gscholar,
+#   researchgate, linkedin, twitter, mastodon ("@user@instance"), bluesky (handle, e.g. "name.bsky.social")
+# If "photo" is empty, an avatar with the initials is shown.
+
+[[member]]
+  name        = "José M. Manzano"
+  role        = "Principal investigator"
+  institution = "University of Jaén"
+  url         = "https://www4.ujaen.es/~jmprego/"
+  photo       = "img/people/jmmanzano.jpg"
+  bio         = ""
+  mrauthid    = "944440"
+  zbmathid    = "manzano.jose-maria"
+  orcid       = "0000-0003-3913-5984"
+  arxiv       = "manzano_j_1"
+  gscholar    = "mEmQ6IQAAAAJ"
+
+[[member]]
+  name        = "Francisco Torralbo"
+  role        = "Principal investigator"
+  institution = "University of Granada"
+  url         = "https://www.ugr.es/~ftorralbo/"
+  photo       = "img/people/ftorralbo.jpg"
+  bio         = ""
+  mrauthid    = "874912"
+  zbmathid    = "torralbo.francisco"
+  orcid       = "0000-0001-7799-7919"
+  arxiv       = "torralbo_f_1"
+  gscholar    = "R1oJj1YAAAAJ"
+  mastodon    = "@torralbofco@mathstodon.xyz"
+
+[[member]]
+  name        = "Ildefonso Castro"
+  role        = "Team member"
+  institution = "University of Jaén"
+  url         = "http://www4.ujaen.es/~icastro/"
+  photo       = "img/people/ildefonso.jpg"
+  bio         = ""
+  mrauthid    = "343059"
+  zbmathid    = "castro.ildefonso"
+  orcid       = "0000-0003-3853-4967"
+  gscholar    = "Bn5mubIAAAAJ"
+
+[[member]]
+  name        = "Jesús Castro-Infantes"
+  role        = "Team member"
+  institution = "Universidad Politécnica de Madrid"
+  photo       = "img/people/j-castro-infantes.jpg"
+  bio         = ""
+  orcid       = "0000-0003-1893-4453"
+
+[[member]]
+  name        = "Barbara Nelli"
+  role        = "External collaborator"
+  institution = "University of L’Aquila"
+  url         = "http://people.disim.univaq.it/~nelli/Barbara_Nelli/Barbara_Nelli.html"
+  photo       = "img/people/barbaraNelli.png"
+  bio         = ""
+  gscholar    = "XoaYqfwAAAAJ"
+  orcid       = "0000-0002-0879-8390"
+
+[[member]]
+  name        = "José S. Santiago Villanueva"
+  role        = "External collaborator"
+  institution = "University of Jaén"
+  url         = "https://www.ujaen.es/departamentos/matema/contactos/santiago-villanueva-jose-santiago"
+  photo       = "img/people/jsantiago2.jpg"
+  bio         = ""
+
+[[member]]
+  name        = "Andrea del Prete"
+  role        = "External collaborator"
+  institution = "University of Jaén"
+  photo       = "img/people/adelprete.jpeg"
+  bio         = ""
+  orcid       = "0009-0007-2490-5380"
+
+[[member]]
+  name        = "Benoît Daniel"
+  role        = "External collaborator"
+  institution = "University of Lorraine"
+  url         = "https://iecl.univ-lorraine.fr/membre-iecl/daniel-benoit/"
+  photo       = ""
+  bio         = ""
+
+[[member]]
+  name        = "Paula Carretero Hermoso"
+  role        = "External collaborator"
+  institution = "University of Jaén"
+  photo       = ""
+  bio         = ""

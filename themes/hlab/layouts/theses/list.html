@@ -1,0 +1,25 @@
+{{ define "main" }}
+{{ partial "page-head.html" (dict "eyebrow" "Training" "title" .Title "lead" .Content) }}
+<div class="wrap narrow">
+  {{- $all := hugo.Data.theses.thesis | default slice -}}
+  {{- $groups := slice (dict "k" "ongoing" "id" "ongoing" "t" "Ongoing theses" "sort" "startDate") (dict "k" "defended" "id" "defended" "t" "Defended theses" "sort" "defenseDate") -}}
+  {{ if $all }}
+  <nav class="toc-inline" aria-label="Thesis status">
+    {{ range $groups }}{{ $n := len (where $all "status" .k) }}{{ if $n }}<a href="#{{ .id }}">{{ .t }} <span class="count">{{ $n }}</span></a>{{ end }}{{ end }}
+  </nav>
+  {{ range $groups }}
+    {{ $g := . }}
+    {{ with where $all "status" $g.k }}
+    <section class="block" id="{{ $g.id }}">
+      <h2 class="block-title">{{ $g.t }} <span class="count">{{ len . }}</span></h2>
+      <ol class="thesis-list">
+        {{ range sort . $g.sort "desc" }}{{ partial "thesis-item.html" . }}{{ end }}
+      </ol>
+    </section>
+    {{ end }}
+  {{ end }}
+  {{ else }}
+  <p class="empty">No theses have been added yet.</p>
+  {{ end }}
+</div>
+{{ end }}

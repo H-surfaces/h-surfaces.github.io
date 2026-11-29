@@ -1,0 +1,15 @@
+<script>
+(function(){
+  var chips=document.querySelectorAll('.filters .chip');
+  chips.forEach(function(c){c.addEventListener('click',function(){
+    var f=c.dataset.filter;
+    chips.forEach(function(o){o.setAttribute('aria-pressed',o===c)});
+    document.querySelectorAll('[data-type]').forEach(function(el){
+      el.hidden = !(f==='all'||el.dataset.type===f);
+    });
+    document.querySelectorAll('.year-group').forEach(function(g){
+      g.hidden = !g.querySelector('[data-type]:not([hidden])');
+    });
+  })});
+})();
+</script>

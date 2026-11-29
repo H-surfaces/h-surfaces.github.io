@@ -1,0 +1,32 @@
+{{- /* Short plain-ish excerpt of a Markdown string that may contain $...$ math, as HTML.
+       Input: dict "text" "n" (approximate number of characters). Markdown links are reduced to their text and
+       the cut never falls inside a formula. */ -}}
+{{- $n := .n | default 200 -}}
+{{- $s := .text | default "" | string -}}
+{{- $s = replaceRE `\[([^\]]*)\]\([^)]*\)` "$1" $s -}}
+{{- $parts := split $s "$" -}}
+{{- if or (lt (len $parts) 3) (eq (mod (len $parts) 2) 0) -}}
+  {{- return (($s | markdownify | plainify | htmlUnescape | truncate $n) | htmlEscape | safeHTML) -}}
+{{- end -}}
+{{- $acc := "" -}}
+{{- $len := 0 -}}
+{{- $cut := false -}}
+{{- range $i, $p := $parts -}}
+  {{- if not $cut -}}
+    {{- if eq (mod $i 2) 0 -}}
+      {{- $room := sub $n $len -}}
+      {{- if gt (len $p) $room -}}
+        {{- $acc = print $acc (substr $p 0 (cond (gt $room 0) $room 0)) "…" -}}
+        {{- $cut = true -}}
+      {{- else -}}
+        {{- $acc = print $acc $p -}}{{- $len = add $len (len $p) -}}
+      {{- end -}}
+    {{- else -}}
+      {{- if gt (add $len 4) $n -}}{{ $acc = print $acc "…" }}{{ $cut = true }}
+      {{- else -}}{{ $acc = print $acc "$" $p "$" }}{{ $len = add $len 4 }}{{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- /* balanced? if the cut happened right after an opening "$" the count would be odd: guard */ -}}
+{{- if eq (mod (len (split $acc "$")) 2) 0 -}}{{ $acc = replaceRE `\$[^$]*$` "" $acc }}{{ end -}}
+{{- return (partial "md.html" $acc) -}}

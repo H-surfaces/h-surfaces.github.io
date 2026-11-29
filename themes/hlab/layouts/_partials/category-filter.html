@@ -1,0 +1,45 @@
+{{- /* Filters for card lists.
+       - Category: chips ".filters .chip[data-filter]" and items "[data-category]".
+       - Blog archive (optional): one year at a time. Links "[data-year-link]" ("all" or a year) and blocks ".year-group[data-year]".
+         The most recent year is shown by default; without JavaScript every year is shown.
+       Both filters combine: a year without posts in the chosen category is hidden, and if the selected year becomes empty the
+       most recent year that still has posts is selected. ".blog-block" sections are hidden when they have nothing to show. */ -}}
+<script>
+(function(){
+  var chips=[].slice.call(document.querySelectorAll('.filters .chip')),
+      items=[].slice.call(document.querySelectorAll('[data-category]')),
+      groups=[].slice.call(document.querySelectorAll('.year-group')),
+      tabs=[].slice.call(document.querySelectorAll('[data-year-link]')),
+      none=document.getElementById('no-items'),
+      state={cat:'all', year: groups.length? groups[0].dataset.year : 'all'};
+  function render(){
+    var any=false;
+    chips.forEach(function(c){c.setAttribute('aria-pressed',c.dataset.filter===state.cat)});
+    items.forEach(function(el){var show=(state.cat==='all'||el.dataset.category===state.cat); el.hidden=!show; if(show)any=true;});
+    var avail=groups.filter(function(g){return !!g.querySelector('[data-category]:not([hidden])')});
+    if(groups.length && state.year!=='all' && !avail.some(function(g){return g.dataset.year===state.year})) state.year=avail.length?avail[0].dataset.year:'all';
+    groups.forEach(function(g){ g.hidden=(avail.indexOf(g)<0)||(state.year!=='all'&&g.dataset.year!==state.year); });
+    tabs.forEach(function(t){
+      var y=t.dataset.yearLink, ok=(y==='all')? avail.length>0 : avail.some(function(g){return g.dataset.year===y});
+      t.hidden=!ok;
+      if(y===state.year) t.setAttribute('aria-current','true'); else t.removeAttribute('aria-current');
+    });
+    document.querySelectorAll('.blog-block').forEach(function(b){
+      b.hidden = b.querySelector('.year-group') ? avail.length===0 : !b.querySelector('[data-category]:not([hidden])');
+    });
+    if(none) none.hidden=any;
+  }
+  chips.forEach(function(c){c.addEventListener('click',function(){
+    state.cat=c.dataset.filter; render();
+    try{history.replaceState(null,'',state.cat==='all'?location.pathname:'#'+state.cat);}catch(e){}
+  })});
+  tabs.forEach(function(t){t.addEventListener('click',function(ev){
+    ev.preventDefault(); state.year=t.dataset.yearLink; render();
+    try{history.replaceState(null,'',state.year==='all'?'#archive':'#year-'+state.year);}catch(e){}
+  })});
+  var h=decodeURIComponent(location.hash.slice(1)), m=/^year-(\d{4})$/.exec(h);
+  if(h && document.querySelector('.chip[data-filter="'+h+'"]')) state.cat=h;
+  if(m && groups.some(function(g){return g.dataset.year===m[1]})) state.year=m[1];
+  render();
+})();
+</script>

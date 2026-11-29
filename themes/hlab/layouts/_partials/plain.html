@@ -1,0 +1,7 @@
+{{- /* Plain text from a Markdown string that may contain math (for <title>, meta tags, alt/title attributes). */ -}}
+{{- $s := . | default "" | string -}}
+{{- $s = replaceRE `\$([^$]*)\$` "$1" $s -}}
+{{- $s = replaceRE `\\math[a-z]+\{([^}]*)\}` "$1" $s -}}
+{{- $s = replaceRE `\\times` "×" $s -}}{{- $s = replaceRE `\\geq?` "≥" $s -}}{{- $s = replaceRE `\\leq?` "≤" $s -}}{{- $s = replaceRE `\\cdot` "·" $s -}}{{- $s = replaceRE `\\infty` "∞" $s -}}{{- $s = replaceRE `\\frac\{?(\w)\}?\{?(\w)\}?` "$1/$2" $s -}}
+{{- $s = replaceRE `[\\{}$^_]` "" $s -}}
+{{- return ($s | markdownify | plainify | htmlUnescape) -}}

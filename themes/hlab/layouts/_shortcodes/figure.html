@@ -1,0 +1,11 @@
+{{- /* figure: igual que el de Hugo, pero omite la imagen si no existe en static/ */ -}}
+{{- $src := .Get "src" -}}
+{{- $local := not (or (hasPrefix $src "http://") (hasPrefix $src "https://")) -}}
+{{- if or (not $local) (fileExists (printf "static/%s" (strings.TrimPrefix "/" $src))) -}}
+<figure class="figure">
+  <img src="{{ $src | relURL }}" alt="{{ .Get "alt" | default (.Get "title") }}" loading="lazy">
+  {{- with .Get "title" }}<figcaption>{{ . | partial "md.html" }}{{ with $.Get "caption" }} — {{ . | partial "md.html" }}{{ end }}</figcaption>{{ end }}
+</figure>
+{{- else -}}
+<!-- figure omitted: file not found {{ $src }} -->
+{{- end -}}

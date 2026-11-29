@@ -1,0 +1,60 @@
+{{- /* "Share this article": citation, BibTeX, copy buttons and license.
+       Input: dict "page", "label" ("blog" | "surface gallery"), "note" ("Blog post" | "Gallery entry"). */ -}}
+{{- $p := .page -}}
+{{- $label := .label -}}
+{{- $note := .note -}}
+{{- $authors := partial "fn/authors.html" $p -}}
+{{- $names := slice -}}{{- range $authors }}{{ $names = $names | append .name }}{{ end -}}
+{{- $l := partial "fn/license.html" $p -}}
+{{- $lic := $l.name -}}
+{{- $licUrl := $l.url -}}
+<section class="block share" id="share" aria-labelledby="share-title">
+  <h2 id="share-title" class="block-title">{{ partial "icon.html" "share-nodes" }} Share this article</h2>
+  {{- if not $names }}{{ $names = slice site.Params.defaultAuthor }}{{ end -}}
+  {{- $authorName := partial "fn/join-and.html" $names -}}
+  {{- $bibAuthors := delimit $names " and " -}}
+  {{- $plainTitle := $p.Title | plainify | htmlUnescape -}}
+  {{- $cite := printf "%s (%s). %s%s. %s. %s" $authorName ($p.Date.Format "2006, January 2") $plainTitle (cond (ne ($p.Params.subtitle | default "") "") (printf ": %s" ($p.Params.subtitle | plainify | htmlUnescape)) "") (printf "%s %s" site.Title $label) $p.Permalink -}}
+  <h3>How to cite</h3>
+  <p class="citation" id="citation-text">{{ $cite }}</p>
+  <details class="bibtex">
+    <summary>BibTeX</summary>
+    <pre id="bibtex-text"><code>@misc{ {{- $p.File.ContentBaseName -}},
+  author       = {{ printf "{%s}" $bibAuthors }},
+  title        = {{ printf "{{%s}}" $plainTitle }},
+  howpublished = {{ printf "{%s %s}" site.Title $label }},
+  year         = {{ printf "{%d}" $p.Date.Year }},
+  month        = {{ printf "{%s}" (lower ($p.Date.Format "Jan")) }},
+  url          = {{ printf "{%s}" $p.Permalink }},
+  note         = {{ printf "{%s}" $note }}
+}</code></pre>
+  </details>
+  <p class="share-actions">
+    <button type="button" class="chip" data-copy="citation-text">Copy citation</button>
+    <button type="button" class="chip" data-copy="bibtex-text">Copy BibTeX</button>
+    <button type="button" class="chip" data-copy-url="{{ $p.Permalink }}">Copy link</button>
+    {{- /* mailto: needs %20 for spaces ("+" would show up literally) */ -}}
+    {{- $sum := "" -}}{{- with $p.Params.summary }}{{ $sum = partial "plain.html" . }}{{ end -}}
+    {{- $mailBody := cond (ne $sum "") (printf "%s\n\n%s" $sum $p.Permalink) $p.Permalink -}}
+    {{- $mailSubject := $plainTitle | urlquery | replaceRE `\+` "%20" -}}
+    {{- $mailBodyQ := $mailBody | urlquery | replaceRE `\+` "%20" -}}
+    <a class="chip" href="{{ printf "mailto:?subject=%s&body=%s" $mailSubject $mailBodyQ | safeURL }}">Share by email</a>
+  </p>
+  <h3>{{ partial "icon.html" "creative-commons" }} License</h3>
+  <p class="license">
+    <em>{{ $p.Title | partial "md.html" }}</em> by {{ $authorName }} is licensed under
+    {{ if $licUrl }}<a rel="license" href="{{ $licUrl }}">{{ $lic }}</a>{{ else }}{{ $lic }}{{ end }}.
+  </p>
+</section>
+<script>
+(function(){
+  function flash(b,t){var o=b.textContent;b.textContent=t;setTimeout(function(){b.textContent=o},1500);}
+  function copy(text,b){
+    if(navigator.clipboard){navigator.clipboard.writeText(text).then(function(){flash(b,'Copied!')},function(){flash(b,'Press Ctrl+C')});}
+    else flash(b,'Not supported');
+  }
+  document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){
+    copy(document.getElementById(b.dataset.copy).innerText.trim(),b);});});
+  document.querySelectorAll('[data-copy-url]').forEach(function(b){b.addEventListener('click',function(){copy(b.dataset.copyUrl,b);});});
+})();
+</script>

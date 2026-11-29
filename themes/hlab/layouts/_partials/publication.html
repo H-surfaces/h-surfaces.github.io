@@ -1,0 +1,63 @@
+{{- /* Takes dict: "item" (data/publications entry), "kind" (paper|proceeding|preprint),
+       optional "noblog" (hide link to blog posts), "numbered" (keep the number: lists of references in posts) and
+       "compact" (default true; false = links on a separate line).
+       Links: with params.publicationLinks = "icons" (default) the PDF / DOI / arXiv buttons are icons and the list has no
+       number; "classic" (or a numbered / non-compact list) = numbered list with text buttons. */ -}}
+{{- $it := .item -}}
+{{- $kind := .kind -}}
+{{- $compact := ne .compact false -}}
+{{- $icons := and $compact (not .numbered) (ne (site.Params.publicationLinks | default "icons") "classic") -}}
+{{- $aid := "" -}}{{- $acat := "" -}}
+{{- with $it.arxiv }}{{ $aid = trim (.id | default "") " " }}{{ $acat = trim (.category | default "") " " }}{{ end -}}
+{{- /* open access: any value except empty / false */ -}}
+{{- $isOA := and $it.openAccess (ne (printf "%v" $it.openAccess) "false") -}}
+{{- /* alternative link, last resort: `pdf` (file or URL) or `url`; a path without scheme is a file inside static/ */ -}}
+{{- $alt := $it.pdf | default ($it.url | default "") -}}
+{{- if and $alt (not (strings.HasPrefix $alt "http")) }}{{ $alt = $alt | relURL }}{{ end -}}
+{{- /* PDF button, by priority: 1. DOI (or openAccessUrl) if open access, 2. PDF on arXiv, 3. the alternative link */ -}}
+{{- $pdfUrl := "" -}}{{- $pdfTitle := "PDF" -}}
+{{- if $isOA }}
+  {{- with $it.openAccessUrl }}{{ $pdfUrl = . }}{{ $pdfTitle = "PDF (open access)" }}
+  {{- else }}{{ with $it.DOI }}{{ $pdfUrl = printf "https://doi.org/%s" . }}{{ $pdfTitle = "PDF (open access, publisher)" }}{{ end }}{{ end -}}
+{{- end -}}
+{{- if and (not $pdfUrl) $aid }}{{ $pdfUrl = printf "https://arxiv.org/pdf/%s" $aid }}{{ $pdfTitle = "PDF on arXiv" }}{{ end -}}
+{{- if and (not $pdfUrl) $alt }}{{ $pdfUrl = $alt }}{{ $pdfTitle = "PDF" }}{{ end -}}
+{{- $posts := slice -}}
+{{- if not .noblog }}{{ $posts = partial "fn/pub-posts.html" $it }}{{ end -}}
+<li class="publication pub-{{ $kind }}{{ if $compact }} pub-compact{{ end }}{{ if $icons }} pub-icons{{ end }}">
+  <p class="pub-authors">
+    {{- $n := len $it.author -}}
+    {{- range $i, $a := $it.author -}}
+      {{- if $i }}{{ if eq (add $i 1) $n }} and {{ else }}, {{ end }}{{ end -}}
+      {{- with $a.url }}<a href="{{ . }}" rel="noopener">{{ $a.name }}</a>{{ else }}{{ $a.name }}{{ end -}}
+    {{- end -}}
+  </p>
+  <p class="pub-title">
+    {{- $url := "" -}}
+    {{- with $it.DOI }}{{ $url = printf "https://doi.org/%s" . }}{{ else }}{{ if $aid }}{{ $url = printf "https://arxiv.org/abs/%s" $aid }}{{ else }}{{ $url = $alt }}{{ end }}{{ end -}}
+    {{- if $url }}<a href="{{ $url }}" rel="noopener">{{ $it.title | partial "md.html" }}</a>{{ else }}{{ $it.title | partial "md.html" }}{{ end -}}
+  </p>
+  <p class="pub-venue">
+    {{- if eq $kind "paper" }}{{ $jn := "" }}{{ with $it.journal }}{{ $jn = .abbr | default .name | default "" }}{{ end }}{{ if not $jn }}{{ with $it.toAppear }}To appear in <em>{{ . }}</em>{{ end }}{{ end }}{{ with $it.journal }}<em>{{ .abbr | default .name }}</em>{{ with .volume }} <strong>{{ . }}</strong>{{ end }}{{ with .number }}{{ if $it.journal.volume }}({{ . }}){{ else }} {{ . }}{{ end }}{{ end }}{{ with .year }} ({{ . }}){{ end }}{{ with .pageStart }}, {{ . }}{{ with $it.journal.pageEnd }}–{{ . }}{{ end }}{{ end }}{{ end }}
+    {{- else if eq $kind "proceeding" }}{{ with $it.conference }}<em>{{ .abbr | default .name }}</em>{{ with .volume }} <strong>{{ . }}</strong>{{ end }}{{ with .year }} ({{ . }}){{ end }}{{ with .pageStart }}, {{ . }}{{ with $it.conference.pageEnd }}–{{ . }}{{ end }}{{ end }}{{ end }}
+    {{- else }}{{ if $aid }}<a href="https://arxiv.org/abs/{{ $aid }}" rel="noopener">arXiv:{{ $aid }}{{ with $acat }} [{{ . }}]{{ end }}</a>{{ else }}Preprint{{ end }}{{ with $it.toAppear }} · <em>To appear in {{ . }}</em>{{ end }}{{ end -}}
+    {{- if $isOA }}
+      {{- $oa := $it.openAccessUrl | default "" -}}
+      {{- /* link: openAccessUrl, otherwise the DOI (arXiv page only if there is no DOI) */ -}}
+      {{- if not $oa }}{{ with $it.DOI }}{{ $oa = printf "https://doi.org/%s" . }}{{ end }}{{ end -}}
+      {{- if not $oa }}{{ if $aid }}{{ $oa = printf "https://arxiv.org/abs/%s" $aid }}{{ else }}{{ $oa = $alt }}{{ end }}{{ end }}
+      {{ if $oa }}<a class="oa-link" href="{{ $oa }}" rel="noopener" title="Open access" aria-label="Open access">{{ partial "icon.html" "open-access" }}</a>{{ else }}<span class="oa-link" title="Open access" role="img" aria-label="Open access">{{ partial "icon.html" "open-access" }}</span>{{ end }}
+    {{- end -}}
+  </p>
+  <ul class="pub-links">
+    {{- with $pdfUrl }}<li><a href="{{ . }}" rel="noopener" title="{{ $pdfTitle }}"{{ if $icons }} class="icon-link" aria-label="{{ $pdfTitle }}">{{ partial "icon.html" "file-pdf-box" }}{{ else }}>PDF{{ end }}</a></li>{{ end }}
+    {{- with $it.DOI }}<li><a href="https://doi.org/{{ . }}" rel="noopener"{{ if $icons }} class="icon-link" title="DOI {{ . }}" aria-label="DOI {{ . }}">{{ partial "icon.html" "doi" }}{{ else }}>DOI{{ end }}</a></li>{{ end }}
+    {{- if $aid }}<li><a href="https://arxiv.org/abs/{{ $aid }}" rel="noopener"{{ if $icons }} class="icon-link" title="arXiv:{{ $aid }}" aria-label="arXiv:{{ $aid }}">{{ partial "icon.html" "arxiv" }}{{ else }}{{ if $compact }} title="arXiv:{{ $aid }}"{{ end }}>{{ if $compact }}arXiv{{ else }}arXiv:{{ $aid }}{{ end }}{{ end }}</a></li>{{ end }}
+    {{- with $it.mrcode }}<li><a href="https://mathscinet.ams.org/mathscinet-getitem?mr={{ . }}" rel="noopener">MR</a></li>{{ end }}
+    {{- with $it.zbl }}<li><a href="https://zbmath.org/?q=an:{{ . }}" rel="noopener">zbMATH</a></li>{{ end }}
+    {{- if not $compact }}{{ range $posts }}<li class="pub-blog-link"><a href="{{ .RelPermalink }}" title="{{ partial "plain.html" .Title }}">{{ if eq .Section "gallery" }}Surface{{ else }}Blog post{{ end }}</a></li>{{ end }}{{ end }}
+  </ul>
+  {{- if and $compact $posts }}
+  <ul class="pub-links pub-blog-links">{{ range $posts }}<li class="pub-blog-link"><a href="{{ .RelPermalink }}" title="{{ partial "plain.html" .Title }}">{{ if eq .Section "gallery" }}Surface{{ else }}Blog post{{ end }}</a></li>{{ end }}</ul>
+  {{- end }}
+</li>

@@ -1,0 +1,24 @@
+{{ define "main" }}
+{{ partial "page-head.html" (dict "eyebrow" "Research" "title" .Title "lead" .Content) }}
+<div class="wrap">
+  <div class="project-list">
+  {{ range sort .Pages "Params.startDate" "desc" }}{{ $pg := . }}
+    {{- $start := time.AsTime (.Params.startDate | default .Date) -}}
+    {{- $end := time.AsTime (.Params.endDate | default .Date) -}}
+    {{- $active := and (le $start.Unix now.Unix) (ge $end.Unix now.Unix) -}}
+    <article class="project-card{{ if $active }} is-active{{ end }}">
+      <div class="project-card-meta">
+        <span class="code">{{ .Params.projectCode }}</span>
+        <span class="period">{{ $start.Year }}–{{ $end.Year }}</span>
+        {{ if $active }}<span class="badge">Ongoing</span>{{ else if gt $start.Unix now.Unix }}<span class="badge badge-soft">Upcoming</span>{{ end }}
+      </div>
+      <h2><a href="{{ .RelPermalink }}">{{ with .Params.acronym }}{{ if ne . $pg.Title }}<span class="acronym">{{ . }}</span> {{ end }}{{ end }}{{ .Title }}</a></h2>
+      <div class="project-summary">{{ .Params.summary | default .Summary | partial "md.html" }}</div>
+      {{ with .Params.financialSupport }}
+      <ul class="mini-logos">{{ range . }}<li><img src="{{ .logo | relURL }}" alt="{{ .institution }}" loading="lazy"></li>{{ end }}</ul>
+      {{ end }}
+    </article>
+  {{ end }}
+  </div>
+</div>
+{{ end }}

@@ -1,0 +1,6 @@
+{{- /* CSS class ("tc-<colour>") for the colour assigned to a type/category name in data/type_colors.toml.
+       Input: the name or slug (e.g. "talk", "Research"). Unknown or empty names get "tc-gray". */ -}}
+{{- $k := . | default "" | string | urlize -}}
+{{- $c := "gray" -}}
+{{- with hugo.Data.type_colors }}{{ with index . $k }}{{ $c = . }}{{ end }}{{ end -}}
+{{- return (printf "tc-%s" $c) -}}

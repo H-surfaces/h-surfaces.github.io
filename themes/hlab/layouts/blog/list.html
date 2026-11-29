@@ -1,0 +1,54 @@
+{{ define "main" }}
+{{- $posts := .Pages.ByDate.Reverse -}}
+{{- $cats := dict -}}
+{{- range $posts }}{{ with .Params.category }}{{ $cats = merge $cats (dict (urlize .) .) }}{{ end }}{{ end -}}
+{{ if $posts }}{{ partial "subnav.html" (dict "items" (slice
+  (dict "href" "#latest" "icon" "newspaper" "label" "Latest posts")
+  (dict "href" "#archive" "icon" "calendar-days" "label" "Archive")) "cats" $cats "total" (len $posts)) }}{{ end }}
+{{ $feed := "" }}{{ with .OutputFormats.Get "rss" }}{{ $feed = .RelPermalink }}{{ end }}
+{{ partial "page-head.html" (dict "eyebrow" "Blog" "title" .Title "lead" .Content "feed" $feed) }}
+<div class="wrap">
+  {{- $n := site.Params.blog.latestCount | default 6 -}}
+  {{ if $posts }}
+
+  {{/* Block 1: latest posts */}}
+  <section class="blog-block" id="latest" aria-labelledby="latest-title">
+    <h2 id="latest-title" class="block-title">{{ partial "icon.html" "newspaper" }} Latest posts</h2>
+    <div class="activity-grid" id="post-grid">
+      {{ range first $n $posts }}{{ partial "blog-card.html" . }}{{ end }}
+    </div>
+  </section>
+
+  {{/* Block 2: archive grouped by year */}}
+  {{- $years := $posts.GroupByDate "2006" "desc" -}}
+  <section class="blog-block" id="archive" aria-labelledby="archive-title">
+    <h2 id="archive-title" class="block-title">{{ partial "icon.html" "calendar-days" }} Archive <span class="count">{{ len $posts }}</span></h2>
+    {{ if gt (len $years) 1 }}
+    <nav class="toc-inline year-nav" aria-label="Archive by year">
+      <a href="#archive" data-year-link="all">All <span class="count">{{ len $posts }}</span></a>
+      {{ range $years }}<a href="#year-{{ .Key }}" data-year-link="{{ .Key }}">{{ .Key }} <span class="count">{{ len .Pages }}</span></a>{{ end }}
+    </nav>
+    {{ end }}
+    {{ range $years }}
+    <section class="year-group" id="year-{{ .Key }}" data-year="{{ .Key }}">
+      <h3 class="year">{{ .Key }}</h3>
+      <ol class="archive-list">
+        {{ range .Pages }}
+        <li class="archive-item {{ partial "fn/type-color.html" .Params.category }}" data-category="{{ .Params.category | default "" | urlize }}">
+          <time class="archive-date" datetime="{{ .Date.Format "2006-01-02" }}"><span class="d">{{ .Date.Format "2" }}</span> <span class="m">{{ .Date | time.Format "Jan" }}</span></time>
+          <a class="archive-title" href="{{ .RelPermalink }}">{{ .Title | partial "md.html" }}</a>
+          {{ with .Params.category }}<span class="archive-type {{ partial "fn/type-color.html" . }}">{{ . }}</span>{{ end }}
+        </li>
+        {{ end }}
+      </ol>
+    </section>
+    {{ end }}
+  </section>
+  <p class="empty" id="no-items" hidden>No posts in this category.</p>
+  {{ partial "category-filter.html" . }}
+  {{ partial "subnav-script.html" . }}
+  {{ else }}
+  <p class="empty">No posts yet.</p>
+  {{ end }}
+</div>
+{{ end }}

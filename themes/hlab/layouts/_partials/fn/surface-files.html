@@ -1,0 +1,37 @@
+{{- /* Files of a gallery entry (page context). Reads the `[[file]]` list of the frontmatter
+       (types are defined in data/surface_files.toml). Returns dict:
+         all:  every file as {type, typeLabel, title, caption, name, url, size, color, viewer, role}
+         obj:  the files the 3D viewer can show (type with viewer = true and view != false)
+         code: {url, label} or false  (the `[code]` repository link)
+       The old keys `obj`, `generator` and `download` still work but are deprecated (Hugo warns). */ -}}
+{{- $page := . -}}
+{{- $types := hugo.Data.surface_files | default dict -}}
+{{- $items := slice -}}
+{{- range $page.Params.file -}}
+  {{- $view := true -}}
+  {{- if isset . "view" }}{{ $view = .view }}{{ end -}}
+  {{- $items = $items | append (dict "type" (lower (.type | default "")) "file" .file "title" (.title | default "") "color" (.color | default "") "view" $view "role" (lower (.role | default ""))) -}}
+{{- end -}}
+{{- /* deprecated keys */ -}}
+{{- range $page.Params.obj }}{{ warnf "%s: [[obj]] is deprecated, use [[file]] with type = \"obj\"" $page.File.Path }}{{ $items = $items | append (dict "type" "obj" "file" .file "title" (.title | default "") "color" (.color | default "") "view" true) }}{{ end -}}
+{{- with $page.Params.generator }}{{ warnf "%s: [generator] is deprecated, use [[file]] with type = \"evolver\"" $page.File.Path }}{{ $items = $items | append (dict "type" "evolver" "file" .file "title" "" "color" "" "view" false) }}{{ end -}}
+{{- range $page.Params.download }}{{ warnf "%s: [[download]] is deprecated, use [[file]]" $page.File.Path }}{{ $items = $items | append (dict "type" (lower (.label | default "")) "file" .file "title" "" "color" "" "view" false) }}{{ end -}}
+
+{{- $all := slice -}}
+{{- $obj := slice -}}
+{{- range $items -}}
+  {{- $r := partial "fn/resolve-file.html" (dict "page" $page "path" .file) -}}
+  {{- if $r.url -}}
+    {{- $def := index $types .type | default dict -}}
+    {{- $tl := $def.label | default (cond (ne .type "") (upper .type) "File") -}}
+    {{- $viewer := and .view ($def.viewer | default false) -}}
+    {{- $name := path.Base .file -}}
+    {{- $e := dict "type" .type "typeLabel" $tl "title" .title "caption" (.title | default $name) "name" $name "url" $r.url "size" $r.size "color" .color "viewer" $viewer "file" .file "role" (.role | default "") -}}
+    {{- $all = $all | append $e -}}
+    {{- if $viewer }}{{ $obj = $obj | append $e }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $code := false -}}
+{{- with $page.Params.code -}}{{ if .url }}{{ $code = dict "url" .url "label" (.label | default "") }}{{ end }}{{- end -}}
+{{- return dict "all" $all "obj" $obj "code" $code -}}

@@ -1,0 +1,6 @@
+{{- /* License of a post (context: page): {name, url}. Per-post `license` / `licenseUrl`, otherwise params.blog. */ -}}
+{{- $p := . -}}
+{{- $lic := $p.Params.license | default site.Params.blog.license -}}
+{{- $url := $p.Params.licenseUrl | default site.Params.blog.licenseUrl -}}
+{{- if $p.Params.license }}{{ if not $p.Params.licenseUrl }}{{ $url = "" }}{{ end }}{{ end -}}
+{{- return dict "name" $lic "url" $url -}}

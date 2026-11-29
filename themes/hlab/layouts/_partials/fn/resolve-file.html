@@ -1,0 +1,23 @@
+{{- /* Resolves a file reference from the frontmatter. Input: dict "page", "path".
+       - "https://..."  -> used as is
+       - "/gallery/x.obj" -> file in the project's static/ folder
+       - "x.obj"          -> resource of the page bundle (same folder as index.md)
+       Returns dict {url, size}; url is "" (and Hugo warns) if the file cannot be found. */ -}}
+{{- $page := .page -}}
+{{- $p := .path | default "" -}}
+{{- $url := "" -}}
+{{- $fs := "" -}}
+{{- if or (hasPrefix $p "http://") (hasPrefix $p "https://") -}}
+  {{- $url = $p -}}
+{{- else if hasPrefix $p "/" -}}
+  {{- $fs = printf "static%s" $p -}}
+  {{- if fileExists $fs }}{{ $url = $p | relURL }}{{ else }}{{ warnf "%s: file not found: %s" $page.File.Path $fs }}{{ end -}}
+{{- else if $p -}}
+  {{- with $page.Resources.GetMatch $p }}{{ $url = .RelPermalink }}{{ $fs = path.Join "content" $page.File.Dir $p }}{{ else }}{{ warnf "%s: file not found in the page bundle: %s" $page.File.Path $p }}{{ end -}}
+{{- end -}}
+{{- $size := "" -}}
+{{- if and $fs (fileExists $fs) -}}
+  {{- $b := float (os.Stat $fs).Size -}}
+  {{- if lt $b 1048576.0 }}{{ $size = printf "%.0f KB" (div $b 1024.0) }}{{ else }}{{ $size = printf "%.1f MB" (div $b 1048576.0) }}{{ end -}}
+{{- end -}}
+{{- return dict "url" (replace $url " " "%20") "size" $size -}}

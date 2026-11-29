@@ -1,0 +1,29 @@
+{{- /* "About the author(s)": short bio + link buttons (no e-mail). Only authors with a bio are listed;
+       the block is not shown if nobody has one. Context: the page. */ -}}
+{{- $with := slice -}}
+{{- range partial "fn/authors.html" . }}{{ if .bio }}{{ $with = $with | append . }}{{ end }}{{ end -}}
+{{- with $with -}}
+<section class="block author-bio" id="authors" aria-labelledby="authors-title">
+  <h2 id="authors-title" class="block-title">{{ partial "icon.html" (cond (gt (len .) 1) "users" "user") }} About the {{ cond (gt (len .) 1) "authors" "author" }}</h2>
+  {{- range . }}
+  {{- $a := . -}}
+  {{- $photo := partial "fn/photo.html" .photo -}}
+  {{- $links := partial "fn/member-links.html" (dict "m" . "email" false) }}
+  <div class="bio-card">
+    <div class="bio-photo">
+      {{- if $photo }}<img src="{{ $photo | relURL }}" alt="Photo of {{ .name }}" loading="lazy">
+      {{- else }}{{ $ini := "" }}{{ range first 2 (split .name " ") }}{{ $ini = printf "%s%s" $ini (substr . 0 1) }}{{ end }}<span class="bio-initials" aria-hidden="true">{{ $ini }}</span>{{ end }}
+    </div>
+    <div class="bio-main">
+      <h3 class="bio-name">{{ with .url }}<a href="{{ . }}" rel="noopener">{{ end }}{{ .name }}{{ if .url }}</a>{{ end }}{{ with .institution }} <span class="bio-inst">· {{ . }}</span>{{ end }}</h3>
+      <div class="bio-text">{{ .bio | partial "md.html" }}</div>
+      {{- with $links }}
+      <ul class="member-links bio-links" aria-label="Links of {{ $a.name }}">
+        {{- range . }}<li><a class="icon-btn" href="{{ .u }}" rel="{{ .rel | default "noopener" }}" title="{{ .t }}" aria-label="{{ .t }}">{{ if .i }}{{ partial "icon.html" .i }}{{ else }}<span class="icon-text" aria-hidden="true">{{ .txt }}</span>{{ end }}</a></li>{{ end }}
+      </ul>
+      {{- end }}
+    </div>
+  </div>
+  {{- end }}
+</section>
+{{- end -}}

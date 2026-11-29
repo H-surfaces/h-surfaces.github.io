@@ -1,0 +1,15 @@
+{{- /* Short date range for a multi-day event. Input: dict "start" "end" (time.Time).
+       22–27 Jul 2025 | 28 Jun – 2 Jul 2025 | 30 Dec 2025 – 2 Jan 2026. Single-day events return "". */ -}}
+{{- $s := .start -}}
+{{- $e := .end -}}
+{{- $out := "" -}}
+{{- /* single-day events, or an end date earlier than the start (data error): no range */ -}}
+{{- if or (eq ($s.Format "2006-01-02") ($e.Format "2006-01-02")) (lt $e.Unix $s.Unix) -}}
+{{- else if and (eq $s.Year $e.Year) (eq $s.Month $e.Month) -}}
+  {{- $out = printf "%s–%s %s %d" ($s.Format "2") ($e.Format "2") ($e | time.Format "Jan") $e.Year -}}
+{{- else if eq $s.Year $e.Year -}}
+  {{- $out = printf "%s %s – %s %s %d" ($s.Format "2") ($s | time.Format "Jan") ($e.Format "2") ($e | time.Format "Jan") $e.Year -}}
+{{- else -}}
+  {{- $out = printf "%s %s %d – %s %s %d" ($s.Format "2") ($s | time.Format "Jan") $s.Year ($e.Format "2") ($e | time.Format "Jan") $e.Year -}}
+{{- end -}}
+{{- return $out -}}

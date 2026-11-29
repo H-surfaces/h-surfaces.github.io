@@ -1,0 +1,25 @@
+{{- /* Groups activities by type. Input: list of dicts {page, ...} (see fn/activities-sorted).
+       Returns the non-empty groups as a list of dict {id, k, t, items}, in display order. */ -}}
+{{- $defs := slice
+    (dict "k" "talk" "t" "Talks")
+    (dict "k" "outreach" "t" "Outreach")
+    (dict "k" "course" "t" "Courses")
+    (dict "k" "organization" "t" "Conference organization")
+    (dict "k" "conference" "t" "Conferences")
+    (dict "k" "attendance" "t" "Conference attendance")
+    (dict "k" "seminar" "t" "Seminars") -}}
+{{- $known := slice }}{{ range $defs }}{{ $known = $known | append .k }}{{ end -}}
+{{- $typed := slice }}{{ range . }}{{ $typed = $typed | append (dict "a" . "k" (partial "fn/activity-type.html" .page).key) }}{{ end -}}
+{{- $defs = $defs | append (dict "k" "other" "t" "Other") -}}
+{{- $out := slice -}}
+{{- range $defs -}}
+  {{- $g := . -}}
+  {{- $items := slice -}}
+  {{- range $typed -}}
+    {{- $match := eq .k $g.k -}}
+    {{- if eq $g.k "other" }}{{ $match = not (in $known .k) }}{{ end -}}
+    {{- if $match }}{{ $items = $items | append .a }}{{ end -}}
+  {{- end -}}
+  {{- if $items }}{{ $out = $out | append (dict "id" (printf "activities-%s" $g.k) "k" $g.k "t" $g.t "items" $items) }}{{ end -}}
+{{- end -}}
+{{- return $out -}}

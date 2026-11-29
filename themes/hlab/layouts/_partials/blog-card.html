@@ -1,0 +1,16 @@
+{{- $p := . -}}
+{{- $cat := $p.Params.category | default "" -}}
+<article class="activity-card blog-card{{ if $p.Params.image }} has-image{{ end }}" data-category="{{ $cat | urlize }}">
+  {{- with $p.Params.image }}
+  <a class="activity-image" href="{{ $p.RelPermalink }}" tabindex="-1" aria-hidden="true"><img src="{{ . | relURL }}" alt="" loading="lazy"></a>
+  {{- end }}
+  <div class="activity-body">
+    <p class="kicker">{{ with $cat }}<span class="type {{ partial "fn/type-color.html" . }}">{{ . }}</span>{{ end }}
+      <span class="dateline-item">{{ partial "icon.html" "calendar-days" }} <time datetime="{{ $p.Date.Format "2006-01-02" }}">{{ $p.Date | time.Format ":date_long" }}</time></span>
+      <span class="dateline-item">{{ partial "icon.html" "clock" }} <span>{{ partial "fn/reading-time.html" $p }} min</span></span></p>
+    <h3 class="activity-title"><a href="{{ $p.RelPermalink }}">{{ $p.Title | partial "md.html" }}</a></h3>
+    {{ with $p.Params.subtitle }}<p class="post-subtitle">{{ . | partial "md.html" }}</p>{{ end }}
+    {{ $an := slice }}{{ range partial "fn/authors.html" $p }}{{ $an = $an | append .name }}{{ end }}{{ with $an }}<p class="activity-author">{{ partial "fn/names-amp.html" . }}</p>{{ end }}
+    {{ with $p.Params.summary }}<p class="activity-summary">{{ partial "md-excerpt.html" (dict "text" . "n" 240) }}</p>{{ end }}
+  </div>
+</article>

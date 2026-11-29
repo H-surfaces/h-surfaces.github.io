@@ -1,0 +1,23 @@
+{{- /* Creative Commons icon for the post header; the license text appears on hover/focus. Context: the post page. */ -}}
+{{- $l := partial "fn/license.html" . -}}
+{{- if $l.name -}}
+<span class="lic-badge" tabindex="-1">
+  {{- if $l.url }}<a class="lic-icon" href="{{ $l.url }}" rel="license noopener" aria-describedby="lic-tip" aria-label="License: {{ $l.name }}">{{ partial "icon.html" "creative-commons" }}</a>
+  {{- else }}<span class="lic-icon" tabindex="0" role="img" aria-describedby="lic-tip" aria-label="License: {{ $l.name }}">{{ partial "icon.html" "creative-commons" }}</span>{{ end }}
+  <span class="ai-tip lic-tip" id="lic-tip" role="tooltip"><strong>License</strong><span>{{ $l.name }}</span></span>
+</span>
+<script>
+/* keep the tooltip inside the window */
+document.querySelectorAll('.lic-badge').forEach(function(b){
+  var t=b.querySelector('.ai-tip'); if(!t) return;
+  function place(){
+    t.style.transform='';
+    var r=t.getBoundingClientRect(), vw=document.documentElement.clientWidth, m=12, dx=0;
+    if(r.right>vw-m) dx=vw-m-r.right;
+    if(r.left+dx<m) dx=m-r.left;
+    if(dx) t.style.transform='translateX('+Math.round(dx)+'px)';
+  }
+  ['mouseenter','focusin','touchstart'].forEach(function(ev){ b.addEventListener(ev,function(){ place(); requestAnimationFrame(place); }); });
+});
+</script>
+{{- end -}}

@@ -1,0 +1,9 @@
+{{- /* Devuelve todas las actividades ordenadas por fecha de inicio (descendente)
+       como lista de dict {page, start, end, ts}. */ -}}
+{{- $out := slice -}}
+{{- range where site.RegularPages "Section" "activities" -}}
+  {{- $s := partial "fn/activity-start.html" . -}}
+  {{- $e := partial "fn/activity-end.html" . -}}
+  {{- $out = $out | append (dict "page" . "start" $s "end" $e "ts" $s.Unix "year" $s.Year) -}}
+{{- end -}}
+{{- return (sort $out "ts" "desc") -}}

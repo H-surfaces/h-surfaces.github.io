@@ -1,0 +1,144 @@
+baseURL      = "https://example.org/"   # Change to the final URL
+locale       = "en-GB"
+defaultContentLanguage = "en"
+title        = "CMC lab Granada-Jaén"
+theme        = "hlab"
+enableRobotsTXT = true
+
+[pagination]
+  pagerSize = 12
+
+[markup.goldmark.renderer]
+  unsafe = true          # Allow raw HTML inside markdown
+
+[markup.goldmark.extensions.passthrough]
+  enable = true          # LaTeX formulas are rendered by Hugo (layouts/_markup/render-passthrough.html -> transform.ToMath)
+  [markup.goldmark.extensions.passthrough.delimiters]
+    block  = [["\\[", "\\]"], ["$$", "$$"]]
+    inline = [["\\(", "\\)"], ["$", "$"]]
+
+# RSS feeds: only /blog/index.xml (layouts/blog/rss.xml) and /news/index.xml (layouts/news/rss.xml); each section asks for
+# its feed in its _index.md (outputs = ["html", "rss"]). The rest of the site has no feed.
+[outputs]
+  home     = ["html"]
+  section  = ["html"]
+  taxonomy = ["html"]
+  term     = ["html"]
+
+[taxonomies]
+  tag = "tags"
+
+[permalinks]
+  [permalinks.page]
+    activities = "/activities/:contentbasename/"
+
+# ---------------------------------------------------------------------------
+# Main menu
+# ---------------------------------------------------------------------------
+[menus]
+  [[menus.main]]
+    name = "Home"
+    pageRef = "/"
+    weight = 1
+  [[menus.main]]
+    name = "Projects"
+    pageRef = "/projects"
+    weight = 2
+  [[menus.main]]
+    name = "Activities"
+    pageRef = "/activities"
+    weight = 3
+  [[menus.main]]
+    name = "Publications"
+    pageRef = "/publications"
+    weight = 4
+  [[menus.main]]
+    name = "Blog"
+    pageRef = "/blog"
+    weight = 5
+  [[menus.main]]
+    name = "News"
+    pageRef = "/news"
+    weight = 6
+  [[menus.main]]
+    name = "Theses"
+    pageRef = "/theses"
+    weight = 7
+  [[menus.main]]
+    name = "Gallery"
+    pageRef = "/gallery"
+    weight = 8
+
+# ---------------------------------------------------------------------------
+# Site parameters
+# ---------------------------------------------------------------------------
+[params]
+  shortName   = "CMC"
+  subtitle    = "Granada · Jaén"
+  description = "Research group in Geometric Analysis: constant mean curvature surfaces in homogeneous spaces."
+  # Default author for activities without an [author] block (external = false)
+  defaultAuthor = "Francisco Torralbo"
+  # News newer than this many days are shown on the home page
+  newsMaxAgeDays = 90
+
+  # Links of each publication: "icons" = PDF / DOI / arXiv as icons, and no number in the lists (the lists of
+  # references in blog posts and gallery entries keep the number and text buttons);
+  # "classic" = numbered lists with text buttons (original design; copy in tools/backup-classic-publications/).
+  publicationLinks = "icons"
+
+  # Total number of entries in "Latest publications" on the home page.
+  # All preprints are always listed first; the rest of the slots are filled with the most recent published work.
+  latestPublications = 8
+
+  # "About" block in the footer
+  about = "*CMC Granada-Jaén* brings together researchers from the University of Granada and the University of Jaén working in Geometric Analysis, in particular in the theory of constant mean curvature surfaces in homogeneous spaces."
+
+  # Blog: default license shown in "Share this article" (can be overridden per post)
+  [params.blog]
+    justify     = false  # justified text with automatic hyphenation in the body of the posts (CSS only); default for posts that do not say `justify` in their frontmatter
+    feedLimit   = 15     # items in each RSS feed (full text included)
+    latestCount = 6      # posts shown in the "Latest posts" block of /blog/ (the archive lists them all)
+    license    = "CC BY 4.0"
+    licenseUrl = "https://creativecommons.org/licenses/by/4.0/"
+
+  # Home page, section 1
+  [params.hero]
+    title = "CMC Granada-Jaén"
+    lead  = "A research group in Geometric Analysis devoted to the study of constant mean curvature surfaces in three-dimensional homogeneous manifolds."
+    text  = "The group arises from the collaboration between the Department of Geometry and Topology of the University of Granada and the Department of Mathematics of the University of Jaén. Our research lines include conjugate Plateau and Jenkins-Serrin constructions in product spaces, surface theory in Killing submersions, minimal and constant mean curvature surfaces with finite total curvature, and invariant Weingarten surfaces. Beyond research, the group is firmly committed to the dissemination of mathematics."
+    # Featured project (projectCode) linked from the home page
+    project = "PID2025-174972NB-I00"
+
+  # Home page, section "Where to find us"
+  [params.contact]
+    email = ""   # e.g. "contact@example.org" (empty = hidden)
+    [[params.contact.sites]]
+      name    = "University of Granada"
+      dept    = "Department of Geometry and Topology"
+      address = "Faculty of Sciences, Avda. Fuentenueva s/n, 18071 Granada, Spain"
+      url     = "https://geometria.ugr.es/"
+      map     = "https://www.openstreetmap.org/search?query=Facultad%20de%20Ciencias%20Granada"
+    [[params.contact.sites]]
+      name    = "University of Jaén"
+      dept    = "Department of Mathematics"
+      address = "Campus Las Lagunillas s/n, 23071 Jaén, Spain"
+      url     = "https://www.ujaen.es/departamentos/matema/"
+      map     = "https://www.openstreetmap.org/search?query=Campus%20Las%20Lagunillas%20Jaen"
+
+  # Funding bodies (footer logos)
+  [[params.funders]]
+    name = "Ministerio de Ciencia, Innovación y Universidades"
+    logo = "img/logos/MICINN.jpg"
+    url  = "https://www.ciencia.gob.es/"
+  [[params.funders]]
+    name = "Agencia Estatal de Investigación"
+    logo = "img/logos/MCINN-AEI.jpg"
+    url  = "https://www.aei.gob.es/"
+  [[params.funders]]
+    name = "Junta de Andalucía"
+    logo = "img/logos/JdA-economia-trans.png"
+    url  = "https://www.juntadeandalucia.es/"
+  [[params.funders]]
+    name = "European Union – ERDF"
+    logo = "img/logos/FEDER.jpg"
+    url  = "https://ec.europa.eu/regional_policy/funding/erdf_en"

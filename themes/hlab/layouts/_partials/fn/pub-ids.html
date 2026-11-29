@@ -1,0 +1,7 @@
+{{- /* Identifiers by which a publication (entry of data/publications.toml) can be cited
+       from a blog post: optional "key", DOI and arXiv id. Lowercased. */ -}}
+{{- $ids := slice -}}
+{{- with .key }}{{ $ids = $ids | append (lower (trim . " ")) }}{{ end -}}
+{{- with .DOI }}{{ $ids = $ids | append (lower (trim . " ")) }}{{ end -}}
+{{- with .arxiv }}{{ with .id }}{{ $ids = $ids | append (lower (trim . " ")) }}{{ end }}{{ end -}}
+{{- return $ids -}}

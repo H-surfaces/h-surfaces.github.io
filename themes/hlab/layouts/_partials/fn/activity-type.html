@@ -1,0 +1,32 @@
+{{- /*
+  Classifies an activity. Priority:
+   1. .Params.activityType (talk | course | conference | organization | attendance | outreach | seminar)
+   2. tags/categories "dissemination", "outreach" or "Divulgación"
+   3. .Params.event.type
+*/ -}}
+{{- $labels := dict
+    "talk" "Talk"
+    "course" "Course"
+    "conference" "Conference"
+    "organization" "Conference organization"
+    "attendance" "Conference attendance"
+    "outreach" "Outreach"
+    "seminar" "Seminar"
+-}}
+{{- $key := "talk" -}}
+{{- $terms := slice -}}
+{{- range .Params.tags }}{{ $terms = $terms | append (lower .) }}{{ end -}}
+{{- range .Params.categories }}{{ $terms = $terms | append (lower .) }}{{ end -}}
+{{- $etype := "" -}}
+{{- with .Params.event }}{{ with .type }}{{ $etype = lower . }}{{ end }}{{ end -}}
+{{- if or (in $terms "dissemination") (in $terms "outreach") (in $terms "divulgación") -}}
+  {{- $key = "outreach" -}}
+{{- else if eq $etype "course" -}}
+  {{- $key = "course" -}}
+{{- else if in (slice "conference" "workshop") $etype -}}
+  {{- $key = "organization" -}}
+{{- else if eq $etype "special session" -}}
+  {{- $key = "seminar" -}}
+{{- end -}}
+{{- with .Params.activityType }}{{ $key = lower . }}{{ end -}}
+{{- return dict "key" $key "label" (index $labels $key | default (humanize $key)) -}}

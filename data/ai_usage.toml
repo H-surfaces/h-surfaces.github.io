@@ -1,0 +1,34 @@
+# Levels of generative-AI use that a blog post can declare in its frontmatter:
+#
+#   [ai_usage]
+#   level = 2        # 1-5 (see below)
+#   label = ""       # optional short text shown in the tooltip next to the level description
+#   tool  = ""       # optional: which tool was used (not displayed)
+#   note  = ""       # optional (not displayed)
+#
+# Edit the texts here to change what the tooltip shows.
+
+[[level]]
+  n    = 1
+  word = "Proofread"
+  text = "AI only checked spelling and grammar; the text is entirely human-written."
+
+[[level]]
+  n    = 2
+  word = "Assisted"
+  text = "AI helped occasionally: rephrasing sentences, improving flow, minor suggestions."
+
+[[level]]
+  n    = 3
+  word = "Collaborated"
+  text = "Genuinely shared authorship: structure, paragraphs or sections co-written with AI."
+
+[[level]]
+  n    = 4
+  word = "Guided"
+  text = "The human provided the idea and the instructions; AI wrote most of the text."
+
+[[level]]
+  n    = 5
+  word = "Generated"
+  text = "Text entirely produced by AI; the human verified the facts and made minor edits."

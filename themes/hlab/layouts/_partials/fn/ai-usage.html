@@ -1,0 +1,15 @@
+{{- /* Resolves .Params.ai_usage (page context) against data/ai_usage.toml.
+       Returns dict n/word/text/label, or false when the post declares no (valid) AI usage. */ -}}
+{{- $out := false -}}
+{{- $page := . -}}
+{{- with .Params.ai_usage -}}
+  {{- $n := int .level -}}
+  {{- $lv := false -}}
+  {{- range hugo.Data.ai_usage.level }}{{ if eq (int .n) $n }}{{ $lv = . }}{{ end }}{{ end -}}
+  {{- if $lv -}}
+    {{- $out = dict "n" $n "word" $lv.word "text" $lv.text "label" (.label | default "") "tool" (.tool | default "") -}}
+  {{- else -}}
+    {{- warnf "%s: ai_usage.level must be an integer from 1 to 5 (got %v)" $page.File.Path .level -}}
+  {{- end -}}
+{{- end -}}
+{{- return $out -}}

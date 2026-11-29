@@ -1,0 +1,74 @@
+# PhD theses supervised by H-lab members.
+# NOTE: the entries below are SAMPLE DATA (invented). Replace them with the real ones.
+#
+# Fields:
+#   title        Thesis title (LaTeX allowed: $...$)
+#   candidate    PhD candidate
+#   candidateUrl Personal web page of the candidate (optional)
+#   supervisors  List of supervisors
+#   university   Awarding university
+#   program      Doctoral programme
+#   status       "defended" | "ongoing"
+#   startDate    Start date (YYYY-MM-DD)
+#   defenseDate  Defense date (YYYY-MM-DD, only if defended)
+#   grade        Grade, e.g. "Sobresaliente cum laude" (optional)
+#   mentions     Extra mentions, e.g. ["International Doctorate"] (optional)
+#   url          Link to the institutional repository (optional)
+#   projects     Project codes that funded the thesis (optional)
+#   abstract     Short abstract (optional, markdown allowed)
+
+[[thesis]]
+  title        = "Superficies invariantes en el espacio euclídeo y en el espacio de Lorentz-Minkowski"
+  candidate    = "Paula Carretero Hermnoso"
+  supervisors  = ["Ildefonso Castro", "Ildefonso Castro-Infantes"]
+  university   = "Universidad de Jaén"
+  # program      = "Interuniversity PhD Programme in Mathematics"
+  status       = "ongoing"
+  # startDate    = 2025-02-01
+  projects     = ["PID2025-174972NB-I00"]
+  abstract     = ""
+
+[[thesis]]
+  title        = "Teoría de superficies en espacios homogéneos semi-riemannianos"
+  candidate    = "José Santiago Santiago Villanueva"
+  supervisors  = ["José Miguel Manzano Prego", "Jesús Castro-Infantes"]
+  university   = "Universidad de Jaén"
+  # program      = "Interuniversity PhD Programme in Mathematics"
+  status       = "defended"
+  # startDate    = 2020-11-01
+  defenseDate  = 2026-02-12
+  # grade        = "Sobresaliente cum laude"
+  mentions     = []
+  url          = ""
+  projects     = ["PID2022-142559NB-I00"]
+  abstract     = ""
+
+[[thesis]]
+  title        = "Minimal graphs in three-dimensioonal Killing submersions"
+  candidate    = "Andrea Del Prete"
+  supervisors  = ["José M. Manzano", "Barbara Nelli"]
+  university   = "Università degli Studi dell'Aquila & Universida de Jaén (cotutela internacional)"
+  mentions     = ["International Doctorate", "Co-tutelle with Università dell’Aquila"]
+  # program      = "PhD Programme in Mathematics"
+  status       = "defended"
+  # startDate    = 2019-10-01
+  defenseDate  = 2024-03-04
+  # grade        = "Sobresaliente cum laude"
+  # mentions     = ["International Doctorate"]
+  url          = ""
+  projects     = ["PID2022-142559NB-I00"]
+  abstract     = ""
+
+[[thesis]]
+  title        = "Superficies mínimas y de curvatura media constante en espacios homogéneos"
+  candidate    = "Jesús Castro Infantes"
+  supervisors  = ["José Miguel Manzano Prego", "Magdalena Rodríguez Pérez"]
+  university   = "Universidad de Granada"
+  # program      = "Interuniversity PhD Programme in Mathematics"
+  status       = "defended"
+  # startDate    = 2021-10-01
+  defenseDate  = 2022-03-28
+  # grade        = "Sobresaliente cum laude"
+  url          = ""
+  projects     = ["PID2019-111531GA-I00"]
+  abstract     = ""

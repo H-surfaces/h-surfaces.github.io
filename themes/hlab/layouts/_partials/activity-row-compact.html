@@ -1,0 +1,24 @@
+{{- /* Activity row: date box on the left; on the right, top to bottom:
+       [type] event (+ short date range), title, author, venue (with icon).
+       Input: a page, or dict "page" + "showType" (true = show the activity type in the first line). */ -}}
+{{- $p := . -}}
+{{- $showType := false -}}
+{{- if reflect.IsMap . }}{{ $p = .page }}{{ $showType = .showType }}{{ end -}}
+{{- $type := partial "fn/activity-type.html" $p -}}
+{{- $start := partial "fn/activity-start.html" $p -}}
+{{- $end := partial "fn/activity-end.html" $p -}}
+{{- $ev := $p.Params.event | default dict -}}
+{{- $range := partial "fn/short-range.html" (dict "start" $start "end" $end) -}}
+<li class="activity-row activity-row-compact {{ partial "fn/type-color.html" $type.key }}" data-type="{{ $type.key }}">
+  <time class="row-date" datetime="{{ $start.Format "2006-01-02" }}">
+    <span class="d">{{ $start.Format "2" }}</span><span class="m">{{ $start | time.Format "Jan" }}</span><span class="y">{{ $start.Year }}</span>
+  </time>
+  <div class="row-body">
+    {{- if or $showType $ev.name $ev.acronym $range }}
+    <p class="row-event">{{ if $showType }}<span class="row-type type {{ partial "fn/type-color.html" $type.key }}">{{ $type.label }}</span>{{ if or $ev.name $ev.acronym $range }} · {{ end }}{{ end }}{{ if or $ev.name $ev.acronym }}<span class="row-event-name">{{ partial "event-name.html" $ev }}</span>{{ end }}{{ if and (or $ev.name $ev.acronym) $range }} · {{ end }}{{ with $range }}<span class="row-range">{{ . }}</span>{{ end }}</p>
+    {{- end }}
+    <h4 class="row-title"><a href="{{ $p.RelPermalink }}">{{ $p.Title | partial "md.html" }}</a></h4>
+    <p class="row-author">{{ partial "fn/activity-author.html" $p }}</p>
+    {{- with $ev.location }}<p class="row-place">{{ partial "icon.html" "location-dot" }} {{ . | partial "md.html" }}</p>{{ end }}
+  </div>
+</li>

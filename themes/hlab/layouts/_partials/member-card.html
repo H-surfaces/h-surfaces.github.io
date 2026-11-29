@@ -1,0 +1,28 @@
+{{- $m := . -}}
+{{- $photo := partial "fn/photo.html" $m.photo -}}
+<article class="member-card">
+  {{ with $m.role }}<p class="member-role">{{ . }}</p>{{ end }}
+  <div class="member-main">
+    <div class="member-photo">
+      {{- if $photo }}
+        <img src="{{ $photo | relURL }}" alt="Photo of {{ $m.name }}" loading="lazy">
+      {{- else }}
+        {{- $ini := "" }}{{ range first 2 (split $m.name " ") }}{{ $ini = printf "%s%s" $ini (substr . 0 1) }}{{ end }}
+        <span class="member-initials" aria-hidden="true">{{ $ini }}</span>
+      {{- end }}
+    </div>
+    <div class="member-id">
+      <h3 class="member-name">{{ with $m.url }}<a href="{{ . }}" rel="noopener">{{ $m.name }}</a>{{ else }}{{ $m.name }}{{ end }}</h3>
+      {{ with $m.institution }}<p class="member-inst">{{ . }}</p>{{ end }}
+    </div>
+  </div>
+  <div class="member-body">
+    {{ with $m.bio }}<div class="member-bio">{{ . | partial "md.html" }}</div>{{ end }}
+    {{- $links := partial "fn/member-links.html" (dict "m" $m) -}}
+    {{- with $links }}
+    <ul class="member-links" aria-label="Links of {{ $m.name }}">
+      {{- range . }}<li><a class="icon-btn" href="{{ .u }}" rel="{{ .rel | default "noopener" }}" title="{{ .t }}" aria-label="{{ .t }}">{{ if .i }}{{ partial "icon.html" .i }}{{ else }}<span class="icon-text" aria-hidden="true">{{ .txt }}</span>{{ end }}</a></li>{{ end }}
+    </ul>
+    {{- end }}
+  </div>
+</article>

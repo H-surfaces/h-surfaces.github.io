@@ -1,0 +1,24 @@
+{{- /* Devuelve todas las publicaciones como dict {item, kind, year, projects},
+       ordenadas por año descendente (estable: respeta el orden del fichero).
+       Parámetro: dict "kinds" (slice de "paper" | "proceeding" | "preprint") y opcional "project" (código).
+       En data/publications.toml solo hay dos listas, [[paper]] y [[proceeding]]; "preprint" y "paper" son las
+       entradas de [[paper]] con `preprint = true` y `preprint = false`, respectivamente. */ -}}
+{{- $kinds := .kinds | default (slice "paper" "proceeding" "preprint") -}}
+{{- $project := .project | default "" -}}
+{{- $out := slice -}}
+{{- range $kinds -}}
+  {{- $kind := . -}}
+  {{- $src := cond (eq $kind "proceeding") "proceeding" "paper" -}}
+  {{- range index hugo.Data.publications $src -}}
+    {{- $isPre := .preprint | default false -}}
+    {{- if or (eq $kind "proceeding") (and (eq $kind "preprint") $isPre) (and (eq $kind "paper") (not $isPre)) -}}
+      {{- $y := 9999 -}}
+      {{- with .journal }}{{ with .year }}{{ $y = int . }}{{ end }}{{ end -}}
+      {{- with .conference }}{{ with .year }}{{ $y = int . }}{{ end }}{{ end -}}
+      {{- if or (not $project) (in (.projects | default slice) $project) -}}
+        {{- $out = $out | append (dict "item" . "kind" $kind "year" $y) -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return (sort $out "year" "desc") -}}

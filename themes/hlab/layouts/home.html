@@ -1,0 +1,133 @@
+{{ define "main" }}
+{{- $acts := partial "fn/activities-sorted.html" . -}}
+{{- $nowU := now.Unix -}}
+{{- $maxAge := site.Params.newsMaxAgeDays | default 90 -}}
+{{- $limit := sub $nowU (mul $maxAge 86400) -}}
+{{- $recent := slice }}{{ range (where site.RegularPages "Section" "news").ByDate.Reverse }}{{ if and (ge .Date.Unix $limit) (le .Date.Unix $nowU) }}{{ $recent = $recent | append . }}{{ end }}{{ end -}}
+
+{{/* Section submenu */}}
+{{ partial "subnav.html" (dict "items" (slice
+  (dict "href" "#members" "icon" "users" "label" "Members")
+  (dict "href" "#activities" "icon" "calendar-days" "label" "Activities")
+  (dict "href" "#publications" "icon" "book-open" "label" "Publications")
+  (dict "href" "#contact" "icon" "location-dot" "label" "Where to find us"))) }}
+
+{{/* 1. About the group */}}
+<section class="hero{{ if $recent }} has-news{{ end }}" aria-labelledby="hero-title">
+  <div class="wrap hero-layout">
+    <div class="hero-text">
+      <p class="eyebrow">{{ site.Params.subtitle }}</p>
+      <h1 id="hero-title">{{ site.Params.hero.title | default site.Title }}</h1>
+      <p class="lead">{{ site.Params.hero.lead | partial "md.html" }}</p>
+      <div class="hero-body">{{ site.Params.hero.text | partial "md.html" }}</div>
+      {{- with site.Params.hero.project }}
+        {{- $code := . }}
+        {{- range where (where site.RegularPages "Section" "projects") "Params.projectCode" $code }}
+        <p class="hero-cta">
+          <a class="button" href="{{ .RelPermalink }}">Current project: {{ .Params.acronym | default .Title }} ({{ $code }})</a>
+          <a class="button button-ghost" href="{{ "projects/" | relURL }}">All projects</a>
+        </p>
+        {{- end }}
+      {{- end }}
+    </div>
+    {{ with $recent }}
+    <aside class="hero-news" id="news" aria-labelledby="news-title">
+      <header class="hero-news-head">
+        <h2 id="news-title">{{ partial "icon.html" "newspaper" }} Latest news</h2>
+        <a class="section-more" href="{{ "news/" | relURL }}">All news →</a>
+      </header>
+      <ol class="news-mini-list">
+        {{ range first 3 . }}{{ partial "news-mini.html" . }}{{ end }}
+      </ol>
+    </aside>
+    {{ end }}
+  </div>
+</section>
+
+{{/* 2. Members */}}
+<section class="home-section" id="members" aria-labelledby="members-title">
+  <div class="wrap">
+    <header class="section-head">
+      <p class="eyebrow">Team</p>
+      <h2 id="members-title">{{ partial "icon.html" "users" }} Members</h2>
+    </header>
+    <div class="member-grid">
+      {{ range hugo.Data.members.member }}{{ partial "member-card.html" . }}{{ end }}
+    </div>
+  </div>
+</section>
+
+{{/* 3. Latest activities */}}
+<section class="home-section alt" id="activities" aria-labelledby="acts-title">
+  <div class="wrap">
+    <header class="section-head">
+      <p class="eyebrow">Agenda</p>
+      <h2 id="acts-title">{{ partial "icon.html" "calendar-days" }} Latest activities</h2>
+      <a class="section-more" href="{{ "activities/" | relURL }}">All activities →</a>
+    </header>
+    <div class="activity-grid">
+      {{- $past := slice }}{{ range $acts }}{{ if le .ts $nowU }}{{ $past = $past | append . }}{{ end }}{{ end }}
+      {{ range first 6 $past }}{{ partial "activity-card.html" .page }}{{ end }}
+    </div>
+    <p class="section-cta"><a class="button button-ghost" href="{{ "activities/" | relURL }}">View all activities <span class="cta-count">{{ len $acts }}</span></a></p>
+  </div>
+</section>
+
+{{/* 4. Latest publications */}}
+<section class="home-section" id="publications" aria-labelledby="pubs-title">
+  <div class="wrap">
+    <header class="section-head">
+      <p class="eyebrow">Research</p>
+      <h2 id="pubs-title">{{ partial "icon.html" "book-open" }} Latest publications</h2>
+      <a class="section-more" href="{{ "publications/" | relURL }}">All publications →</a>
+    </header>
+    <ol class="publication-list">
+      {{- /* All preprints first, then published work (most recent first) up to params.latestPublications entries in total */ -}}
+      {{ $pre := partial "fn/publications.html" (dict "kinds" (slice "preprint")) }}
+      {{ $pub := partial "fn/publications.html" (dict "kinds" (slice "paper" "proceeding")) }}
+      {{ $room := sub (int (site.Params.latestPublications | default 5)) (len $pre) }}
+      {{ range $pre }}{{ partial "publication.html" . }}{{ end }}
+      {{ if gt $room 0 }}{{ range first $room $pub }}{{ partial "publication.html" . }}{{ end }}{{ end }}
+    </ol>
+    <p class="section-cta"><a class="button button-ghost" href="{{ "publications/" | relURL }}">View all publications <span class="cta-count">{{ len (partial "fn/publications.html" (dict)) }}</span></a></p>
+  </div>
+</section>
+
+{{/* 5. Where to find us */}}
+<section class="home-section alt" id="contact" aria-labelledby="contact-title">
+  <div class="wrap">
+    <header class="section-head">
+      <p class="eyebrow">Contact</p>
+      <h2 id="contact-title">{{ partial "icon.html" "location-dot" }} Where to find us</h2>
+    </header>
+    <div class="contact-grid">
+      <div class="contact-sites">
+        {{ range site.Params.contact.sites }}
+        <address class="site-card">
+          <h3>{{ .name }}</h3>
+          <p class="dept">{{ with .url }}<a href="{{ . }}" rel="noopener">{{ end }}{{ .dept }}{{ if .url }}</a>{{ end }}</p>
+          <p>{{ .address }}</p>
+          {{ with .map }}<p><a class="small-link" href="{{ . }}" rel="noopener">View on map →</a></p>{{ end }}
+        </address>
+        {{ end }}
+        {{ with site.Params.contact.email }}
+        <p class="contact-email">Contact email: <a href="mailto:{{ . }}">{{ . }}</a></p>
+        {{ end }}
+      </div>
+      <div class="upcoming">
+        <h3>Upcoming conferences and activities</h3>
+        {{- $up := slice }}{{ range $acts }}{{ if ge .end.Unix $nowU }}{{ $up = $up | append . }}{{ end }}{{ end }}
+        {{- $up = sort $up "ts" "asc" }}
+        {{ with $up }}
+        <ol class="activity-rows compact">
+          {{ range first 8 . }}{{ partial "activity-row.html" .page }}{{ end }}
+        </ol>
+        {{ else }}
+        <p class="empty">There are no scheduled activities at the moment. Upcoming events will appear here as soon as they are added to the <a href="{{ "activities/" | relURL }}">activities</a> section.</p>
+        {{ end }}
+      </div>
+    </div>
+  </div>
+</section>
+{{ partial "subnav-script.html" . }}
+{{ end }}

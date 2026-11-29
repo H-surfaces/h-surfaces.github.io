@@ -1,0 +1,21 @@
+{{- /* Link buttons of a person (member entry or author): dict "m" (fields: url, email, orcid, arxiv, gscholar, mrauthid,
+       zbmathid, researchgate, linkedin, twitter, mastodon, bluesky) and optional "email" (false = do not include the e-mail).
+       Returns a slice of {i (icon) | txt (text badge), u (url), t (title), rel (optional)}. */ -}}
+{{- $m := .m -}}
+{{- $withEmail := ne .email false -}}
+    {{- /* i = icon (see assets/css/icons.css); txt = text badge for sites without an icon */ -}}
+    {{- $links := slice -}}
+    {{- with $m.url }}{{ $links = $links | append (dict "i" "globe" "u" . "t" "Personal website") }}{{ end -}}
+    {{- if $withEmail }}{{ with $m.email }}{{ $links = $links | append (dict "i" "envelope" "u" (printf "mailto:%s" .) "t" "Email") }}{{ end }}{{ end -}}
+    {{- with $m.orcid }}{{ $links = $links | append (dict "i" "orcid" "u" (printf "https://orcid.org/%s" .) "t" "ORCID") }}{{ end -}}
+    {{- with $m.arxiv }}{{ $links = $links | append (dict "i" "arxiv" "u" (printf "https://arxiv.org/a/%s" .) "t" "arXiv") }}{{ end -}}
+    {{- with $m.gscholar }}{{ $links = $links | append (dict "i" "google-scholar" "u" (printf "https://scholar.google.com/citations?user=%s" .) "t" "Google Scholar") }}{{ end -}}
+    {{- with $m.mrauthid }}{{ $links = $links | append (dict "txt" "MR" "u" (printf "https://mathscinet.ams.org/mathscinet/MRAuthorID/%s" .) "t" "MathSciNet") }}{{ end -}}
+    {{- with $m.zbmathid }}{{ $links = $links | append (dict "txt" "zb" "u" (printf "https://zbmath.org/authors/?q=ai:%s" .) "t" "zbMATH Open") }}{{ end -}}
+    {{- /* Mastodon: "@user@instance" -> https://instance/@user (rel="me" lets the instance verify the link) */ -}}
+    {{- with $m.mastodon }}{{ $parts := split (strings.TrimPrefix "@" .) "@" }}{{ if eq (len $parts) 2 }}{{ $links = $links | append (dict "i" "mastodon" "u" (printf "https://%s/@%s" (index $parts 1) (index $parts 0)) "t" "Mastodon" "rel" "me noopener") }}{{ else }}{{ warnf "mastodon = %q must have the form @user@instance" . }}{{ end }}{{ end -}}
+    {{- with $m.bluesky }}{{ $links = $links | append (dict "i" "bluesky" "u" (printf "https://bsky.app/profile/%s" (strings.TrimPrefix "@" .)) "t" "Bluesky") }}{{ end -}}
+    {{- with $m.researchgate }}{{ $links = $links | append (dict "txt" "RG" "u" (printf "https://www.researchgate.net/profile/%s" .) "t" "ResearchGate") }}{{ end -}}
+    {{- with $m.linkedin }}{{ $links = $links | append (dict "txt" "in" "u" (printf "https://www.linkedin.com/in/%s" .) "t" "LinkedIn") }}{{ end -}}
+    {{- with $m.twitter }}{{ $links = $links | append (dict "txt" "X" "u" (printf "https://x.com/%s" .) "t" "X / Twitter") }}{{ end -}}
+{{- return $links -}}

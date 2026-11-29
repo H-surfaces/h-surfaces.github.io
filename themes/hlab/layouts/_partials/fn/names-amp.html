@@ -1,0 +1,6 @@
+{{- /* Names (slice of strings) for display: "A", "A & B", "A, B & C", with the ampersand in the italic of the serif font. */ -}}
+{{- $n := len . -}}
+{{- range $i, $x := . -}}
+  {{- if $i }}{{ if eq (add $i 1) $n }} <span class="amp">&amp;</span> {{ else }}, {{ end }}{{ end -}}
+  {{- $x -}}
+{{- end -}}

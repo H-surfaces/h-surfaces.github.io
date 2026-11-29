@@ -1,0 +1,40 @@
+{{- /* Context: the post page. One author: photo, name and institution. Several authors: as a stack of small overlapping avatars (up to three), names in one line and the institutions below (numbered if they differ). */ -}}
+{{- $authors := partial "fn/authors.html" . -}}
+{{- $n := len $authors -}}
+{{- if eq $n 1 -}}
+{{- $a := index $authors 0 -}}
+{{- $photo := partial "fn/photo.html" $a.photo -}}
+<div class="post-author">
+  {{- if $photo }}<img class="avatar" src="{{ $photo | relURL }}" alt="Photo of {{ $a.name }}" loading="lazy">
+  {{- else }}{{ $ini := "" }}{{ range first 2 (split $a.name " ") }}{{ $ini = printf "%s%s" $ini (substr . 0 1) }}{{ end }}<span class="avatar avatar-initials" aria-hidden="true">{{ $ini }}</span>{{ end }}
+  <div>
+    <p class="author-name">{{ with $a.url }}<a href="{{ . }}" rel="noopener">{{ end }}{{ $a.name }}{{ if $a.url }}</a>{{ end }}</p>
+    {{ with $a.institution }}<p class="author-meta">{{ . | partial "md.html" }}</p>{{ end }}
+  </div>
+</div>
+{{- else if gt $n 1 -}}
+{{- $insts := slice -}}
+{{- range $authors }}{{ if and .institution (not (in $insts .institution)) }}{{ $insts = $insts | append .institution }}{{ end }}{{ end -}}
+{{- $numbered := gt (len $insts) 1 -}}
+<div class="post-author post-authors">
+  <span class="avatar-stack" aria-hidden="true">
+    {{- range first 3 $authors }}
+      {{- $ph := partial "fn/photo.html" .photo -}}
+      {{- if $ph }}<img class="avatar" src="{{ $ph | relURL }}" alt="" title="{{ .name }}" loading="lazy">
+      {{- else }}{{ $ini := "" }}{{ range first 2 (split .name " ") }}{{ $ini = printf "%s%s" $ini (substr . 0 1) }}{{ end }}<span class="avatar avatar-initials" title="{{ .name }}">{{ $ini }}</span>{{ end }}
+    {{- end }}
+  </span>
+  <div>
+    <p class="author-name">
+      {{- range $i, $a := $authors -}}
+        {{- if $i }}{{ if eq (add $i 1) $n }} <span class="amp">&amp;</span> {{ else }}, {{ end }}{{ end -}}
+        {{- with $a.url }}<a href="{{ . }}" rel="noopener">{{ end }}{{ $a.name }}{{ if $a.url }}</a>{{ end -}}
+        {{- if and $numbered $a.institution }}<sup>{{ range $k, $in := $insts }}{{ if eq $in $a.institution }}{{ add $k 1 }}{{ end }}{{ end }}</sup>{{ end -}}
+      {{- end -}}
+    </p>
+    {{- if $numbered }}
+    <p class="author-meta">{{ range $k, $in := $insts }}{{ if $k }} · {{ end }}<sup>{{ add $k 1 }}</sup> {{ $in | partial "md.html" }}{{ end }}</p>
+    {{- else }}{{ with $insts }}<p class="author-meta">{{ index . 0 | partial "md.html" }}</p>{{ end }}{{ end }}
+  </div>
+</div>
+{{- end -}}

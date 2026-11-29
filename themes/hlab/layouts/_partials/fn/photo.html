@@ -1,0 +1,5 @@
+{{- /* Normaliza la ruta de una foto de miembro */ -}}
+{{- $p := . | default "" -}}
+{{- if and $p (not (strings.Contains $p "/")) }}{{ $p = printf "img/people/%s" $p }}{{ end -}}
+{{- if and $p (not (fileExists (printf "static/%s" $p))) }}{{ $p = "" }}{{ end -}}
+{{- return $p -}}

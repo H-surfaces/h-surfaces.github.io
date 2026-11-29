@@ -1,0 +1,78 @@
+{{- /* Interactive OBJ viewer.
+       {{< obj >}}                         first `obj` entry of the frontmatter
+       {{< obj file="surface.obj" >}}      an entry of the frontmatter (by `file` or by file name), or any path/URL
+       Optional: caption="..." ratio="16/9" autoload="true" color="#aabbcc" (outer side) colorback="#aabbcc" (inner side) */ -}}
+{{- $page := .Page -}}
+{{- $files := partial "fn/surface-files.html" $page -}}
+{{- $want := .Get "file" | default "" -}}
+{{- $sel := false -}}
+{{- if $want -}}
+  {{- range $files.obj }}{{ if or (eq .file $want) (eq .name $want) }}{{ $sel = . }}{{ end }}{{ end -}}
+  {{- if not $sel -}}
+    {{- $r := partial "fn/resolve-file.html" (dict "page" $page "path" $want) -}}
+    {{- if $r.url }}{{ $sel = dict "url" $r.url "size" $r.size "caption" (path.Base $want) "color" "" "name" (path.Base $want) }}{{ end -}}
+  {{- end -}}
+{{- else -}}
+  {{- with $files.obj }}
+    {{- $sel = index . 0 -}}
+    {{- range . }}{{ if and $page.Params.symmetry (eq (.role | default "") "piece") }}{{ $sel = . }}{{ end }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+{{- if $sel -}}
+{{- $color := .Get "color" | default $sel.color -}}
+{{- $colorBack := .Get "colorback" | default "" -}}
+{{- /* symmetries ([symmetry] in the frontmatter) apply only to the file marked role = "piece" */ -}}
+{{- $sym := false -}}
+{{- if and $page.Params.symmetry (eq ($sel.role | default "") "piece") }}{{ $sym = $page.Params.symmetry }}{{ end -}}
+{{- $noCurv := and (isset $page.Params "curvature") (not $page.Params.curvature) -}}
+{{- $caption := .Get "caption" | default (cond (and (gt (len $files.obj) 1) (not $sym)) $sel.caption "") -}}
+{{- $poster := partial "surface-image.html" (dict "page" $page "image" $page.Params.image "spec" "900x675 q80") -}}
+{{- $autoload := eq (.Get "autoload") "true" -}}
+{{- /* html/template would turn an unknown CSS value into "ZgotmplZ", so validate it and mark it safe */ -}}
+{{- $ratio := .Get "ratio" | default "16 / 10" -}}
+{{- if not (findRE `^[0-9.]+ ?/ ?[0-9.]+$` $ratio) }}{{ $ratio = "16 / 10" }}{{ end -}}
+<figure class="obj-viewer" data-src="{{ $sel.url }}"{{ with $color }} data-color="{{ . }}"{{ end }}{{ with $colorBack }} data-color-back="{{ . }}"{{ end }}{{ with $sym }} data-symmetry="{{ . | jsonify }}"{{ end }}{{ if $noCurv }} data-curvature="false"{{ end }} data-label="3D view: {{ $sel.caption }}"{{ if $autoload }} data-autoload="true"{{ end }} style="--obj-ratio: {{ $ratio | safeCSS }}">
+  <div class="obj-stage">
+    <div class="obj-poster"{{ with $poster }} style="background-image:url('{{ . }}')"{{ end }}>
+      <button type="button" class="obj-load button">{{ partial "icon.html" "cube" }} Load interactive 3D model{{ with $sel.size }} ({{ . }}){{ end }}</button>
+    </div>
+    <p class="obj-status" role="status" hidden></p>
+  </div>
+  <div class="obj-toolbar" hidden>
+    <button type="button" data-act="reset">Reset view</button>
+    <button type="button" data-act="spin" aria-pressed="false">Auto-rotate</button>
+    <button type="button" data-act="wire" aria-pressed="false">Wireframe</button>
+    <button type="button" data-act="full">Full screen</button>
+    <span class="obj-hint">Drag to rotate · scroll to zoom · right-drag to pan</span>
+  </div>
+  {{ with $caption }}<figcaption>{{ . | partial "md.html" }}</figcaption>{{ end }}
+  <noscript><p class="muted">JavaScript is required for the interactive view. You can download the OBJ file from the header of this page.</p></noscript>
+</figure>
+{{- if not ($page.Store.Get "objviewer") -}}
+{{- $page.Store.Set "objviewer" true -}}
+{{- $js := resources.Get "js/obj-viewer.min.js" | fingerprint -}}
+<script type="module">
+  const SRC = {{ $js.RelPermalink }};
+  document.querySelectorAll('.obj-viewer').forEach((fig) => {
+    const btn = fig.querySelector('.obj-load');
+    const status = fig.querySelector('.obj-status');
+    let started = false;
+    const go = async () => {
+      if (started) return; started = true;
+      btn.disabled = true; btn.textContent = 'Loading…';
+      try {
+        const m = await import(SRC);
+        await m.mount(fig);
+      } catch (e) {
+        console.error(e);
+        started = false; btn.disabled = false; btn.textContent = 'Retry';
+        status.hidden = false;
+        status.textContent = (e && e.message && /WebGL/i.test(e.message)) ? 'This browser cannot display 3D content (WebGL).' : 'Could not load the 3D model: ' + (e && e.message ? e.message : e);
+      }
+    };
+    btn.addEventListener('click', go);
+    if (fig.dataset.autoload === 'true') go();
+  });
+</script>
+{{- end -}}
+{{- end -}}

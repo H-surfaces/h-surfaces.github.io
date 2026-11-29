@@ -1,0 +1,15 @@
+{{- /* Publications referenced by a blog post (page context). Warns on unknown ids. */ -}}
+{{- $want := slice -}}
+{{- range .Params.publications }}{{ $want = $want | append (lower .) }}{{ end -}}
+{{- $refs := slice -}}
+{{- $found := slice -}}
+{{- if $want -}}
+  {{- range partial "fn/publications.html" (dict) -}}
+    {{- $ids := partial "fn/pub-ids.html" .item -}}
+    {{- $hit := false -}}
+    {{- range $ids }}{{ if in $want . }}{{ $hit = true }}{{ $found = $found | append . }}{{ end }}{{ end -}}
+    {{- if $hit }}{{ $refs = $refs | append . }}{{ end -}}
+  {{- end -}}
+  {{- range $want }}{{ if not (in $found .) }}{{ warnf "blog post %q: publication %q not found in data/publications.toml" $.File.Path . }}{{ end }}{{ end -}}
+{{- end -}}
+{{- return $refs -}}

@@ -1,0 +1,21 @@
+{{ define "main" }}
+{{ partial "page-head.html" (dict "eyebrow" "Research" "title" .Title "lead" .Content) }}
+<div class="wrap narrow">
+  {{- $groups := slice
+      (dict "k" "preprint"   "id" "preprints"   "t" "Preprints")
+      (dict "k" "paper"      "id" "articles"    "t" "Journal articles")
+      (dict "k" "proceeding" "id" "proceedings" "t" "Conference proceedings") -}}
+  <nav class="toc-inline" aria-label="Publication types">
+    {{ range $groups }}{{ $g := . }}{{ $items := partial "fn/publications.html" (dict "kinds" (slice .k)) }}{{ if $items }}<a href="#{{ $g.id }}">{{ $g.t }} <span class="count">{{ len $items }}</span></a>{{ end }}{{ end }}
+  </nav>
+  {{ range $groups }}
+    {{ $g := . }}
+    {{ with partial "fn/publications.html" (dict "kinds" (slice $g.k)) }}
+    <section class="block" id="{{ $g.id }}">
+      <h2 class="block-title">{{ $g.t }} <span class="count">{{ len . }}</span></h2>
+      <ol class="publication-list">{{ range . }}{{ partial "publication.html" . }}{{ end }}</ol>
+    </section>
+    {{ end }}
+  {{ end }}
+</div>
+{{ end }}

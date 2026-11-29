@@ -1,0 +1,4 @@
+{{- /* Devuelve la fecha de fin (time.Time) de una actividad; si no existe, la de inicio */ -}}
+{{- $t := partial "fn/activity-start.html" . -}}
+{{- with .Params.event }}{{ with .dateEnd }}{{ $t = time.AsTime . }}{{ end }}{{ end -}}
+{{- return $t -}}

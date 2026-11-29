@@ -1,0 +1,22 @@
+{{- /* News RSS feed: latest news, plain-text title and summary (math is not rendered in feed readers). */ -}}
+{{- $posts := .Pages.ByDate.Reverse -}}
+{{- $limit := site.Params.blog.feedLimit | default 15 -}}
+{{- printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>{{ site.Title }} · News</title>
+    <link>{{ .Permalink }}</link>
+    <description>{{ .Content | plainify | htmlUnescape | strings.TrimSpace | default site.Params.description }}</description>
+    <language>{{ site.Language.Locale | default "en" }}</language>
+    <generator>Hugo</generator>
+    {{- with index $posts 0 }}
+    <lastBuildDate>{{ .Date.Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}</lastBuildDate>
+    {{- end }}
+    {{- with .OutputFormats.Get "rss" }}
+    {{ printf "<atom:link href=%q rel=\"self\" type=%q />" .Permalink .MediaType.Type | safeHTML }}
+    {{- end }}
+    {{- range first $limit $posts }}
+    {{ partial "rss-item.html" (dict "p" .) }}
+    {{- end }}
+  </channel>
+</rss>

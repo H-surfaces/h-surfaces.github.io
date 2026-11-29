@@ -1,0 +1,6 @@
+{{ define "main" }}
+{{ partial "page-head.html" (dict "title" .Title "lead" .Content) }}
+<div class="wrap narrow">
+  <ul class="plain-list">{{ range .Pages }}<li><a href="{{ .RelPermalink }}">{{ .Title | partial "md.html" }}</a></li>{{ end }}</ul>
+</div>
+{{ end }}

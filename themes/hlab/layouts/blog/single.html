@@ -1,0 +1,51 @@
+{{ define "main" }}
+{{- $cat := .Params.category | default "" -}}
+{{- $refs := partial "fn/post-refs.html" . -}}
+<article class="entry post">
+  <header class="page-head">
+    <div class="wrap narrow">
+      <p class="eyebrow"><a href="{{ "blog/" | relURL }}">Blog</a>{{ with $cat }} · <a class="type {{ partial "fn/type-color.html" . }}" href="{{ printf "blog/#%s" (urlize .) | relURL }}">{{ . }}</a>{{ end }}</p>
+      <h1>{{ .Title | partial "md.html" }}</h1>
+      {{ with .Params.subtitle }}<p class="post-subtitle lead">{{ . | partial "md.html" }}</p>{{ end }}
+      <div class="post-meta">
+        {{ partial "blog-author.html" . }}
+        <p class="post-dateline">
+          <span class="dateline-item">{{ partial "icon.html" "calendar-days" }} <time datetime="{{ .Date.Format "2006-01-02" }}"><span class="d-long">{{ .Date | time.Format ":date_long" }}</span><span class="d-short">{{ .Date | time.Format ":date_medium" }}</span></time></span>
+          <span class="dateline-item dateline-pair"><span>{{ partial "icon.html" "clock" }} <span>{{ partial "fn/reading-time.html" . }} min</span></span>{{ partial "license-badge.html" . }}</span>
+          {{ partial "ai-badge.html" . }}
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <div class="wrap narrow post-body">
+    {{ with .Params.summary }}
+    <div class="abstract" aria-label="Summary"><p class="abstract-label">Summary</p>{{ . | partial "md.html" }}</div>
+    {{ end }}
+    {{ with .Params.image }}<figure class="entry-image"><img src="{{ . | relURL }}" alt="{{ $.Params.imageCaption | default "" }}">{{ with $.Params.imageCaption }}<figcaption>{{ . | partial "md.html" }}</figcaption>{{ end }}</figure>{{ end }}
+
+    {{- /* justified text: `justify = true|false` in the post, otherwise params.blog.justify (false by default) */ -}}
+    {{- $justify := site.Params.blog.justify | default false -}}{{- if isset .Params "justify" }}{{ $justify = .Params.justify }}{{ end }}
+    <div class="prose{{ if $justify }} prose-justified{{ end }}">{{ .Content }}</div>
+
+    {{ with $refs }}
+    <section class="block post-refs" id="references" aria-labelledby="refs-title">
+      <h2 id="refs-title" class="block-title">{{ partial "icon.html" "book-open" }} References <span class="count">{{ len . }}</span></h2>
+      <p class="muted refs-note">Published articles on which this post is based.</p>
+      <ol class="publication-list">
+        {{ range . }}{{ partial "publication.html" (dict "item" .item "kind" .kind "noblog" true "numbered" true) }}{{ end }}
+      </ol>
+    </section>
+    {{ end }}
+
+    {{ partial "author-bio.html" . }}
+
+    {{ partial "share-article.html" (dict "page" . "label" "blog" "note" "Blog post") }}
+
+    <nav class="pager" aria-label="More posts">
+      {{ with .NextInSection }}<a class="prev" href="{{ .RelPermalink }}">← {{ .Title | partial "md.html" }}</a>{{ end }}
+      {{ with .PrevInSection }}<a class="next" href="{{ .RelPermalink }}">{{ .Title | partial "md.html" }} →</a>{{ end }}
+    </nav>
+  </div>
+</article>
+{{ end }}

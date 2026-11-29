@@ -1,0 +1,6 @@
+{{- /* Event name for display. Input: the page's `event` table. `name` and `acronym` accept inline Markdown/HTML.
+       If `acronym` is set it shows <abbr title="full name">ACRONYM</abbr> (the tooltip is the plain text of the name);
+       otherwise the full name. */ -}}
+{{- $name := .name | default "" | markdownify -}}
+{{- $plain := $name | plainify | htmlUnescape -}}
+{{- with .acronym }}{{ if $plain }}<abbr class="event-acronym" title="{{ $plain }}">{{ . | markdownify }}</abbr>{{ else }}{{ . | markdownify }}{{ end }}{{ else }}{{ $name }}{{ end -}}

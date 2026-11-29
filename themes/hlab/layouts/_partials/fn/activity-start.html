@@ -1,0 +1,4 @@
+{{- /* Devuelve la fecha de inicio (time.Time) de una actividad */ -}}
+{{- $t := .Date -}}
+{{- with .Params.event }}{{ with .dateBegin }}{{ $t = time.AsTime . }}{{ end }}{{ end -}}
+{{- return $t -}}

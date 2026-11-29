@@ -1,0 +1,13 @@
+{{- /* Server-side math: $...$ and \(...\) inline, $$...$$ and \[...\] block (see markup.goldmark.extensions.passthrough in hugo.toml).
+       KaTeX runs inside Hugo (transform.ToMath); the browser only needs the stylesheet. */ -}}
+{{- /* The rendered formula is wrapped in <span class="m" data-tex="TeX">...</span><span class="m-end"></span>: the RSS feeds use it
+       to replace the formula by its TeX source (feed readers do not have the KaTeX stylesheet). */ -}}
+{{- $delim := cond (eq .Type "block") "$$" "$" -}}
+{{- $opts := dict "output" "htmlAndMathml" "displayMode" (eq .Type "block") }}
+{{- with try (transform.ToMath .Inner $opts) }}
+  {{- with .Err }}
+    {{- errorf "Unable to render mathematical markup with transform.ToMath: %s (%s)" . $.Position }}
+  {{- else }}
+    {{- printf `<span class="m" data-tex="%s%s%s">` $delim (htmlEscape $.Inner) $delim | safeHTML }}{{ .Value }}{{ `</span><span class="m-end"></span>` | safeHTML }}
+  {{- end }}
+{{- end -}}

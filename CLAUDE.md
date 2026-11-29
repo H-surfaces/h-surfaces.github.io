@@ -1,0 +1,75 @@
+# CMC lab Granada-Jaén: contexto del proyecto (para Claude Code)
+
+Este fichero resume lo decidido y aprendido en las sesiones de trabajo. Claude Code lo lee al abrir la carpeta, así que
+sirve de memoria si el proyecto cambia de ubicación. La documentación para personas está en `README.md`; aquí solo hay
+contexto, preferencias y trampas conocidas.
+
+## Qué es
+Sitio estático Hugo (≥ 0.169) con tema propio `hlab` (`themes/hlab`) para un grupo de investigación en Análisis
+Geométrico (superficies de curvatura media constante en espacios homogéneos). Todo el contenido y la interfaz, **en inglés**;
+la conversación con la persona usuaria, en español. Estilo formal: Source Serif 4 (texto) + Source Sans 3 (títulos).
+**Ningún recurso externo**: fuentes, iconos, KaTeX (renderizado en servidor con `transform.ToMath`) y JS propios.
+
+## Preferencias de trabajo de la persona usuaria
+* Le gusta ver opciones y una recomendación antes de cambios de diseño grandes ("no cambies nada aún, analiza y
+  recomienda"); después implementa lo elegido y **guarda copia de lo anterior** para poder volver (p. ej.
+  `tools/backup-classic-publications/`, parámetro `publicationLinks = "classic"`).
+* Verifica en **Safari** además de Chrome. Cuidado con `mask-composite` y otras propiedades con soporte desigual.
+* Pide cambios pequeños y concretos, uno a uno; revisa el resultado en el navegador y a veces pide "reinicia el servidor
+  y comprueba la página X".
+* Valora que los cambios queden documentados en el README y que los datos estén en ficheros de `data/` o en el
+  frontmatter, no en las plantillas.
+* No quiere números ni adornos innecesarios; prefiere texto sobrio y sutil (p. ej. la imagen de cabecera es muy tenue).
+
+## Cómo trabajar (trampas conocidas)
+* Vista previa: `hugo server --renderToMemory --disableFastRender` (config en `.claude/launch.json`). Hugo 0.169+ sin `--renderToMemory` sirve `public/` y se desincroniza.
+* El servidor de vista previa **no detecta cambios** de plantillas/CSS/ficheros nuevos: reiniciarlo y recargar.
+  Si "no se ve" un cambio, casi siempre es eso.
+* Las capturas del navegador a veces salen antes de que termine el scroll: hacer `scrollIntoView` y esperar ~1 s.
+* Al terminar, regenerar `public/`: `rm -rf public; hugo --gc --minify` (compilar sin avisos).
+* En TOML, las claves sueltas van **antes** de las tablas (`[event]`, `[author]`, `[[file]]`…). Las entradas con fecha futura
+  no se publican. Dentro de `[params]` en `hugo.toml`, `about` debe ir antes de `[params.blog]`.
+* html/template: valores CSS sin validar acaban como `ZgotmplZ` (usar regex + `safeCSS`); `with` cambia el contexto del punto.
+* Python 3 sin numpy; en macOS `sed -i ''`. Los scripts largos se pasan con `python3 - <<'E'`.
+* **Ubicación:** el proyecto vive en `~/Documents/Git repositories/GitHub/CMC-web` (antes `hlab-web` dentro de una carpeta de OwnCloud;
+  la carpeta del proyecto es ahora la raíz de Hugo, ya no hay subcarpeta `hlab-web`).
+* **El README.md llegó a desaparecer una vez** del disco (no se sabe cómo) y hubo que reconstruirlo: mantener copia/versionar.
+* Ya existe `.gitignore` (excluye `public/`, `resources/_gen/`, `.hugo_build.lock`, `.DS_Store` y `.claude/settings.local.json`). El proyecto
+  estaba en una carpeta sincronizada con OwnCloud; se desaconsejó tener `.git` allí y por eso se movió.
+
+## Decisiones de diseño tomadas
+* **Publicaciones** (`data/publications.toml`): dos listas, `[[paper]]` (con `preprint = true|false` como primer campo) y
+  `[[proceeding]]`. Botón PDF con prioridad: DOI/`openAccessUrl` si es open access → PDF de arXiv → `pdf`/`url`. El botón
+  arXiv apunta a la página `abs`. Corregido: `category` (no `cathegory`) y sin espacios en los `id` de arXiv.
+  Aspecto (`params.publicationLinks`): `"icons"` por defecto (PDF/DOI/arXiv como iconos a la derecha, sin número; las
+  *References* de blog/galería conservan número y texto) o `"classic"` (original). Se descartó una columna de iconos a la izquierda.
+  Icono de PDF elegido: `file-pdf-box` (MDI, letras PDF); se descartó el icono tipo Acrobat por evocar la marca de Adobe.
+* **Portada**: `latestPublications` (8) = todos los preprints + lo publicado más reciente; lista de publicaciones centrada y
+  de 800 px máx.; botones "View all…"; imagen de cabecera = catenoide en SVG usada como máscara (`tools/make-hero-surface.py`,
+  una sola capa de máscara porque en Safari fallaba la composición). **Pendiente**: imágenes de cabecera para el resto de páginas.
+* **Blog**: varios autores (`[[author]]`, pila de avatares, "&" en cursiva serif), `member = true` + `bio` →
+  "About the authors"; email nunca visible; icono de licencia con tooltip; botón "Share by email" (asunto con `%20`, cuerpo con
+  resumen + enlace); RSS separado `/blog/index.xml` y `/news/index.xml` (texto completo, 15 elementos, fórmulas como TeX);
+  **no hay feed conjunto** (decisión explícita). `justify` (texto justificado con guiones) existe pero está **desactivado por
+  defecto**: no gustó; se puede activar por entrada con `justify = true`.
+  Resumen, referencias, autores y "Share this article" miden lo mismo que el texto (`--measure`); el `pager` aún no (pendiente de decidir).
+* **Galería**: visor three.js propio (`tools/obj-viewer/`, compilar con `tools/build-viewer.sh`), panel "Options" con cortes,
+  color por curvatura H/K (con escala mínima relativa al tamaño), apariencia, borde, PNG y **simetrías** declaradas en
+  `[symmetry]` (pieza con `role = "piece"`, generadores reflection/rotation/inversion/translation/matrix; `swap_colors`).
+  Entradas de ejemplo: catenoid, catenoid-wedge, schwarz-p-s2xr, self-shrinker-genus-1/4. `curvature = false` oculta el color por
+  curvatura cuando la métrica del modelo no es euclídea.
+* **Iconos**: máscaras SVG en `icons.css`, generado por `tools/build-icons.py` desde `tools/icon-sources/`: solo los SVG usados
+  (Font Awesome Free, Academicons, Material Design Icons) y `custom/` para SVG propios; los conjuntos completos están en
+  `full-sets.tar.gz` y el script extrae de ahí cualquier icono nuevo. Para añadir uno: ver `tools/icon-sources/README.md`.
+* Campos con Markdown/HTML en línea permitidos: `event.name/acronym/location`, `institution` de autores, `ai_usage.label/tool`,
+  títulos, resúmenes, bios. En atributos y metadatos se usa texto plano (`plain.html`).
+* Modo oscuro soportado (variables CSS). El texto de los botones `.button-ghost` en oscuro se corrigió.
+
+## Datos de ejemplo / inventados (sustituir)
+Tesis en `data/theses.toml`; autores y emails de ejemplo en las entradas de galería; el segundo autor del post
+`prescribed-curvature-rotational-surfaces` (Daniel López-López) y las bios de muestra; `baseURL = "https://example.org/"`
+provisional (afecta al RSS y a las URL canónicas). Faltan los datos de año/volumen de una publicación aceptada en
+*American Journal of Mathematics* (aparece como "To appear in").
+
+## Ideas pendientes
+* Imágenes de cabecera para el resto de páginas (reutilizar `make-hero-surface.py` con enneper/helicoid u otras superficies).

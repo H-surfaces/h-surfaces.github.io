@@ -1,0 +1,101 @@
+{{ define "main" }}
+{{- $code := .Params.projectCode -}}
+{{- $start := time.AsTime (.Params.startDate | default .Date) -}}
+{{- $end := time.AsTime (.Params.endDate | default .Date) -}}
+{{- $status := "Finished" }}{{ if gt $start.Unix now.Unix }}{{ $status = "Upcoming" }}{{ else if ge $end.Unix now.Unix }}{{ $status = "Ongoing" }}{{ end -}}
+{{- $pubs := partial "fn/publications.html" (dict "project" $code) -}}
+{{- $acts := slice }}
+{{- range partial "fn/activities-sorted.html" . }}{{ if in (.page.Params.projects | default slice) $code }}{{ $acts = $acts | append . }}{{ end }}{{ end -}}
+{{- $actGroups := partial "fn/activity-groups.html" $acts -}}
+{{- $years := div (float (sub $end.Unix $start.Unix)) 31557600.0 | math.Round -}}
+<article class="entry project">
+  <header class="page-head">
+    {{- $showStats := ne .Params.showStats false }}
+    <div class="wrap{{ if $showStats }} head-grid{{ end }}">
+      <div>
+        <p class="eyebrow"><a href="{{ "projects/" | relURL }}">Projects</a> · {{ $code }}</p>
+        <h1>{{ with .Params.acronym }}{{ if ne . $.Title }}<span class="acronym">{{ . }}</span> {{ end }}{{ end }}{{ .Title }}</h1>
+        {{ with .Params.summary }}<div class="lead">{{ . | partial "md.html" }}</div>{{ end }}
+      </div>
+      {{ if $showStats }}
+      <aside class="stat-figures" aria-label="Project in figures">
+        <dl>
+          <div><dt>Members</dt><dd>{{ len (.Params.member | default slice) }}</dd></div>
+          <div><dt>Publications</dt><dd>{{ len $pubs }}</dd></div>
+          <div><dt>Activities</dt><dd>{{ len $acts }}</dd></div>
+          <div><dt>Years</dt><dd>{{ $years }}</dd></div>
+        </dl>
+      </aside>
+      {{ end }}
+    </div>
+  </header>
+
+  <div class="wrap">
+    <nav class="toc-inline" aria-label="Project sections">
+      <a href="#description">Description</a>
+      {{ with .Params.member }}<a href="#members">Members</a>{{ end }}
+      <a href="#publications">Publications</a>
+      {{ if gt (len $actGroups) 1 }}
+      <span class="toc-dropdown">
+        <a href="#activities" aria-haspopup="true">Activities <span class="caret" aria-hidden="true"></span></a>
+        <ul class="toc-menu">
+          {{ range $actGroups }}<li><a href="#{{ .id }}">{{ .t }} <span class="count">{{ len .items }}</span></a></li>{{ end }}
+        </ul>
+      </span>
+      {{ else }}<a href="#activities">Activities</a>{{ end }}
+    </nav>
+
+    <div class="entry-layout wide">
+      <aside class="fact-box" aria-label="Project details">
+        <dl>
+          <div><dt>{{ partial "icon.html" "hashtag" }} Reference</dt><dd>{{ $code }}</dd></div>
+          {{ with .Params.PR }}<div><dt>{{ partial "icon.html" "user" }} Principal investigators</dt><dd>{{ . }}</dd></div>{{ end }}
+          <div><dt>{{ partial "icon.html" "hourglass-half" }} Period</dt><dd>{{ $start | time.Format ":date_medium" }} – {{ $end | time.Format ":date_medium" }}</dd></div>
+          <div><dt>{{ partial "icon.html" "circle-info" }} Status</dt><dd>{{ $status }}</dd></div>
+          {{ with .Params.budget }}<div><dt>{{ partial "icon.html" "coins" }} Budget</dt><dd>{{ . }}</dd></div>{{ end }}
+          {{ with .Params.financialSupport }}
+          <div><dt>{{ partial "icon.html" "building-columns" }} Funding</dt><dd>
+            <ul class="funding">
+            {{ range . }}<li>{{ with .url }}<a href="{{ . }}" rel="noopener">{{ end }}{{ .institution }}{{ if .url }}</a>{{ end }}</li>{{ end }}
+            </ul>
+          </dd></div>
+          {{ end }}
+        </dl>
+      </aside>
+      <div class="entry-main" id="description">
+        <div class="prose">{{ .Content }}</div>
+        {{ with .Params.teamInfo }}<div class="team-info">{{ . | partial "md.html" }}</div>{{ end }}
+      </div>
+    </div>
+
+    {{ with .Params.member }}
+    <section class="block" id="members" aria-labelledby="pm-title">
+      <h2 id="pm-title" class="block-title">Members <span class="count">{{ len . }}</span></h2>
+      <div class="member-grid">{{ range . }}{{ partial "member-card.html" . }}{{ end }}</div>
+    </section>
+    {{ end }}
+
+    <section class="block" id="publications" aria-labelledby="pp-title">
+      <h2 id="pp-title" class="block-title">Publications <span class="count">{{ len $pubs }}</span></h2>
+      {{ with $pubs }}
+      <ol class="publication-list">{{ range . }}{{ partial "publication.html" (dict "item" .item "kind" .kind) }}{{ end }}</ol>
+      {{ else }}
+      <p class="empty">No publications linked to this project in the data file.</p>
+      {{ end }}
+    </section>
+
+    <section class="block" id="activities" aria-labelledby="pa-title">
+      <h2 id="pa-title" class="block-title">Activities <span class="count">{{ len $acts }}</span></h2>
+      {{ range $actGroups }}
+        <div class="activity-group" id="{{ .id }}">
+          <h3 class="group-title">{{ .t }} <span class="count">{{ len .items }}</span></h3>
+          <ol class="activity-rows">{{ range .items }}{{ partial "activity-row-compact.html" .page }}{{ end }}</ol>
+        </div>
+      {{ end }}
+      {{ if not $actGroups }}
+      <p class="empty">No activities linked to this project yet.</p>
+      {{ end }}
+    </section>
+  </div>
+</article>
+{{ end }}

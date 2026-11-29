@@ -1,0 +1,3 @@
+{{- $s := "" -}}
+{{- with .Params.summary }}{{ $s = . }}{{ else }}{{ with .Description }}{{ $s = . }}{{ else }}{{ $s = .Summary }}{{ end }}{{ end -}}
+{{- return $s -}}

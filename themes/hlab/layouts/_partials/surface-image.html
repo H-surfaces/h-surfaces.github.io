@@ -1,0 +1,16 @@
+{{- /* URL of the static image of a gallery entry. Input: dict "page", "image" (frontmatter value), "spec" (e.g. "720x540 q85").
+       A bare file name is looked up in the page bundle (and resized with Hugo); a path starting with "/" is a file in static/. */ -}}
+{{- $page := .page -}}
+{{- $p := .image | default "" -}}
+{{- $spec := .spec | default "720x540 q85" -}}
+{{- $url := "" -}}
+{{- if $p -}}
+  {{- if or (hasPrefix $p "/") (hasPrefix $p "http") -}}
+    {{- $url = cond (hasPrefix $p "/") ($p | relURL) $p -}}
+  {{- else -}}
+    {{- with $page.Resources.GetMatch $p -}}
+      {{- if eq .MediaType.SubType "svg" }}{{ $url = .RelPermalink }}{{ else }}{{ $url = (.Fill $spec).RelPermalink }}{{ end -}}
+    {{- else -}}{{ warnf "%s: image not found in the page bundle: %s" $page.File.Path $p }}{{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $url -}}

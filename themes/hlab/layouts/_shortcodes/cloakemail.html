@@ -1,0 +1,2 @@
+{{- $addr := .Get 0 -}}
+<a href="#" class="cloaked" data-u="{{ index (split $addr "@") 0 | base64Encode }}" data-d="{{ index (split $addr "@") 1 | base64Encode }}" onclick="this.href='mailto:'+atob(this.dataset.u)+'@'+atob(this.dataset.d)">{{ .Get 1 | default "email" }}</a>

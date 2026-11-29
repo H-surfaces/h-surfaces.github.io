@@ -1,0 +1,64 @@
+{{ define "main" }}
+{{- $cat := .Params.category | default "" -}}
+{{- $files := partial "fn/surface-files.html" . -}}
+{{- $refs := partial "fn/post-refs.html" . -}}
+{{- $img := partial "surface-image.html" (dict "page" . "image" .Params.image "spec" "900x675 q85") -}}
+<article class="entry surface">
+  <header class="page-head">
+    <div class="wrap surface-wrap surface-head">
+      <div class="surface-head-text">
+        <p class="eyebrow"><a href="{{ "gallery/" | relURL }}">Gallery</a>{{ with $cat }} · <a class="type {{ partial "fn/type-color.html" . }}" href="{{ printf "gallery/#%s" (urlize .) | relURL }}">{{ . }}</a>{{ end }}</p>
+        <h1>{{ .Title | partial "md.html" }}</h1>
+        {{ with .Params.subtitle }}<p class="post-subtitle lead">{{ . | partial "md.html" }}</p>{{ end }}
+        <div class="post-meta">
+          {{ partial "blog-author.html" . }}
+          <p class="post-dateline">
+            <span class="dateline-item">{{ partial "icon.html" "calendar-days" }} <time datetime="{{ .Date.Format "2006-01-02" }}"><span class="d-long">{{ .Date | time.Format ":date_long" }}</span><span class="d-short">{{ .Date | time.Format ":date_medium" }}</span></time></span>
+            {{ with $files.code }}<a class="dateline-item" href="{{ .url }}" rel="noopener" title="Repository with the code that reproduces the surface">{{ partial "icon.html" "code-branch" }} <span>{{ .label | default "Code" }}</span></a>{{ end }}
+            {{ partial "ai-badge.html" . }}
+          </p>
+        </div>
+
+
+        {{ with $files.all }}
+        <div class="surface-downloads">
+          <span class="dl-label">{{ partial "icon.html" "download" }} Download</span>
+          <ul>
+            {{ range . }}<li><a class="chip" href="{{ .url }}" download title="{{ .name }}">{{ .typeLabel }}{{ with .title }} · {{ . }}{{ end }}{{ with .size }} <span>{{ . }}</span>{{ end }}</a></li>{{ end }}
+          </ul>
+        </div>
+        {{ end }}
+      </div>
+      <figure class="surface-figure">
+        {{ if $img }}<img src="{{ $img }}" alt="{{ .Params.imageCaption | default (printf "Image of %s" (partial "plain.html" .Title)) }}">{{ with .Params.imageCaption }}<figcaption>{{ . | partial "md.html" }}</figcaption>{{ end }}
+        {{ else }}<div class="surface-ph surface-ph-lg">{{ partial "icon.html" "cube" }}<span>Image coming soon</span></div>{{ end }}
+      </figure>
+    </div>
+  </header>
+
+  <div class="wrap surface-wrap post-body">
+    {{ with .Params.summary }}
+    <div class="abstract" aria-label="Summary"><p class="abstract-label">Summary</p>{{ . | partial "md.html" }}</div>
+    {{ end }}
+
+    <div class="prose">{{ .Content }}</div>
+
+    {{ with $refs }}
+    <section class="block post-refs" id="references" aria-labelledby="refs-title">
+      <h2 id="refs-title" class="block-title">{{ partial "icon.html" "book-open" }} References <span class="count">{{ len . }}</span></h2>
+      <p class="muted refs-note">Published articles related to this surface.</p>
+      <ol class="publication-list">
+        {{ range . }}{{ partial "publication.html" (dict "item" .item "kind" .kind "noblog" true "numbered" true) }}{{ end }}
+      </ol>
+    </section>
+    {{ end }}
+
+    {{ partial "share-article.html" (dict "page" . "label" "surface gallery" "note" "Gallery entry") }}
+
+    <nav class="pager" aria-label="More surfaces">
+      {{ with .NextInSection }}<a class="prev" href="{{ .RelPermalink }}">← {{ .Title | partial "md.html" }}</a>{{ end }}
+      {{ with .PrevInSection }}<a class="next" href="{{ .RelPermalink }}">{{ .Title | partial "md.html" }} →</a>{{ end }}
+    </nav>
+  </div>
+</article>
+{{ end }}

@@ -1,0 +1,8 @@
+<header class="page-head">
+  <div class="wrap">
+    {{ with .eyebrow }}<p class="eyebrow">{{ . }}</p>{{ end }}
+    <h1>{{ .title | partial "md.html" }}</h1>
+    {{ with .lead }}<div class="lead">{{ . | partial "md.html" }}</div>{{ end }}
+    {{ with .feed }}<p class="feed-link"><a href="{{ . }}" title="Subscribe with your feed reader">{{ partial "icon.html" "rss" }} RSS feed</a></p>{{ end }}
+  </div>
+</header>

@@ -1,0 +1,25 @@
+{{- $t := . -}}
+{{- $defended := eq $t.status "defended" -}}
+<li class="thesis">
+  <p class="kicker">
+    {{- if $defended }}{{ with $t.defenseDate }}<span>Defended {{ time.AsTime . | time.Format ":date_long" }}</span>{{ end }}
+    {{- else }}<span class="badge badge-soft">In progress</span>{{ with $t.startDate }} <span>Started {{ time.AsTime . | time.Format ":date_medium" }}</span>{{ end }}{{ end }}
+    {{- with $t.university }} <span>· {{ . }}</span>{{ end }}
+  </p>
+  <h3 class="thesis-title">{{ with $t.url }}<a href="{{ . }}" rel="noopener">{{ end }}{{ $t.title | partial "md.html" }}{{ if $t.url }}</a>{{ end }}</h3>
+  <p class="thesis-meta">
+    <strong>{{ with $t.candidateUrl }}<a href="{{ . }}" rel="noopener">{{ end }}{{ $t.candidate }}{{ if $t.candidateUrl }}</a>{{ end }}</strong>
+    {{- with $t.supervisors }} · Supervised by {{ delimit . ", " " and " }}{{ end }}
+  </p>
+  {{- $extra := slice }}{{ with $t.grade }}{{ $extra = $extra | append . }}{{ end }}{{ range $t.mentions }}{{ $extra = $extra | append . }}{{ end }}
+  {{ with $extra }}<p class="thesis-mention">{{ delimit . " · " }}</p>{{ end }}
+  {{ with $t.program }}<p class="thesis-program">{{ . }}</p>{{ end }}
+  {{ with $t.projects }}
+  <p class="thesis-projects">Funded by:
+    {{- range $i, $code := . }}{{ if $i }},{{ end }} {{ $pp := where (where site.RegularPages "Section" "projects") "Params.projectCode" $code }}{{ with index $pp 0 }}<a href="{{ .RelPermalink }}">{{ $code }}</a>{{ else }}{{ $code }}{{ end }}{{ end }}
+  </p>
+  {{ end }}
+  {{ with $t.abstract }}
+  <details class="thesis-abstract"><summary>Abstract</summary><div>{{ . | partial "md.html" }}</div></details>
+  {{ end }}
+</li>

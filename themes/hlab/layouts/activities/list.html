@@ -1,0 +1,29 @@
+{{ define "main" }}
+{{- $acts := partial "fn/activities-sorted.html" . -}}
+{{ partial "page-head.html" (dict "eyebrow" "Agenda" "title" .Title "lead" .Content) }}
+<div class="wrap">
+  {{- $types := dict }}
+  {{- range $acts }}{{ $t := partial "fn/activity-type.html" .page }}{{ $types = merge $types (dict $t.key $t.label) }}{{ end }}
+  <div class="filters" role="group" aria-label="Filter by activity type">
+    <button type="button" class="chip" aria-pressed="true" data-filter="all">All <span>{{ len $acts }}</span></button>
+    {{ range $k, $v := $types }}<button type="button" class="chip" aria-pressed="false" data-filter="{{ $k }}">{{ $v }}</button>{{ end }}
+  </div>
+  {{- $nowU := now.Unix }}
+  {{- $up := slice }}{{ range $acts }}{{ if ge .end.Unix $nowU }}{{ $up = $up | append . }}{{ end }}{{ end }}
+  {{ with $up }}
+  <section class="year-group upcoming-group">
+    <h2 class="year">Upcoming</h2>
+    <ol class="activity-rows">{{ range sort . "ts" "asc" }}{{ partial "activity-row.html" .page }}{{ end }}</ol>
+  </section>
+  {{ end }}
+  {{- $past := slice }}{{ range $acts }}{{ if lt .end.Unix $nowU }}{{ $past = $past | append . }}{{ end }}{{ end }}
+  {{- $years := slice }}{{ range $past }}{{ if not (in $years .year) }}{{ $years = $years | append .year }}{{ end }}{{ end }}
+  {{ range $years }}
+  <section class="year-group">
+    <h2 class="year">{{ . }}</h2>
+    <ol class="activity-rows">{{ range where $past "year" . }}{{ partial "activity-row.html" .page }}{{ end }}</ol>
+  </section>
+  {{ end }}
+</div>
+{{ partial "filter-script.html" . }}
+{{ end }}

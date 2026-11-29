@@ -1,0 +1,3 @@
+{{- $name := site.Params.defaultAuthor -}}
+{{- with .Params.author }}{{ with .name }}{{ $name = . }}{{ end }}{{ end -}}
+{{- return $name -}}

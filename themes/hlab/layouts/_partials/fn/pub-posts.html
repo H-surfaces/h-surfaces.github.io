@@ -1,0 +1,9 @@
+{{- /* Blog posts and gallery entries that reference the given publication entry. */ -}}
+{{- $ids := partial "fn/pub-ids.html" . -}}
+{{- $out := slice -}}
+{{- range where site.RegularPages "Section" "in" (slice "blog" "gallery") -}}
+  {{- $hit := false -}}
+  {{- range .Params.publications }}{{ if in $ids (lower .) }}{{ $hit = true }}{{ end }}{{ end -}}
+  {{- if $hit }}{{ $out = $out | append . }}{{ end -}}
+{{- end -}}
+{{- return $out -}}

@@ -1,0 +1,26 @@
+{{- /* One <item> of a feed. Input: dict "p" (page).
+       Includes the full text (content:encoded): formulas become their TeX source and local links absolute. */ -}}
+{{- $p := .p -}}
+<item>
+      <title>{{ partial "plain.html" $p.Title }}{{ with $p.Params.subtitle }}: {{ partial "plain.html" . }}{{ end }}</title>
+      <link>{{ $p.Permalink }}</link>
+      <guid isPermaLink="true">{{ $p.Permalink }}</guid>
+      <pubDate>{{ $p.Date.Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}</pubDate>
+      {{- range partial "fn/authors.html" $p }}
+      <dc:creator>{{ .name }}</dc:creator>
+      {{- end }}
+      {{- with $p.Params.category }}
+      <category>{{ . }}</category>
+      {{- end }}
+      {{- $sum := $p.Params.summary | default $p.Summary | plainify | htmlUnescape | strings.TrimSpace -}}
+      {{- with $sum }}
+      <description>{{ partial "plain.html" . }}</description>
+      {{- end }}
+      {{- $html := $p.Content -}}
+      {{- $html = replaceRE `(?s)<span class="m" data-tex="([^"]*)">.*?<span class="m-end"></span>` "${1}" $html -}}
+      {{- $html = replaceRE `(href|src)="/([^/])` (printf `${1}="%s${2}` site.BaseURL) $html -}}
+      {{- $html = replace $html "]]>" "]]]]><![CDATA[>" -}}
+      {{- if $html }}
+      <content:encoded>{{ printf "<![CDATA[%s]]>" $html | safeHTML }}</content:encoded>
+      {{- end }}
+    </item>

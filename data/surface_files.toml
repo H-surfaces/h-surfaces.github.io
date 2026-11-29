@@ -1,0 +1,30 @@
+# File types for gallery entries ([[file]] in the frontmatter of content/gallery/<name>/index.md).
+#
+#   [[file]]
+#     type  = "obj"                 # one of the keys below (an unknown type is accepted: its label is the type in capitals)
+#     file  = "surface.obj"         # file in the entry's folder, or a path inside static/ ("/gallery/x.obj")
+#     title = "Genus 1"             # optional; shown after the type label ("OBJ · Genus 1")
+#     color = "#c98a96"             # optional, only for viewable types
+#     view  = false                 # optional; false = download only (not offered to the 3D viewer)
+#
+# label:  text of the download button
+# viewer: true = the 3D viewer ({{< obj >}}) can display it
+
+[obj]
+  label  = "OBJ"
+  viewer = true
+
+[evolver]
+  label = "Surface Evolver"
+
+[stl]
+  label = "STL"
+
+[ply]
+  label = "PLY"
+
+[mathematica]
+  label = "Mathematica"
+
+[matlab]
+  label = "MATLAB"

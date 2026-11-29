@@ -1,0 +1,24 @@
+{{- /* Authors of a page (context: page). Accepts a single [author] table or several [[author]] tables.
+       An author may carry `member = "Name as in data/members.toml"` (or `member = true` to use the author's own name):
+       the fields of that member (photo, institution, url, bio, orcid, arxiv, gscholar...) are used for whatever the
+       author does not define. Returns a slice of dicts; entries without a name are ignored. */ -}}
+{{- $raw := .Params.author -}}
+{{- $list := slice -}}
+{{- if reflect.IsSlice $raw }}{{ $list = $raw }}{{ else if reflect.IsMap $raw }}{{ $list = slice $raw }}{{ end -}}
+{{- $members := slice -}}{{- with hugo.Data.members }}{{ $members = .member | default slice }}{{ end -}}
+{{- $out := slice -}}
+{{- range $list -}}
+  {{- if and (reflect.IsMap .) .name -}}
+    {{- $a := . -}}
+    {{- $want := "" -}}
+    {{- if eq (printf "%T" $a.member) "string" }}{{ $want = $a.member }}{{ else if $a.member }}{{ $want = $a.name }}{{ end -}}
+    {{- $m := dict -}}
+    {{- if $want }}{{ range $members }}{{ if eq .name $want }}{{ $m = . }}{{ end }}{{ end }}{{ if not $m }}{{ warnf "%s: member %q not found in data/members.toml" page.File.Path $want }}{{ end }}{{ end -}}
+    {{- $e := dict -}}
+    {{- range $k, $v := $m }}{{ if $v }}{{ $e = merge $e (dict $k $v) }}{{ end }}{{ end -}}
+    {{- range $k, $v := $a }}{{ if $v }}{{ $e = merge $e (dict $k $v) }}{{ end }}{{ end -}}
+    {{- $e = merge (dict "institution" "" "photo" "" "url" "" "bio" "") $e -}}
+    {{- $out = $out | append $e -}}
+  {{- end -}}
+{{- end -}}
+{{- return $out -}}

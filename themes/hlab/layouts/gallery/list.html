@@ -1,0 +1,26 @@
+{{ define "main" }}
+{{ partial "page-head.html" (dict "eyebrow" "Visualization" "title" .Title "lead" .Content) }}
+<div class="wrap">
+  {{- $items := .Pages.ByDate.Reverse -}}
+  {{- $cats := dict -}}
+  {{- range $items }}{{ with .Params.category }}{{ $cats = merge $cats (dict (urlize .) .) }}{{ end }}{{ end -}}
+  {{ if $items }}
+  {{ if gt (len $cats) 0 }}
+  <div class="filters" role="group" aria-label="Filter by category">
+    <button type="button" class="chip" aria-pressed="true" data-filter="all">All <span>{{ len $items }}</span></button>
+    {{ range $slug, $name := $cats }}<button type="button" class="chip" aria-pressed="false" data-filter="{{ $slug }}">{{ $name }}</button>{{ end }}
+  </div>
+  {{ end }}
+  <div class="surface-grid">
+    {{ range $items }}{{ partial "surface-card.html" . }}{{ end }}
+  </div>
+  <p class="empty" id="no-items" hidden>No surfaces in this category.</p>
+  {{ partial "category-filter.html" . }}
+  {{ else }}
+  <div class="placeholder">
+    <svg viewBox="0 0 120 80" aria-hidden="true" class="placeholder-art"><path d="M10 60 C 30 10, 50 10, 60 40 S 90 70, 110 20" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M10 40 C 30 70, 50 70, 60 40 S 90 10, 110 60" fill="none" stroke="currentColor" stroke-width="1" opacity=".5"/></svg>
+    <p><strong>Coming soon.</strong> This gallery will gather visualizations of the surfaces studied by the group.</p>
+  </div>
+  {{ end }}
+</div>
+{{ end }}

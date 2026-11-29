@@ -1,0 +1,226 @@
+# Web del grupo «CMC lab Granada-Jaén» (Hugo)
+
+Sitio estático generado con [Hugo](https://gohugo.io) (≥ 0.169) y un tema propio, `hlab`
+(`themes/hlab`). Estilo formal: Source Serif 4 para el texto y Source Sans 3 para los títulos.
+**No se carga ningún recurso externo** (fuentes, iconos, KaTeX, JavaScript de terceros): todo está en el
+repositorio, y las fórmulas se renderizan en el servidor.
+
+## Cómo trabajar
+
+```bash
+hugo server --renderToMemory --disableFastRender   # vista previa en http://localhost:1313
+hugo --gc --minify                                             # construye el sitio en public/
+```
+
+* La configuración de la vista previa está en `.claude/launch.json`. `--renderToMemory` es necesario
+  en Hugo 0.169+: sin él el servidor sirve lo que haya en `public/` y se desincroniza al construir a mano.
+* El servidor a veces **no detecta cambios en plantillas, CSS o ficheros nuevos**. Si algo no se ve
+  reflejado, reinicia el servidor y recarga la página.
+* Antes de publicar, pon la URL definitiva en `baseURL` (`hugo.toml`); la usan el RSS y las etiquetas
+  canónicas. `public/` se regenera entero (`rm -rf public; hugo --gc --minify`).
+* En TOML, **todas las claves sueltas deben ir antes de las tablas** (`[event]`, `[author]`,
+  `[[file]]`…). Las entradas con fecha futura no se publican.
+
+## Dónde se edita cada cosa
+
+| Qué | Dónde |
+|---|---|
+| Textos generales, menú, autor por defecto, hero, «Where to find us», logos de financiadores | `hugo.toml` |
+| Miembros de la portada (foto, bio, institución, enlaces) | `data/members.toml` |
+| Publicaciones (artículos, actas, preprints) | `data/publications.toml` |
+| Tesis doctorales | `data/theses.toml` |
+| Niveles de uso de IA (textos del indicador) | `data/ai_usage.toml` |
+| Colores por tipo de actividad / categoría | `data/type_colors.toml` |
+| Tipos de fichero de la galería | `data/surface_files.toml` |
+| Actividades | `content/activities/*.md` |
+| Proyectos | `content/projects/*.md` |
+| Noticias | `content/news/*.md` |
+| Entradas del blog | `content/blog/*.md` |
+| Galería de superficies | `content/gallery/<nombre>/index.md` + ficheros |
+| Imágenes (personas, logos, actividades) | `static/img/…` |
+
+Plantillas de creación (`hugo new …`): `themes/hlab/archetypes/` (actividades, noticias, blog, galería).
+
+## Portada
+
+Secciones: presentación (`[params.hero]`, con noticias recientes a la derecha si las hay), miembros,
+últimas actividades, últimas publicaciones y «Where to find us» (con próximos eventos).
+
+* `params.newsMaxAgeDays` (90): las noticias más antiguas desaparecen de la portada.
+* `params.latestPublications` (8): total de entradas en «Latest publications». **Siempre se listan todos
+  los preprints** y el resto de plazas se rellena con lo publicado, del año más reciente al más antiguo.
+* Botones «View all activities / publications» al final de cada sección.
+* `params.about` (pie de página) y `params.contact` (sedes; `email` vacío = oculto).
+
+## Actividades
+
+Un fichero por actividad en `content/activities/` (URL `/activities/<nombre>/`). Campos principales:
+`title`, `summary` (tarjeta), `description` (resumen destacado), `date`, `projects = ["código"]`,
+`image`, y el bloque `[event]` con `name`, `acronym` (se muestra como `<abbr>` con el nombre completo en
+el tooltip), `url`, `location`, `type`, `dateBegin`, `dateEnd`. Opcional `[author]` (si no, se usa
+`params.defaultAuthor`) y `[file]` con `slides` / `notes`.
+
+* El **tipo** (talk, course, conference, organization, attendance, outreach, seminar) se toma de
+  `activityType`, o de las etiquetas/categorías (`outreach`…), o de `event.type`.
+* Las actividades se agrupan por tipo en `/activities/` y en cada proyecto, y se vinculan a un proyecto
+  por su `projectCode`.
+
+## Proyectos
+
+`content/projects/*.md`: `projectCode` (identificador único), `acronym`, `PR`, `budget`, `startDate`,
+`endDate`, `teamInfo`, `showStats` (false oculta el panel de cifras), tablas `[[financialSupport]]` y
+`[[member]]`. Cada proyecto lista automáticamente sus publicaciones y actividades.
+
+## Publicaciones
+
+`data/publications.toml`: dos listas, `[[paper]]` (artículos y preprints) y `[[proceeding]]` (actas). Cada `[[paper]]` empieza por `preprint = true | false`, que indica si es un preprint (se muestra en «Preprints» y siempre en la portada) o un artículo publicado o aceptado. Campos de cada entrada:
+`title` (admite LaTeX), `abstract`, `DOI`, `mrcode`, `zbl`, `toAppear`, `openAccess` /
+`openAccessUrl`, `projects`, `[[…author]]` (`name`, `url`, `mathscinet`) y `[….journal]` /
+`[….conference]` (`name`, `abbr`, `volume`, `number`, `year`, `pageStart`, `pageEnd`) y `[….arxiv]`
+(`id`, `category`).
+
+* En un preprint, la referencia se muestra como `arXiv:<id> [<categoría>]` con enlace a
+  `https://arxiv.org/abs/<id>`; el botón «arXiv» abre también la página del artículo en arXiv (no el PDF).
+* Botón **«PDF»** (siempre que haya alguna fuente), con esta prioridad: 1) el DOI (o `openAccessUrl`) si la
+  entrada es de acceso abierto (`openAccess = "true"`); 2) el PDF en arXiv (`https://arxiv.org/pdf/<id>`);
+  3) el campo opcional `pdf` o `url`, que solo se usa si no hay ninguno de los dos anteriores: una URL
+  (`https://…`) o un fichero dentro de `static/` (`pdf/mi-articulo.pdf`). El orden de los botones es
+  PDF, DOI, arXiv, MR y zbMATH.
+* **Aspecto de los enlaces** (`params.publicationLinks` en `hugo.toml`): `"icons"` (por defecto) muestra PDF, DOI y
+  arXiv como iconos (con su texto en el tooltip) en el mismo sitio que antes, a la derecha de la línea de la
+  revista, y las listas no llevan número; MR, zbMATH y «Blog post» siguen como botones de texto. `"classic"` vuelve
+  al diseño original (lista numerada con botones de texto). Las referencias de las entradas de blog y de galería
+  conservan siempre el número y los botones de texto. Una copia del diseño original (plantilla, CSS e iconos) está
+  en `tools/backup-classic-publications/`; se puede borrar cuando ya no haga falta.
+* El icono de acceso abierto enlaza al DOI (o a `openAccessUrl`).
+* El orden es por año descendente; una entrada sin año va la primera.
+
+## Tesis
+
+`data/theses.toml` (los datos actuales son de ejemplo). Los campos están descritos en la cabecera del fichero.
+
+## Noticias
+
+`content/news/*.md` con `title`, `date`, `summary`, `image` opcional. Feed RSS: `/news/index.xml`.
+
+## Blog
+
+`content/blog/*.md`. Campos: `title`, `subtitle`, `date`, `category` (filtro y color), `summary`, `image`,
+`publications` (DOI / arXiv / `key` de `data/publications.toml`: se listan como «References» y la lista
+de publicaciones enlaza de vuelta), `license` / `licenseUrl` (por defecto `params.blog`). El tiempo de
+lectura se calcula siempre automáticamente.
+
+* **Autores:** un solo `[author]` (cabecera con foto) o varios `[[author]]` (pila de avatares, nombres
+  separados con «&» e instituciones numeradas si difieren). Cada autor admite `name`, `institution`,
+  `url`, `photo`, `bio` y `member = true` (o el nombre exacto de `data/members.toml`) para heredar foto,
+  institución, web y enlaces; lo escrito en la entrada prevalece. El email no se muestra.
+* **«About the author(s)»** aparece al final solo para los autores con `bio`.
+* **Uso de IA:** bloque `[ai_usage]` con `level` (1–5), `label`, `tool`, `note`; se muestra como «AI: n/5»
+  con tooltip.
+* La cabecera incluye el icono de la licencia (texto al pasar el ratón) y «Share this article»
+  (cita, BibTeX y botón de correo con asunto y resumen).
+* **Texto justificado (opcional):** con `justify = true` en el frontmatter de una entrada (o `params.blog.justify = true`
+  en `hugo.toml` para todas; por defecto `false`) el cuerpo se justifica con guiones automáticos (`text-align: justify` +
+  `hyphens: auto` + `text-wrap: pretty` en los párrafos, solo CSS, solo en pantallas de 700 px o más; las listas quedan
+  alineadas a la izquierda; las fórmulas, el código y los enlaces no se parten). Los cortes los decide el navegador según
+  el idioma de `<html lang>`. Un `justify` en la entrada prevalece sobre el valor global.
+* El resumen (`summary`), las referencias, «About the authors» y «Share this article» (con la licencia) de las entradas de blog y de galería tienen el mismo ancho que el texto (`--measure` en `main.css`, 70 caracteres).
+* Portada del blog: bloque «Latest posts» (`params.blog.latestCount`) y archivo por años con filtro por
+  categoría.
+
+### RSS
+
+Dos feeds, uno por sección: `/blog/index.xml` y `/news/index.xml` (plantillas `layouts/blog/rss.xml` y
+`layouts/news/rss.xml`; las demás secciones no generan feed). Cada elemento incluye título, autores y
+categoría (blog), resumen (`description`) y **texto completo** (`content:encoded`), con las fórmulas
+sustituidas por su código TeX y los enlaces locales convertidos en absolutos. Se incluyen como máximo
+`params.blog.feedLimit` elementos (15). Hay un enlace «RSS feed» en `/blog/` y `/news/` y etiquetas de
+autodescubrimiento en todas las páginas.
+
+## Galería de superficies
+
+Cada superficie es un *page bundle*: `content/gallery/<nombre>/index.md` con sus ficheros al lado
+(`hugo new gallery/mi-superficie`). Frontmatter: `title`, `subtitle`, `date`, `category`, `summary`,
+`image`, `publications`, `license`, `[author]`, `[ai_usage]`, `[code]` (enlace al repositorio) y una lista
+`[[file]]` con `type` (`obj`, `evolver`, `stl`, `ply`, `mathematica`, `matlab`… según
+`data/surface_files.toml`), `file` (en la carpeta de la entrada o ruta dentro de `static/`), `title`,
+`color` y `view = false` (solo descarga).
+
+### Visor 3D
+
+El shortcode `{{< obj >}}` carga un `.obj` (clic para cargarlo; three.js empaquetado en
+`themes/hlab/assets/js/obj-viewer.min.js`). Parámetros: `file`, `caption`, `ratio`, `autoload`, `color`
+(cara exterior) y `colorback` (cara interior). El panel flotante «Options» (movible, contraíble y
+ocultable) ofrece:
+
+* **Cortes** por semiespacios perpendiculares a los ejes (combinables), con el plano visible u ocultable.
+* **Color según función:** curvatura media H o de Gauss K, estimadas sobre la malla (escala cortada en el
+  percentil 98 con un ancho mínimo proporcional al tamaño de la superficie; casilla «Fit the scale to the
+  data»). El signo de H usa la normal de la cara exterior. `curvature = false` en el frontmatter oculta
+  esta sección (útil si la métrica del modelo no es la euclídea).
+* **Apariencia:** opacidad, fondo (página / claro / oscuro), ejes (ocultos al inicio), resaltado del borde
+  y «solo borde».
+* **Imagen:** guarda un PNG de la vista actual.
+* **Simetrías:** ver abajo.
+
+**Simetrías.** Para mostrar la superficie completa a partir de una pieza fundamental, marca el fichero de
+la pieza con `role = "piece"` en su `[[file]]` y declara un grupo con generadores (ejemplos:
+`content/gallery/schwarz-p-s2xr`, `content/gallery/catenoid-wedge`):
+
+```toml
+[symmetry]
+  # swap_colors = true      # intercambia los colores de las caras en las copias que invierten la orientación
+  [[symmetry.generator]]
+    type = "reflection"; normal = [1, 0, 0]; label = "Reflection in x = 0"   # point = [..] opcional
+  [[symmetry.generator]]
+    type = "rotation"; axis = [0, 0, 1]; order = 3                           # o angle (grados), point
+  [[symmetry.generator]]
+    type = "inversion"; center = [0, 0, 0]; radius = 1
+```
+
+Tipos: `reflection`, `rotation`, `inversion`, `translation` (`vector`, `repeat = n` copias a cada lado) y
+`matrix` (12 números, matriz afín 3×4 por filas). El visor genera el grupo (máx. 512 elementos), une las
+copias soldando los vértices comunes (sombreado continuo; las costuras no cuentan como borde) y ofrece una
+casilla por generador en «Symmetries». La pieza debe ser un dominio fundamental (sin solapamientos).
+Por defecto el color de las caras continúa a través de los espejos; la casilla «Swap the face colours on
+mirrored copies» (o `swap_colors = true`) lo invierte en las copias que invierten la orientación.
+
+## Miembros y enlaces
+
+`data/members.toml` admite: `name`, `role`, `institution`, `photo`, `bio` (Markdown), `url`, `email`,
+`orcid`, `mrauthid` (MathSciNet), `zbmathid`, `arxiv`, `gscholar`, `researchgate`, `linkedin`, `twitter`,
+`mastodon` (`"@usuario@instancia"`, el enlace lleva `rel="me"`) y `bluesky` (`"usuario.bsky.social"`).
+Sin foto se muestra un avatar con las iniciales.
+
+## Texto con Markdown, HTML y fórmulas
+
+Se interpretan como Markdown en línea (con HTML suelto como `<abbr>`, `<sup>` y fórmulas LaTeX) los títulos,
+subtítulos, resúmenes y descripciones; `event.name`, `event.acronym` y `event.location`; la `institution` de
+los autores; `label` y `tool` de `ai_usage`; y las bios. Las fórmulas se escriben con `$…$`, `\(…\)`,
+`$$…$$` o `\[…\]` y se renderizan en el servidor (`transform.ToMath`; ver
+`layouts/_markup/render-passthrough.html`). En atributos y metadatos (tooltips, `<title>`, RSS) se usa la
+versión en texto plano. Otros campos (categorías, instituciones de los socios de un proyecto…) son texto.
+
+## Aspecto y recursos propios
+
+* **Fuentes:** variables, WOFF2 en `themes/hlab/static/fonts/` con sus licencias OFL (`themes/hlab/assets/css/fonts.css`).
+* **KaTeX:** solo la hoja de estilos y las fuentes (`themes/hlab/assets/css/katex.css`, `themes/hlab/static/fonts/katex/`).
+* **Iconos:** Font Awesome Free, Academicons y Material Design Icons (el icono de PDF), incrustados como máscaras
+  SVG en `themes/hlab/assets/css/icons.css`, generado con `python3 tools/build-icons.py`. Las fuentes están en
+  una **copia local** (`tools/icon-sources/`, con sus licencias; solo los SVG usados y los conjuntos completos comprimidos en
+  `full-sets.tar.gz`): para añadir un icono basta apuntar su nombre en el script o dejar un SVG en
+  `tools/icon-sources/custom/`, y volver a ejecutarlo (instrucciones en
+  `tools/icon-sources/README.md`). Uso: `{{ partial "icon.html" "nombre" }}`.
+  MathSciNet y zbMATH se muestran como distintivos de texto («MR», «zb»).
+* **Imagen de la cabecera de la portada:** dibujo de línea de una superficie mínima con su borde (por defecto una
+  catenoide), en `themes/hlab/static/img/hero-surface.svg`. El CSS la usa como máscara pintada con el color de
+  acento (`.hero::before` en `main.css`, con su opacidad en claro, oscuro y móvil), así que sirve en ambos modos.
+  Se genera con `python3 tools/make-hero-surface.py [catenoid|enneper|helicoid] [--az grados] [--el grados]`.
+* **Colores por tipo:** `data/type_colors.toml` (los no listados salen en gris); soporte de modo oscuro.
+* **Visor 3D:** `tools/obj-viewer/viewer.src.js` se empaqueta con `tools/build-viewer.sh` (requiere
+  node/npm; three.js r187, licencia MIT).
+
+## Licencias de terceros
+
+Source Serif 4, Source Sans 3 y Academicons (SIL OFL 1.1), Font Awesome Free (iconos CC BY 4.0, código MIT),
+KaTeX (MIT) y three.js (MIT).

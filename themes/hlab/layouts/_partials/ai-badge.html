@@ -1,0 +1,27 @@
+{{- /* Badge "AI: n/5" with tooltip. Input: a page with an optional [ai_usage] table. */ -}}
+{{ $page := . }}{{ with partial "fn/ai-usage.html" . }}
+<span class="dateline-item ai-badge" tabindex="0" aria-describedby="ai-tip">
+  {{ partial "icon.html" "robot" }} <span>AI: {{ .n }}/5</span> <span class="ai-info">{{ partial "icon.html" "circle-info" }}</span>
+  <span class="ai-tip" id="ai-tip" role="tooltip">
+    <strong>Level {{ .n }} · {{ .word }}</strong>
+    <span>{{ .text }}</span>
+    {{ with .tool }}<span class="ai-tool"><b>Tool:</b> {{ . | partial "md.html" }}</span>{{ end }}
+    {{ with .label }}<em>{{ . | partial "md.html" }}</em>{{ end }}
+  </span>
+</span>
+{{ if not ($page.Store.Get "aiTipJs") }}{{ $page.Store.Set "aiTipJs" true }}
+<script>
+/* keep the tooltip under the badge, but inside the window */
+document.querySelectorAll('.ai-badge').forEach(function(b){
+  var t=b.querySelector('.ai-tip'); if(!t) return;
+  function place(){
+    t.style.transform='';
+    var r=t.getBoundingClientRect(), vw=document.documentElement.clientWidth, m=12, dx=0;
+    if(r.right>vw-m) dx=vw-m-r.right;
+    if(r.left+dx<m) dx=m-r.left;
+    if(dx) t.style.transform='translateX('+Math.round(dx)+'px)';
+  }
+  ['mouseenter','focus','focusin','touchstart'].forEach(function(ev){ b.addEventListener(ev,function(){ place(); requestAnimationFrame(place); }); });
+});
+</script>
+{{ end }}{{ end }}

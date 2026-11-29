@@ -1,0 +1,8 @@
+{{- /* Joins a slice of strings: "A", "A and B", "A, B and C". */ -}}
+{{- $n := len . -}}
+{{- $s := "" -}}
+{{- range $i, $x := . -}}
+  {{- if $i }}{{ if eq (add $i 1) $n }}{{ $s = printf "%s and " $s }}{{ else }}{{ $s = printf "%s, " $s }}{{ end }}{{ end -}}
+  {{- $s = printf "%s%s" $s $x -}}
+{{- end -}}
+{{- return $s -}}

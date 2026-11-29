@@ -1,0 +1,21 @@
+# Colour of the type of an activity and of the category of a blog post / gallery entry.
+#
+#   slug = "colour"
+#
+# The slug is the lower-case, hyphenated name: "talk", "research", "self-shrinkers"...
+# Colours: granate | blue | green | amber | teal | plum | gray
+# (defined in themes/hlab/assets/css/main.css as --c-<name>, with a lighter version for dark mode).
+# Anything that is not listed here (a new category, for instance) is shown in GRAY.
+
+# Activity types
+talk         = "granate"
+course       = "amber"
+outreach     = "green"      # also the blog category "Outreach"
+organization = "blue"
+conference   = "blue"
+attendance   = "teal"
+seminar      = "plum"
+
+# Blog categories
+research     = "granate"
+tutorials    = "amber"

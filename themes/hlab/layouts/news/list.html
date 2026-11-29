@@ -1,0 +1,22 @@
+{{ define "main" }}
+{{ partial "page-head.html" (dict "eyebrow" "What's new" "title" .Title "lead" .Content "feed" ((.OutputFormats.Get "rss").RelPermalink | default "")) }}
+<div class="wrap narrow">
+  {{ with .Paginator.Pages }}
+  <ol class="news-list">
+    {{ range . }}{{ $p := . }}
+    <li class="news-item{{ if .Params.image }} has-image{{ end }}">
+      {{ with .Params.image }}<a class="news-image" href="{{ $p.RelPermalink }}" tabindex="-1" aria-hidden="true"><img src="{{ . | relURL }}" alt="" loading="lazy"></a>{{ end }}
+      <div>
+        <p class="kicker"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time></p>
+        <h2 class="news-title"><a href="{{ .RelPermalink }}">{{ .Title | partial "md.html" }}</a></h2>
+        <p class="news-summary">{{ partial "md-excerpt.html" (dict "text" (.Params.summary | default .Summary) "n" 260) }}</p>
+      </div>
+    </li>
+    {{ end }}
+  </ol>
+  {{ partial "pagination.html" $ }}
+  {{ else }}
+  <p class="empty">No news yet.</p>
+  {{ end }}
+</div>
+{{ end }}

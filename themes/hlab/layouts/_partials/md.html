@@ -1,0 +1,3 @@
+{{- /* Inline Markdown for titles, summaries, etc. Formulas ($...$, $$...$$, \(...\), \[...\]) are rendered on the server:
+       markdownify applies layouts/_markup/render-passthrough.html (transform.ToMath), so no JavaScript is needed. */ -}}
+{{- return (. | default "" | string | markdownify) -}}
