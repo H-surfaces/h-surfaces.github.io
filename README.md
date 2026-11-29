@@ -224,3 +224,20 @@ versión en texto plano. Otros campos (categorías, instituciones de los socios 
 
 Source Serif 4, Source Sans 3 y Academicons (SIL OFL 1.1), Font Awesome Free (iconos CC BY 4.0, código MIT),
 KaTeX (MIT) y three.js (MIT).
+
+## Tareas del proyecto (Backlog.md)
+
+Las tareas pendientes están en `backlog/` (ficheros Markdown, versionados con el resto del proyecto) y se gestionan con
+[Backlog.md](https://github.com/MrLesk/Backlog.md) (`brew install backlog-md`):
+
+```bash
+backlog task list                              # tareas por estado
+backlog task 4                                 # ver una tarea
+backlog task create "Título" -d "Por qué" --ac "Criterio de aceptación" --priority medium -l etiqueta
+backlog task edit 4 -s "In Progress"           # cambiar de estado (To Do → In Progress → Done)
+backlog board                                  # tablero Kanban en la terminal
+backlog browser                                # interfaz web en http://127.0.0.1:6420
+backlog task archive 4                         # archivar una tarea terminada
+```
+
+Los commits son manuales (`auto_commit: false` en `backlog/config.yml`). No se editan a mano los ficheros de `backlog/tasks/`.

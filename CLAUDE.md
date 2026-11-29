@@ -71,5 +71,32 @@ Tesis en `data/theses.toml`; autores y emails de ejemplo en las entradas de gale
 provisional (afecta al RSS y a las URL canónicas). Faltan los datos de año/volumen de una publicación aceptada en
 *American Journal of Mathematics* (aparece como "To appear in").
 
-## Ideas pendientes
-* Imágenes de cabecera para el resto de páginas (reutilizar `make-hero-surface.py` con enneper/helicoid u otras superficies).
+## Tareas pendientes
+Se gestionan con **Backlog.md** (carpeta `backlog/`, versionada; `backlog task list`, `backlog board`, `backlog browser`). Ya no se
+listan aquí: datos de ejemplo por sustituir (TASK-1), `baseURL` definitivo (TASK-2), datos de la publicación aceptada (TASK-3),
+imágenes de cabecera del resto de páginas (TASK-4) y ancho del pager del blog (TASK-5). Los cambios en las tareas se hacen
+con el CLI (`backlog task edit …`), no editando los ficheros a mano; `auto_commit` está desactivado, así que los commits son manuales.
+
+<!-- BACKLOG.MD GUIDELINES START -->
+<!-- backlog.md-instructions-version: 1.57.4 -->
+<CRITICAL_INSTRUCTION>
+
+## Backlog.md Workflow
+
+This project uses Backlog.md for task and project management.
+
+**At the beginning of each conversation in this project, run `backlog instructions overview` before answering or taking action. Re-read it only if you have not read it yet in the current conversation.**
+
+Use the overview to decide whether to search, read, create, or update Backlog tasks.
+
+Before task lifecycle actions, read the matching detailed guide:
+- `backlog instructions task-creation` before creating or splitting tasks
+- `backlog instructions task-execution` before planning, changing status or assignee, adding a plan or implementation notes, or implementing task work
+- `backlog instructions task-finalization` before checking acceptance criteria, writing final summaries, or moving tasks to terminal statuses
+
+Use `backlog <command> --help` before running unfamiliar commands. Help shows options, fields, and examples.
+
+Do not edit Backlog task, draft, document, decision, or milestone markdown files directly. Use the `backlog` CLI so metadata, relationships, and history stay consistent.
+
+</CRITICAL_INSTRUCTION>
+<!-- BACKLOG.MD GUIDELINES END -->
