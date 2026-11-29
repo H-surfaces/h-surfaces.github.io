@@ -1,5 +1,4 @@
 # PhD theses supervised by H-lab members.
-# NOTE: the entries below are SAMPLE DATA (invented). Replace them with the real ones.
 #
 # Fields:
 #   title        Thesis title (LaTeX allowed: $...$)
@@ -19,7 +18,7 @@
 
 [[thesis]]
   title        = "Superficies invariantes en el espacio euclídeo y en el espacio de Lorentz-Minkowski"
-  candidate    = "Paula Carretero Hermnoso"
+  candidate    = "Paula Carretero Hermoso"
   supervisors  = ["Ildefonso Castro", "Ildefonso Castro-Infantes"]
   university   = "Universidad de Jaén"
   # program      = "Interuniversity PhD Programme in Mathematics"
@@ -44,10 +43,10 @@
   abstract     = ""
 
 [[thesis]]
-  title        = "Minimal graphs in three-dimensioonal Killing submersions"
+  title        = "Minimal graphs in three-dimensional Killing submersions"
   candidate    = "Andrea Del Prete"
   supervisors  = ["José M. Manzano", "Barbara Nelli"]
-  university   = "Università degli Studi dell'Aquila & Universida de Jaén (cotutela internacional)"
+  university   = "Università degli Studi dell'Aquila & Universidad de Jaén (cotutela internacional)"
   mentions     = ["International Doctorate", "Co-tutelle with Università dell’Aquila"]
   # program      = "PhD Programme in Mathematics"
   status       = "defended"
