@@ -18,8 +18,7 @@ projects    = []   # Funding project codes, e.g. ["PID2025-174972NB-I00"]
 tags        = []
 categories  = []
 
-external = true    # false = given by the default author (params.defaultAuthor)
-
+# Only if the activity is given by someone other than params.defaultAuthor
 [author]
   name        = ""
   role        = ""

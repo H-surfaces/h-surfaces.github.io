@@ -54,7 +54,14 @@ Secciones: presentación (`[params.hero]`, con noticias recientes a la derecha s
 
 ## Actividades
 
-Un fichero por actividad en `content/activities/` (URL `/activities/<nombre>/`). Campos principales:
+Un fichero por actividad en `content/activities/` (URL `/activities/<nombre>/`). **Nombre del fichero:**
+`año-tipo-autor-lugar[-detalle].md`, todo en minúsculas, sin tildes y con guiones (p. ej. `2026-talk-manzano-nancy.md`,
+`2025-course-castro-manzano-jaen.md`). `año` es el de la actividad; `tipo` es el de la agrupación de la web (talk,
+course, outreach, organization, seminar, attendance); `autor` es el apellido de quien la da (varios, separados por
+guion; `torralbo` si no hay bloque `[author]`); `lugar` es la ciudad en inglés (`seville`, `bucharest`); `detalle` solo se
+añade si dos actividades coincidirían en los cuatro campos anteriores (`-cafe-mates`, `-enem`…). No hay campo
+`external`: todas las actividades son del equipo, y el bloque `[author]` indica quién la da cuando no es el autor por defecto.
+Campos principales:
 `title`, `summary` (tarjeta), `description` (resumen destacado), `date`, `projects = ["código"]`,
 `image`, y el bloque `[event]` con `name`, `acronym` (se muestra como `<abbr>` con el nombre completo en
 el tooltip), `url`, `location`, `type`, `dateBegin`, `dateEnd`. Opcional `[author]` (si no, se usa

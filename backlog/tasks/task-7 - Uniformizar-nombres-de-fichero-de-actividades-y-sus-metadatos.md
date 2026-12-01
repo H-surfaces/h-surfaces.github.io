@@ -1,9 +1,10 @@
 ---
 id: TASK-7
 title: Uniformizar nombres de fichero de actividades y sus metadatos
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-01T13:02:57Z'
+updated_date: '2026-12-01T13:10:43Z'
 labels:
   - contenido
   - actividades
@@ -21,10 +22,18 @@ Hay 55 ficheros en content/activities con nombres heterogéneos (2015-Granada, 2
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Se decide y se documenta la nomenclatura definitiva de los ficheros (propuesta: año-tipo-autor-lugar.md)
-- [ ] #2 Se elimina el campo external de todas las actividades y de las plantillas/archetypes, comprobando que ninguna plantilla de themes/hlab lo usa
-- [ ] #3 Todos los ficheros de content/activities se renombran con git mv siguiendo la convención, sin colisiones
-- [ ] #4 Se decide si se mantienen las URLs antiguas mediante aliases
-- [ ] #5 hugo --gc --minify compila sin avisos y las páginas de actividades, proyectos e inicio muestran lo mismo que antes (mismo número de páginas)
-- [ ] #6 README.md y CLAUDE.md documentan la convención y desaparece la mención a external
+- [x] #1 Se decide y se documenta la nomenclatura definitiva de los ficheros (propuesta: año-tipo-autor-lugar.md)
+- [x] #2 Se elimina el campo external de todas las actividades y de las plantillas/archetypes, comprobando que ninguna plantilla de themes/hlab lo usa
+- [x] #3 Todos los ficheros de content/activities se renombran con git mv siguiendo la convención, sin colisiones
+- [x] #4 Se decide si se mantienen las URLs antiguas mediante aliases
+- [x] #5 hugo --gc --minify compila sin avisos y las páginas de actividades, proyectos e inicio muestran lo mismo que antes (mismo número de páginas)
+- [x] #6 README.md y CLAUDE.md documentan la convención y desaparece la mención a external
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Nomenclatura final: año-tipo-autor-lugar[-detalle].md; en las colisiones se añade un detalle descriptivo (cafe-mates, enem…) en lugar del sufijo numérico -2. Hecho el renombrado de los 55 ficheros con git mv y eliminado external. Datos incoherentes corregidos: 2024-outreach-castro-jaen-cafe-mates (date pasa a 2024-03-14), 2025-outreach-castro-jaen-bar (date, dateBegin y dateEnd pasan a 2025-03-13, de 20:30 a 21:30) y el minicurso de Jaén (autor José M. Manzano, event.type course, renombrado a 2025-course-manzano-jaen).
+
+Decidido: sin aliases; las URLs antiguas dejan de existir (la web aún no tiene baseURL definitivo).
+<!-- SECTION:NOTES:END -->

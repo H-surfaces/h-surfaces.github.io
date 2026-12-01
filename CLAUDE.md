@@ -47,6 +47,9 @@ la conversación con la persona usuaria, en español. Estilo formal: Source Seri
 * **Portada**: `latestPublications` (8) = todos los preprints + lo publicado más reciente; lista de publicaciones centrada y
   de 800 px máx.; botones "View all…"; imagen de cabecera = catenoide en SVG usada como máscara (`tools/make-hero-surface.py`,
   una sola capa de máscara porque en Safari fallaba la composición). **Pendiente**: imágenes de cabecera para el resto de páginas.
+* **Actividades**: ficheros `content/activities/año-tipo-autor-lugar[-detalle].md` (minúsculas, sin tildes; tipo = el que calcula
+  `fn/activity-type.html`; lugar = ciudad en inglés; detalle solo si hay colisión). No existe el campo `external` (venía de la web
+  personal de la persona usuaria): todo es del equipo y `[author]` solo se pone si no habla el autor por defecto. Ver README.
 * **Blog**: varios autores (`[[author]]`, pila de avatares, "&" en cursiva serif), `member = true` + `bio` →
   "About the authors"; email nunca visible; icono de licencia con tooltip; botón "Share by email" (asunto con `%20`, cuerpo con
   resumen + enlace); RSS separado `/blog/index.xml` y `/news/index.xml` (texto completo, 15 elementos, fórmulas como TeX);
