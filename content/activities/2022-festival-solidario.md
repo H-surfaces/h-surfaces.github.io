@@ -13,7 +13,7 @@ math        = true
 # Categorization of the entry
 tags        = []  # Comma separated list
 categories  = ["dissemination"]
-projects    = ["PID2019-111531GA-I00", "E-FQM-309-UGR18"] # List of projects code that funded the talk
+projects    = ["PID2019-111531GA-I00"] # List of projects code that funded the talk
 
 external = false # Change to true if it is a talk given by a different author
 
