@@ -8,7 +8,8 @@
     <div class="wrap narrow">
       <p class="eyebrow"><a href="{{ "activities/" | relURL }}">Activities</a> · <span class="type {{ partial "fn/type-color.html" $type.key }}">{{ $type.label }}</span></p>
       <h1>{{ .Title | partial "md.html" }}</h1>
-      <p class="byline">{{ with .Params.author }}{{ with .url }}<a href="{{ . }}" rel="noopener">{{ end }}{{ end }}{{ partial "fn/activity-author.html" . }}{{ with .Params.author }}{{ if .url }}</a>{{ end }}{{ with .institution }} <span class="muted">· {{ . | partial "md.html" }}</span>{{ end }}{{ end }}</p>
+      {{- partial "fn/require-author.html" . }}
+      <div class="post-meta">{{ partial "blog-author.html" . }}</div>
     </div>
   </header>
   <div class="wrap narrow entry-layout">

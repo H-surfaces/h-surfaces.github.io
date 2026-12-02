@@ -14,6 +14,9 @@ math        = true
 tags        = []  # Comma separated list
 categories  = []
 
+[[author]]
+  name        = "Francisco Torralbo"
+  member      = true
 
 [event]
   name      = "Geometry Seminar"

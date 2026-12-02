@@ -14,12 +14,13 @@ projects    = ["PID2019-111531GA-I00"] # List of projects code that funded the t
 tags        = []  # Comma separated list
 categories  = []
 
+[[author]]
+  name        = "José M. Manzano"
+  member      = true
 
-[author]
-  # If the author entry is different from the site author (in `config.toml` file) a block will be printed at the end of the entry with the following information:
-  name = "J. M. Manzano y F. Torralbo"
-  institution = "University of Granada"
-  url = "http://www4.ujaen.es/~jmprego/hw23/"
+[[author]]
+  name        = "Francisco Torralbo"
+  member      = true
 
 [event]
   name      = "Universidad de Granada"

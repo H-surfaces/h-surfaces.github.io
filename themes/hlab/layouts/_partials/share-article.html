@@ -10,7 +10,6 @@
 {{- $licUrl := $l.url -}}
 <section class="block share" id="share" aria-labelledby="share-title">
   <h2 id="share-title" class="block-title">{{ partial "icon.html" "share-nodes" }} Share this article</h2>
-  {{- if not $names }}{{ $names = slice site.Params.defaultAuthor }}{{ end -}}
   {{- $authorName := partial "fn/join-and.html" $names -}}
   {{- $bibAuthors := delimit $names " and " -}}
   {{- $plainTitle := $p.Title | plainify | htmlUnescape -}}

@@ -25,7 +25,7 @@ hugo --gc --minify                                             # construye el si
 
 | Qué | Dónde |
 |---|---|
-| Textos generales, menú, autor por defecto, hero, «Where to find us», logos de financiadores | `hugo.toml` |
+| Textos generales, menú, hero, «Where to find us», logos de financiadores | `hugo.toml` |
 | Miembros de la portada (foto, bio, institución, enlaces) | `data/members.toml` |
 | Publicaciones (artículos, actas, preprints) | `data/publications.toml` |
 | Tesis doctorales | `data/theses.toml` |
@@ -58,14 +58,17 @@ Un fichero por actividad en `content/activities/` (URL `/activities/<nombre>/`).
 `año-tipo-autor-lugar[-detalle].md`, todo en minúsculas, sin tildes y con guiones (p. ej. `2026-talk-manzano-nancy.md`,
 `2025-course-castro-manzano-jaen.md`). `año` es el de la actividad; `tipo` es el de la agrupación de la web (talk,
 course, outreach, organization, seminar, attendance); `autor` es el apellido de quien la da (varios, separados por
-guion; `torralbo` si no hay bloque `[author]`); `lugar` es la ciudad en inglés (`seville`, `bucharest`); `detalle` solo se
+guion); `lugar` es la ciudad en inglés (`seville`, `bucharest`); `detalle` solo se
 añade si dos actividades coincidirían en los cuatro campos anteriores (`-cafe-mates`, `-enem`…). No hay campo
-`external`: todas las actividades son del equipo, y el bloque `[author]` indica quién la da cuando no es el autor por defecto.
+`external` ni autor por defecto: todas las actividades son del equipo y **el autor es obligatorio** (ver más abajo).
 Campos principales:
 `title`, `summary` (tarjeta), `description` (resumen destacado), `date`, `projects = ["código"]`,
 `image`, y el bloque `[event]` con `name`, `acronym` (se muestra como `<abbr>` con el nombre completo en
-el tooltip), `url`, `location`, `type`, `dateBegin`, `dateEnd`. Opcional `[author]` (si no, se usa
-`params.defaultAuthor`) y `[file]` con `slides` / `notes`.
+el tooltip), `url`, `location`, `type`, `dateBegin`, `dateEnd`. **Autor obligatorio:** un `[[author]]` por persona
+(`name` y `member = true`, que toma la foto, la institución y la web de `data/members.toml`; `institution` solo si difiere de la
+del miembro) y `[file]` con `slides` / `notes`. La cabecera de la actividad muestra los autores como la del blog (foto,
+nombre, institución y, con varios, pila de avatares). Si una actividad, una entrada de blog o una entrada de galería no tiene
+autor, Hugo lo avisa al compilar (`the author is required`).
 
 * El **tipo** (talk, course, conference, organization, attendance, outreach, seminar) se toma de
   `activityType`, o de las etiquetas/categorías (`outreach`…), o de `event.type`.
@@ -117,7 +120,7 @@ el tooltip), `url`, `location`, `type`, `dateBegin`, `dateEnd`. Opcional `[autho
 de publicaciones enlaza de vuelta), `license` / `licenseUrl` (por defecto `params.blog`). El tiempo de
 lectura se calcula siempre automáticamente.
 
-* **Autores:** un solo `[author]` (cabecera con foto) o varios `[[author]]` (pila de avatares, nombres
+* **Autores** (obligatorios, también en la galería y en las actividades): un solo `[author]` (cabecera con foto) o varios `[[author]]` (pila de avatares, nombres
   separados con «&» e instituciones numeradas si difieren). Cada autor admite `name`, `institution`,
   `url`, `photo`, `bio` y `member = true` (o el nombre exacto de `data/members.toml`) para heredar foto,
   institución, web y enlaces; lo escrito en la entrada prevalece. El email no se muestra.

@@ -16,14 +16,9 @@ categories  = ["dissemination"]
 series      = ""  # Delete if the entry does not belong to any series.
 projects    = ["PID2019-111531GA-I00"] # List of projects code that funded the talk
 
-
-[author]
-  # If the author entry is different from the site author (in `config.toml` file) a block will be printed at the end of the entry with the following information:
-  name = "José Miguel Manzano Prego"
-  role = "Ramón y Cajal Researcher"
-  institution = "University of Jaén"
-  url = "http://www4.ujaen.es/~jmprego/"
-  twitter = "mathzano"
+[[author]]
+  name        = "José M. Manzano"
+  member      = true
 
 [event]
   name      = "Charla divulgación IES"

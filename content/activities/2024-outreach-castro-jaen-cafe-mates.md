@@ -13,12 +13,9 @@ projects    = ["PID2022-142559NB-I00"] # List of projects code that funded the t
 tags        = ["dissemination"]  # Comma separated list
 categories  = ["Divulgación", "dissemination"]
 
-
-[author]
-  name = "Ildefonso Castro"
-  role = "Full Professor"
-  institution = "University of Jaén"
-  url = "https://www4.ujaen.es/~icastro/"
+[[author]]
+  name        = "Ildefonso Castro"
+  member      = true
 
 [event]
   name      = "Café con Mates - Día internacional de las matemáticas"

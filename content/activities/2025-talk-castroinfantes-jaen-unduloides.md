@@ -13,12 +13,9 @@ math        = true
 tags        = ["Análisis Geométrico"]  # Comma separated list
 categories  = []
 
-
-[author]
-  # If the author entry is different from the site author (in `config.toml` file) a block will be printed at the end of the entry with the following information:
-  name = "Jesús Castro-Infantes"
-  institution = "Universidad Politécnica de Madrid"
-  url = ""
+[[author]]
+  name        = "Jesús Castro-Infantes"
+  member      = true
 
 [event]
 #name      = "VII Seminario de Análisis Geométrico en la UJA"

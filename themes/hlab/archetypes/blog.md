@@ -26,7 +26,7 @@ publications = []        # e.g. ["10.1016/j.difgeo.2025.102298", "2512.01602"]
 # license    = "CC BY-NC 4.0"
 # licenseUrl = "https://creativecommons.org/licenses/by-nc/4.0/"
 
-# ---- Author(s) -----------------------------------------------------------
+# ---- Author(s): required (Hugo warns at build time if there is none) -------------------
 # One author: a single [author] table (the header shows the photo).
 # Several authors (up to ~3): repeat [[author]] instead of [author]; the header then shows a stack of small avatars (photo or initials).
 [author]

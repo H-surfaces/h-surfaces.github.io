@@ -15,11 +15,13 @@ math        = true
 tags        = ["CMC", "minimal"]  # Comma separated list
 categories  = []
 
+[[author]]
+  name        = "Ildefonso Castro"
+  member      = true
 
-[author]
-  # If the author entry is different from the site author (in `config.toml` file) a block will be printed at the end of the entry with the following information:
-  name = "Ildefonso Castro & José M. Manzano"
-  institution = "University of Jaén"
+[[author]]
+  name        = "José M. Manzano"
+  member      = true
 
 [event]
 #name      = "III Seminario de Análisis Geométrico en la UJA"

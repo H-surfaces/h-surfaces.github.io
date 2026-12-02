@@ -23,7 +23,9 @@ publications = []
 # license    = "CC BY-NC 4.0"
 # licenseUrl = "https://creativecommons.org/licenses/by-nc/4.0/"
 
-# ---- Author ---------------------------------------------------------------------
+# ---- Author: required (Hugo warns at build time if there is none) ----------------------
+# Several authors: repeat [[author]] instead of [author]. `member = true` takes photo, institution and website
+# from data/members.toml.
 [author]
   name        = ""
   institution = ""

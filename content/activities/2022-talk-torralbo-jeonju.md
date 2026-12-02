@@ -13,7 +13,9 @@ math        = true
 tags        = ["online"]  # Comma separated list
 categories  = ["conference"]
 
-
+[[author]]
+  name        = "Francisco Torralbo"
+  member      = true
 
 [event]
   name      = "Geometric Analysis: Past, present and future"

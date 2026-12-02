@@ -13,12 +13,9 @@ math        = true
 tags        = ["Análisis Geométrico"]  # Comma separated list
 categories  = []
 
-
-[author]
-  # If the author entry is different from the site author (in `config.toml` file) a block will be printed at the end of the entry with the following information:
-  name = "José M. Manzano"
-  institution = "University of Jaén"
-  url = "https://www4.ujaen.es/~jmprego/"
+[[author]]
+  name        = "José M. Manzano"
+  member      = true
 
 [event]
 #name      = "VII Seminario de Análisis Geométrico en la UJA"

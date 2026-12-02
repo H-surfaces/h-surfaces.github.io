@@ -10,7 +10,7 @@
       <span class="dateline-item">{{ partial "icon.html" "clock" }} <span>{{ partial "fn/reading-time.html" $p }} min</span></span></p>
     <h3 class="activity-title"><a href="{{ $p.RelPermalink }}">{{ $p.Title | partial "md.html" }}</a></h3>
     {{ with $p.Params.subtitle }}<p class="post-subtitle">{{ . | partial "md.html" }}</p>{{ end }}
-    {{ $an := slice }}{{ range partial "fn/authors.html" $p }}{{ $an = $an | append .name }}{{ end }}{{ with $an }}<p class="activity-author">{{ partial "fn/names-amp.html" . }}</p>{{ end }}
+    <p class="activity-author">{{ partial "author-names.html" $p }}</p>
     {{ with $p.Params.summary }}<p class="activity-summary">{{ partial "md-excerpt.html" (dict "text" . "n" 240) }}</p>{{ end }}
   </div>
 </article>

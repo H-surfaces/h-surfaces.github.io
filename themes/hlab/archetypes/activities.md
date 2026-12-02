@@ -18,12 +18,13 @@ projects    = []   # Funding project codes, e.g. ["PID2025-174972NB-I00"]
 tags        = []
 categories  = []
 
-# Only if the activity is given by someone other than params.defaultAuthor
-[author]
+# The author is required: one [[author]] per person (Hugo warns at build time if there is none).
+# `member = true` takes the photo, institution and website from data/members.toml (the name must match; or use
+# member = "Exact name in members.toml"). Add `institution` only if it differs from the member's.
+[[author]]
   name        = ""
-  role        = ""
-  institution = ""
-  url         = ""
+  member      = true
+  # institution = ""
 
 [event]
   name      = ""

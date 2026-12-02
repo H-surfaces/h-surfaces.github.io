@@ -1,0 +1,3 @@
+{{- /* Names of the authors of a page for cards and rows: "A", "A & B", "A, B & C" (context: the page). */ -}}
+{{- $an := slice -}}{{- range partial "fn/authors.html" . }}{{ $an = $an | append .name }}{{ end -}}
+{{- partial "fn/names-amp.html" $an -}}

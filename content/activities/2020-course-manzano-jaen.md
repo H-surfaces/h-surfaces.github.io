@@ -15,14 +15,9 @@ math        = true
 tags        = ["CMC", "minimal"]  # Comma separated list
 categories  = []
 
-
-
-[author]
-  name = "Miguel Manzano" 
-  url = ""
-  institution = "University of Jaén"
-  role = ""
-
+[[author]]
+  name        = "José M. Manzano"
+  member      = true
 
 [event]
   name      = "Programa Interuniversitario Matemáticas"

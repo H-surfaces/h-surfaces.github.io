@@ -48,8 +48,12 @@ la conversación con la persona usuaria, en español. Estilo formal: Source Seri
   de 800 px máx.; botones "View all…"; imagen de cabecera = catenoide en SVG usada como máscara (`tools/make-hero-surface.py`,
   una sola capa de máscara porque en Safari fallaba la composición). **Pendiente**: imágenes de cabecera para el resto de páginas.
 * **Actividades**: ficheros `content/activities/año-tipo-autor-lugar[-detalle].md` (minúsculas, sin tildes; tipo = el que calcula
-  `fn/activity-type.html`; lugar = ciudad en inglés; detalle solo si hay colisión). No existe el campo `external` (venía de la web
-  personal de la persona usuaria): todo es del equipo y `[author]` solo se pone si no habla el autor por defecto. Ver README.
+  `fn/activity-type.html`; lugar = ciudad en inglés; detalle solo si hay colisión). No existe el campo `external` ni un autor por
+  defecto (venían de la web personal de la persona usuaria): **el autor es obligatorio** en actividades, blog y galería, con un
+  `[[author]]` por persona (`name` + `member = true` para heredar foto/institución/web de `data/members.toml`; sin `role` ni
+  `twitter` en la actividad: el usuario de X de Manzano está ahora en `members.toml`, que lo muestra con el icono `x-twitter`). La comprobación está en un único sitio, `fn/require-author.html` (llamado desde las tres plantillas
+  `single`), que emite un `warnf` si falta; el resto de plantillas asumen que hay autor. La cabecera de actividad reutiliza
+  `blog-author.html` (foto, nombre, institución y pila de avatares); tarjetas y filas usan `author-names.html`. Ver README.
 * **Blog**: varios autores (`[[author]]`, pila de avatares, "&" en cursiva serif), `member = true` + `bio` →
   "About the authors"; email nunca visible; icono de licencia con tooltip; botón "Share by email" (asunto con `%20`, cuerpo con
   resumen + enlace); RSS separado `/blog/index.xml` y `/news/index.xml` (texto completo, 15 elementos, fórmulas como TeX);
@@ -76,7 +80,7 @@ provisional (afecta al RSS y a las URL canónicas). Faltan los datos de año/vol
 
 ## Tareas pendientes
 Se gestionan con **Backlog.md** (carpeta `backlog/`, versionada; `backlog task list`, `backlog board`, `backlog browser`). Ya no se
-listan aquí: datos de ejemplo por sustituir (TASK-1), `baseURL` definitivo (TASK-2), datos de la publicación aceptada (TASK-3),
+listan aquí (`backlog task list`): datos de ejemplo por sustituir (TASK-1), `baseURL` definitivo (TASK-2), datos de la publicación aceptada (TASK-3),
 imágenes de cabecera del resto de páginas (TASK-4) y ancho del pager del blog (TASK-5). Los cambios en las tareas se hacen
 con el CLI (`backlog task edit …`), no editando los ficheros a mano; `auto_commit` está desactivado, así que los commits son manuales.
 

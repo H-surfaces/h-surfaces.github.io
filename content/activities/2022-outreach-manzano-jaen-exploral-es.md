@@ -14,15 +14,9 @@ math        = true
 tags        = ["dissemination"]  # Comma separated list
 categories  = ["dissemination"]
 
-
-[author]
-  # If the author entry is different from the site author (in `config.toml` file) a block will be printed at the end of the entry with the following information:
-  name = "José Miguel Manzano Prego"
-  role = "Ramón y Cajal Researcher"
-  institution = "University of Jaén"
-  url = "http://www4.ujaen.es/~jmprego/"
-  twitter = "mathzano"
-
+[[author]]
+  name        = "José M. Manzano"
+  member      = true
 
 [event]
   name      = "Explora IES"

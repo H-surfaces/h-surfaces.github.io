@@ -18,7 +18,7 @@
     <p class="row-event">{{ if $showType }}<span class="row-type type {{ partial "fn/type-color.html" $type.key }}">{{ $type.label }}</span>{{ if or $ev.name $ev.acronym $range }} · {{ end }}{{ end }}{{ if or $ev.name $ev.acronym }}<span class="row-event-name">{{ partial "event-name.html" $ev }}</span>{{ end }}{{ if and (or $ev.name $ev.acronym) $range }} · {{ end }}{{ with $range }}<span class="row-range">{{ . }}</span>{{ end }}</p>
     {{- end }}
     <h4 class="row-title"><a href="{{ $p.RelPermalink }}">{{ $p.Title | partial "md.html" }}</a></h4>
-    <p class="row-author">{{ partial "fn/activity-author.html" $p }}</p>
+    <p class="row-author">{{ partial "author-names.html" $p }}</p>
     {{- with $ev.location }}<p class="row-place">{{ partial "icon.html" "location-dot" }} {{ . | partial "md.html" }}</p>{{ end }}
   </div>
 </li>

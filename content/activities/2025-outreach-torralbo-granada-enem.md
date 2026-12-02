@@ -14,6 +14,10 @@ projects    = ["PID2022-142559NB-I00"] # List of projects code that funded the t
 tags        = ["dissemination"]  # Comma separated list
 categories  = []
 
+[[author]]
+  name        = "Francisco Torralbo"
+  member      = true
+
 [event]
   name      = "Encuentro Nacional de Estudiantes de Matemáticas (ENEM)"
   url       = "https://enem.anem.es/2025/"

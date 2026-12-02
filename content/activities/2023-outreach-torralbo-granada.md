@@ -15,6 +15,9 @@ projects    = ["PID2019-111531GA-I00"] # List of projects code that funded the t
 tags        = ["dissemination"]  # Comma separated list
 categories  = ["Divulgación","dissemination"]
 
+[[author]]
+  name        = "Francisco Torralbo"
+  member      = true
 
 [event]
   name      = "TFG(Re)Search"

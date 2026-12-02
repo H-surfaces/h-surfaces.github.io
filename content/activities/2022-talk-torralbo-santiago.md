@@ -14,6 +14,9 @@ math        = true
 tags        = ["Stability", "minimal submanifolds"]  # Comma separated list
 categories  = []
 
+[[author]]
+  name        = "Francisco Torralbo"
+  member      = true
 
 [event]
   name      = "Submanifolds and differential equations in geometry"

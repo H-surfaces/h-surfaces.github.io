@@ -1,0 +1,5 @@
+{{- /* Warns at build time when an entry has no author (activities, blog posts and gallery entries require one).
+       Context: the page. This is the only place that checks it: the rest of the templates assume there is an author. */ -}}
+{{- if not (partial "fn/authors.html" .) -}}
+  {{- warnf "%s: the author is required (add an [[author]] block with a name)" .File.Path -}}
+{{- end -}}

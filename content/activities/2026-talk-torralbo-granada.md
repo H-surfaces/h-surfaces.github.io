@@ -14,6 +14,9 @@ projects    = ["PID2022-142559NB-I00"] # List of projects code that funded the t
 tags        = []  # Comma separated list
 categories  = ["Investigación"]
 
+[[author]]
+  name        = "Francisco Torralbo"
+  member      = true
 
 [event]
   name      = "Differential Geometry Workshop"

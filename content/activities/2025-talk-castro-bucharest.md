@@ -14,13 +14,9 @@ math        = true
 tags        = []  # Comma separated list
 categories  = []
 
-
-[author]
-  # If the author entry is different from the site author (in `config.toml` file) a block will be printed at the end of the entry with the following information:
-  name = "Ildefonso Castro"
-  role = "Full Professor"
-  institution = "University of Jaén"
-  url = ""
+[[author]]
+  name        = "Ildefonso Castro"
+  member      = true
 
 [event]
   name      = "The International Conference Riemannian Geometry and Applications (RIGA)"

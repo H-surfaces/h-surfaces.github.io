@@ -15,12 +15,9 @@ projects    = ["PID2025-174972NB-I00"] # List of projects code that funded the t
 tags        = []  # Comma separated list
 categories  = ["Investigación"]
 
-
-[author]
-  name = "José M. Manzano"
-  role = "Principal investigator"
-  institution = "University of Jaén"
-  url = "https://www4.ujaen.es/~jmprego/"
+[[author]]
+  name        = "José M. Manzano"
+  member      = true
 
 [event]
   name      = "Séminaire de Géométrie Différentielle"

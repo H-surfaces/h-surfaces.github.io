@@ -1,4 +1,5 @@
 {{ define "main" }}
+{{- partial "fn/require-author.html" . -}}
 {{- $cat := .Params.category | default "" -}}
 {{- $files := partial "fn/surface-files.html" . -}}
 {{- $refs := partial "fn/post-refs.html" . -}}

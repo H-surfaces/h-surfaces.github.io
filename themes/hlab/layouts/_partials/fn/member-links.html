@@ -17,5 +17,5 @@
     {{- with $m.bluesky }}{{ $links = $links | append (dict "i" "bluesky" "u" (printf "https://bsky.app/profile/%s" (strings.TrimPrefix "@" .)) "t" "Bluesky") }}{{ end -}}
     {{- with $m.researchgate }}{{ $links = $links | append (dict "txt" "RG" "u" (printf "https://www.researchgate.net/profile/%s" .) "t" "ResearchGate") }}{{ end -}}
     {{- with $m.linkedin }}{{ $links = $links | append (dict "txt" "in" "u" (printf "https://www.linkedin.com/in/%s" .) "t" "LinkedIn") }}{{ end -}}
-    {{- with $m.twitter }}{{ $links = $links | append (dict "txt" "X" "u" (printf "https://x.com/%s" .) "t" "X / Twitter") }}{{ end -}}
+    {{- with $m.twitter }}{{ $links = $links | append (dict "i" "x-twitter" "u" (printf "https://x.com/%s" .) "t" "X / Twitter") }}{{ end -}}
 {{- return $links -}}

@@ -25,7 +25,7 @@ FA_SOLID = ["users", "calendar-days", "newspaper", "book-open", "location-dot", 
             "flag", "coins", "file-lines", "hashtag", "user", "hourglass-half", "circle-info",
             "building-columns", "clock", "share-nodes", "robot", "cube", "download", "file-code", "code-branch", "rss"]
 FA_REGULAR = []
-FA_BRANDS = ["creative-commons", "mastodon", "bluesky"]
+FA_BRANDS = ["creative-commons", "mastodon", "bluesky", "x-twitter"]
 ACADEMICONS = ["arxiv", "orcid", "google-scholar", "open-access", "doi"]
 MDI = ["file-pdf-box"]          # Material Design Icons (Pictogrammers), Apache 2.0
 
