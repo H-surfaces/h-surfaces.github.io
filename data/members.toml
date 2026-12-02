@@ -1,7 +1,10 @@
-# Group members shown on the home page (in this order).
+# People of CMC: the current members are shown on the home page (in this order); the rest are only used by the project pages
+# and by the authors that point to them with `member`.
 #
 # Available fields:
 #   name, role (role in the group), position (position or contract type, in English; empty = nothing is shown),
+#   current (true = part of CMC now and listed on the home page; false = a former member or a project participant who is
+#   only shown on project pages; REQUIRED, Hugo warns if it is missing),
 #   institution, photo (path inside static/), bio (short text, markdown allowed),
 #   url (personal website), email, orcid, mrauthid (MathSciNet), zbmathid, arxiv, gscholar,
 #   researchgate, linkedin, twitter, mastodon ("@user@instance"), bluesky (handle, e.g. "name.bsky.social")
@@ -11,6 +14,7 @@
   name        = "José M. Manzano"
   role        = "Principal investigator"
   position    = "Associate Professor"
+  current     = true
   institution = "University of Jaén"
   url         = "https://www4.ujaen.es/~jmprego/"
   photo       = "img/people/jmmanzano.jpg"
@@ -26,6 +30,7 @@
   name        = "Francisco Torralbo"
   role        = "Principal investigator"
   position    = "Associate Professor"
+  current     = true
   institution = "University of Granada"
   url         = "https://www.ugr.es/~ftorralbo/"
   photo       = "img/people/ftorralbo.jpg"
@@ -41,6 +46,7 @@
   name        = "Ildefonso Castro"
   role        = "Team member"
   position    = "Full Professor"
+  current     = true
   institution = "University of Jaén"
   url         = "http://www4.ujaen.es/~icastro/"
   photo       = "img/people/ildefonso.jpg"
@@ -54,6 +60,7 @@
   name        = "Jesús Castro-Infantes"
   role        = "Team member"
   position    = "Permanent Lecturer"
+  current     = true
   institution = "Universidad Politécnica de Madrid"
   photo       = "img/people/j-castro-infantes.jpg"
   bio         = ""
@@ -63,6 +70,7 @@
   name        = "Barbara Nelli"
   role        = "External collaborator"
   position    = "Full Professor"
+  current     = true
   institution = "University of L’Aquila"
   url         = "http://people.disim.univaq.it/~nelli/Barbara_Nelli/Barbara_Nelli.html"
   photo       = "img/people/barbaraNelli.png"
@@ -74,6 +82,7 @@
   name        = "José S. Santiago Villanueva"
   role        = "External collaborator"
   position    = ""
+  current     = true
   institution = "University of Jaén"
   url         = "https://www.ujaen.es/departamentos/matema/contactos/santiago-villanueva-jose-santiago"
   photo       = "img/people/jsantiago2.jpg"
@@ -83,6 +92,7 @@
   name        = "Andrea del Prete"
   role        = "External collaborator"
   position    = "Juan de la Cierva Postdoctoral Researcher"
+  current     = true
   institution = "University of Granada"
   photo       = "img/people/adelprete.jpeg"
   bio         = ""
@@ -92,6 +102,7 @@
   name        = "Benoît Daniel"
   role        = "External collaborator"
   position    = ""   # PENDING: position not known yet
+  current     = true
   institution = "University of Lorraine"
   url         = "https://iecl.univ-lorraine.fr/membre-iecl/daniel-benoit/"
   photo       = ""
@@ -101,6 +112,30 @@
   name        = "Paula Carretero Hermoso"
   role        = "External collaborator"
   position    = ""
+  current     = true
   institution = "University of Jaén"
   photo       = ""
   bio         = ""
+
+[[member]]
+  name        = "Magdalena Rodríguez"
+  role        = "External collaborator"
+  position    = ""   # PENDING: to be completed
+  current     = false
+  institution = "University of Granada"
+  url         = "https://www.ugr.es/~magdarp/"
+  photo       = "img/people/magdarp.jpeg"
+  bio         = ""
+  gscholar    = "3nVlCu8AAAAJ"
+  orcid       = "0000-0003-3589-2371"
+
+[[member]]
+  name        = "Joeri Van der Veken"
+  role        = "External collaborator"
+  position    = ""   # PENDING: to be completed
+  current     = false
+  institution = "KU Leuven"
+  url         = "https://perswww.kuleuven.be/~u0043959/"
+  photo       = "img/people/joeriVdV.jpg"
+  bio         = ""
+  orcid       = "0000-0003-0521-625X"

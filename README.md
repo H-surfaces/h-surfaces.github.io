@@ -79,7 +79,9 @@ autor, Hugo lo avisa al compilar (`the author is required`).
 
 `content/projects/*.md`: `projectCode` (identificador único), `acronym`, `PR`, `budget`, `startDate`,
 `endDate`, `teamInfo`, `showStats` (false oculta el panel de cifras), tablas `[[financialSupport]]` y
-`[[member]]`. Cada proyecto lista automáticamente sus publicaciones y actividades.
+`[[member]]`. Cada `[[member]]` solo lleva los datos propios del proyecto, que se conservan como historial (`name`, `role`,
+`position`, `institution`); la foto y los enlaces se toman de `data/members.toml` por nombre (Hugo avisa si la persona no está allí) y
+la bio no se muestra en las páginas de proyecto. Cada proyecto lista automáticamente sus publicaciones y actividades.
 
 ## Publicaciones
 
@@ -197,13 +199,20 @@ mirrored copies» (o `swap_colors = true`) lo invierte en las copias que inviert
 
 ## Miembros y enlaces
 
-`data/members.toml` admite: `name`, `role` (papel en el grupo), `position` (posición o tipo de contrato, en inglés: se
+`data/members.toml` recoge a todas las personas de CMC, también a los antiguos participantes de proyectos; **la portada solo lista a
+los que tienen `current = true`** (miembros actuales; `false` para los demás, y Hugo avisa si falta el marcador). Admite: `name`,
+`role` (papel en el grupo), `position` (posición o tipo de contrato, en inglés: se
 muestra entre el nombre y la institución en las tarjetas de la portada y en las de las páginas de proyecto (en estas, la posición
 es la que figura en cada `[[member]]` del proyecto, no la de `members.toml`), y se oculta en todas con
 `params.showMemberPosition = false`; vacío = no se muestra), `institution`, `photo`, `bio` (Markdown), `url`, `email`,
 `orcid`, `mrauthid` (MathSciNet), `zbmathid`, `arxiv`, `gscholar`, `researchgate`, `linkedin`, `twitter`,
 `mastodon` (`"@usuario@instancia"`, el enlace lleva `rel="me"`) y `bluesky` (`"usuario.bsky.social"`).
 Sin foto se muestra un avatar con las iniciales.
+
+**Web personal (`url`).** Es el dato más cambiante: se escribe una sola vez, aquí, y es la actual (no hay historial). Si la página
+desaparece, se sustituye por una estable o se quita: es preferible sin enlace a uno roto. Si hay alternativa, mejor un dominio
+propio que una página alojada en la institución, que es la que suele desaparecer al marcharse la persona; ORCID, Google Scholar,
+MathSciNet y zbMATH son estables. La detección de enlaces rotos con un script está pendiente (tarea por crear).
 
 ## Texto con Markdown, HTML y fórmulas
 

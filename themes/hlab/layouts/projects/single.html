@@ -71,9 +71,9 @@
     {{ with .Params.member }}
     <section class="block" id="members" aria-labelledby="pm-title">
       <h2 id="pm-title" class="block-title">Members <span class="count">{{ len . }}</span></h2>
-      {{- /* the position of each member is the one written in this project ([[member]] position) */ -}}
+      {{- /* role, position and institution are those of this project; photo and links come from data/members.toml (fn/project-member.html) */ -}}
       {{ $showPos := partial "fn/show-member-position.html" . }}
-      <div class="member-grid">{{ range . }}{{ partial "member-card.html" (merge . (dict "showPosition" $showPos)) }}{{ end }}</div>
+      <div class="member-grid">{{ range . }}{{ partial "member-card.html" (merge (partial "fn/project-member.html" .) (dict "showPosition" $showPos)) }}{{ end }}</div>
     </section>
     {{ end }}
 

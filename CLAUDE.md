@@ -44,11 +44,16 @@ la conversación con la persona usuaria, en español. Estilo formal: Source Seri
   Aspecto (`params.publicationLinks`): `"icons"` por defecto (PDF/DOI/arXiv como iconos a la derecha, sin número; las
   *References* de blog/galería conservan número y texto) o `"classic"` (original). Se descartó una columna de iconos a la izquierda.
   Icono de PDF elegido: `file-pdf-box` (MDI, letras PDF); se descartó el icono tipo Acrobat por evocar la marca de Adobe.
-* **Miembros** (`data/members.toml`): `position` (posición/contrato en inglés; vacío = no se muestra; Benoît Daniel pendiente) se
+* **Miembros** (`data/members.toml`): recoge a todas las personas, incluidos antiguos participantes de proyectos; `current = true` (miembro
+  actual de CMC, nombre elegido por la persona usuaria; alternativa `active`) hace que salga en la portada y `false` no; aviso si falta. `position` (posición/contrato en inglés; vacío = no se muestra; Benoît Daniel pendiente) se
   ve en las tarjetas de la portada entre nombre e institución, con `params.showMemberPosition` (true) para ocultarla. Las tarjetas de
   las páginas de proyecto también la muestran, pero con la posición escrita en cada `[[member]]` del proyecto (PID2025 la tiene
   completa, copiada de `members.toml`; PID2019 y PID2022 la tienen vacía y PENDIENTE). `member-card.html` la pide con `showPosition`
   (lo pasan `home.html` y `projects/single.html` según `fn/show-member-position.html`).
+* **Tarjetas de proyecto**: de cada `[[member]]` del proyecto solo se guardan `name`, `role`, `position` e `institution` (historial);
+  foto y enlaces se toman de `members.toml` por nombre (`fn/project-member.html`, con `warnf` si no está) y la bio no se muestra.
+  Política de la web personal (`url`): una sola fuente y la actual; si desaparece, se sustituye o se quita (mejor sin enlace que roto).
+  Pendiente de crear: una tarea para un script que busque enlaces rotos.
 * **Portada**: `latestPublications` (8) = todos los preprints + lo publicado más reciente; lista de publicaciones centrada y
   de 800 px máx.; botones "View all…"; imagen de cabecera = catenoide en SVG usada como máscara (`tools/make-hero-surface.py`,
   una sola capa de máscara porque en Safari fallaba la composición). **Pendiente**: imágenes de cabecera para el resto de páginas.

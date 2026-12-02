@@ -1,0 +1,14 @@
+{{- /* Data of the card of a project member. Input: the [[member]] of the project page.
+       Project-specific (historical) data come from the project: name, role, position, institution.
+       The rest (photo and links) come from data/members.toml, found by name, because they do not depend on
+       the institution or the contract and no history is kept. The short bio is not shown on project pages.
+       Warns if the person is not in data/members.toml. */ -}}
+{{- $p := . -}}
+{{- $person := dict -}}
+{{- range hugo.Data.members.member }}{{ if eq .name $p.name }}{{ $person = . }}{{ end }}{{ end -}}
+{{- if not $person }}{{ warnf "project member %q not found in data/members.toml (photo and links are taken from there)" $p.name }}{{ end -}}
+{{- $out := dict "name" $p.name "role" ($p.role | default "") "position" ($p.position | default "") "institution" ($p.institution | default "") -}}
+{{- range $k := slice "photo" "url" "email" "orcid" "mrauthid" "zbmathid" "arxiv" "gscholar" "researchgate" "linkedin" "twitter" "mastodon" "bluesky" -}}
+  {{- with index $person $k }}{{ $out = merge $out (dict $k .) }}{{ end -}}
+{{- end -}}
+{{- return $out -}}

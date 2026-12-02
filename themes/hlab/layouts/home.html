@@ -54,7 +54,11 @@
     <div class="member-grid">
       {{- /* params.showMemberPosition (default true): position / contract type under the name */ -}}
       {{ $showPos := partial "fn/show-member-position.html" . }}
-      {{ range hugo.Data.members.member }}{{ partial "member-card.html" (merge . (dict "showPosition" $showPos)) }}{{ end }}
+      {{ range hugo.Data.members.member }}
+        {{- if not (isset . "current") }}{{ warnf "data/members.toml: %s has no `current` (true = current member, false = former member)" .name }}{{ end }}
+        {{- /* only the current members are listed on the home page */ -}}
+        {{ if .current }}{{ partial "member-card.html" (merge . (dict "showPosition" $showPos)) }}{{ end }}
+      {{ end }}
     </div>
   </div>
 </section>
