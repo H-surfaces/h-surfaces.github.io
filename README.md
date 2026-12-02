@@ -239,9 +239,12 @@ versión en texto plano. Otros campos (categorías, instituciones de los socios 
   acento (`.hero::before` en `main.css`, con su opacidad en claro, oscuro y móvil), así que sirve en ambos modos.
   Se genera con `python3 tools/make-hero-surface.py [catenoid|enneper|helicoid] [--az grados] [--el grados]`.
 * **Colores por tipo:** `data/type_colors.toml` (los no listados salen en gris); soporte de modo oscuro.
-* **JavaScript (mínimo):** se está reduciendo al mínimo (TASK-12). El menú móvil (checkbox + CSS), el submenú fijo (`--hdr` fijo en CSS),
-  los tooltips de IA y licencia (anclados al bloque de metadatos) y el correo ofuscado ya no usan scripts: la portada no carga ninguno.
-  Quedan los filtros de `/activities/`, del blog y de la galería, los botones de copiar de «Share this article» y el visor 3D.
+* **JavaScript (mínimo, decisión de diseño):** el sitio funciona sin él y solo lo usa donde no hay alternativa razonable. El menú móvil
+  (checkbox + CSS), el submenú fijo (`--hdr` fijo en CSS) y los tooltips de IA y licencia (anclados al bloque de metadatos) no usan scripts, y la
+  portada no carga ninguno. Se mantienen, por decisión expresa para no aumentar la complejidad: los filtros de `/activities/` (por tipo), del
+  blog (por categoría y año) y de la galería, los botones de copiar cita, BibTeX y enlace de «Share this article», y el visor 3D (necesita WebGL).
+  Si el JavaScript falla, esos controles dejan de funcionar pero ningún contenido queda oculto: las listas se ven completas, la cita y el
+  BibTeX se pueden seleccionar y el visor deja el póster con los enlaces de descarga.
 * **Visor 3D:** `tools/obj-viewer/viewer.src.js` se empaqueta con `tools/build-viewer.sh` (requiere
   node/npm; three.js r187, licencia MIT).
 
