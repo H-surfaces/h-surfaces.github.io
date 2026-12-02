@@ -17,6 +17,7 @@ categories  = []
 [[author]]
   name        = "Francisco Torralbo"
   member      = true
+  institution = "University of Granada"
 
 [event]
   name      = "Submanifolds and differential equations in geometry"

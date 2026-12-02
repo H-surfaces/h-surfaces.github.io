@@ -17,6 +17,7 @@ categories  = ["Investigación"]
 [[author]]
   name        = "Francisco Torralbo"
   member      = true
+  institution = "University of Granada"
 
 [event]
   name      = "AMS Spring Sectional Meeting 2026"

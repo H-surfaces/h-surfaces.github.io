@@ -1,5 +1,17 @@
-{{- /* Warns at build time when an entry has no author (activities, blog posts and gallery entries require one).
-       Context: the page. This is the only place that checks it: the rest of the templates assume there is an author. */ -}}
+{{- /* Warns at build time when an entry has no author (activities, blog posts and gallery entries require one) and,
+       in activities, when an author has no `institution`: it must be the one at the time of the activity, not the
+       current one in data/members.toml (which `member` would otherwise inherit).
+       Context: the page. This is the only place that checks it: the rest of the templates assume the data is there. */ -}}
 {{- if not (partial "fn/authors.html" .) -}}
   {{- warnf "%s: the author is required (add an [[author]] block with a name)" .File.Path -}}
+{{- end -}}
+{{- if eq .Section "activities" -}}
+  {{- $raw := .Params.author -}}
+  {{- $list := slice -}}
+  {{- if reflect.IsSlice $raw }}{{ $list = $raw }}{{ else if reflect.IsMap $raw }}{{ $list = slice $raw }}{{ end -}}
+  {{- range $list -}}
+    {{- if and .name (not .institution) -}}
+      {{- warnf "%s: the author %q has no institution (write the one at the time of the activity)" $.File.Path .name -}}
+    {{- end -}}
+  {{- end -}}
 {{- end -}}

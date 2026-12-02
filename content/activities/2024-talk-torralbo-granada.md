@@ -16,6 +16,7 @@ categories  = ["Investigación"]
 [[author]]
   name        = "Francisco Torralbo"
   member      = true
+  institution = "University of Granada"
 
 [event]
   name      = "Coloquio Geometría Granada-Málaga"

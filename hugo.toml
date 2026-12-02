@@ -76,6 +76,8 @@ enableRobotsTXT = true
   shortName   = "CMC"
   subtitle    = "Granada · Jaén"
   description = "Research group in Geometric Analysis: constant mean curvature surfaces in homogeneous spaces."
+  # Show each member's position / contract type (position in data/members.toml) on the home page cards
+  showMemberPosition = true
   # News newer than this many days are shown on the home page
   newsMaxAgeDays = 90
 

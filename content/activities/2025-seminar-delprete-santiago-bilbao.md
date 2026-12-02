@@ -17,10 +17,12 @@ categories  = []
 [[author]]
   name        = "Andrea del Prete"
   member      = true
+  institution = "University of Jaén"
 
 [[author]]
   name        = "José S. Santiago"
   member      = "José S. Santiago Villanueva"
+  institution = "University of Jaén"
 
 [event]
   name      = "VII Congreso de jóvenes investigadores de la RSME"

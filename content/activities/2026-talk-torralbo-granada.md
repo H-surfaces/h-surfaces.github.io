@@ -17,6 +17,7 @@ categories  = ["Investigación"]
 [[author]]
   name        = "Francisco Torralbo"
   member      = true
+  institution = "University of Granada"
 
 [event]
   name      = "Differential Geometry Workshop"

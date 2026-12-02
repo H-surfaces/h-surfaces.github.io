@@ -18,6 +18,7 @@ categories  = ["Divulgación","dissemination"]
 [[author]]
   name        = "Francisco Torralbo"
   member      = true
+  institution = "University of Granada"
 
 [event]
   name      = "TFG(Re)Search"

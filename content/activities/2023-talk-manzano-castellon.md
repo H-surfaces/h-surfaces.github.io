@@ -17,6 +17,7 @@ categories  = []
 [[author]]
   name        = "José M. Manzano"
   member      = true
+  institution = "University of Jaén"
 
 [event]
   name      = "Workshop on Riemannian Geometry and Differential operators" 

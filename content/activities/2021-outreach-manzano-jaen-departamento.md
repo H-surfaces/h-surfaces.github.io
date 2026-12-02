@@ -17,6 +17,7 @@ categories  = []
 [[author]]
   name        = "José M. Manzano"
   member      = true
+  institution = "University of Jaén"
 
 [event]
   name      = "Seminario de Investigación del Departamento de Matemáticas de la UJA"

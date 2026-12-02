@@ -71,7 +71,9 @@
     {{ with .Params.member }}
     <section class="block" id="members" aria-labelledby="pm-title">
       <h2 id="pm-title" class="block-title">Members <span class="count">{{ len . }}</span></h2>
-      <div class="member-grid">{{ range . }}{{ partial "member-card.html" . }}{{ end }}</div>
+      {{- /* the position of each member is the one written in this project ([[member]] position) */ -}}
+      {{ $showPos := partial "fn/show-member-position.html" . }}
+      <div class="member-grid">{{ range . }}{{ partial "member-card.html" (merge . (dict "showPosition" $showPos)) }}{{ end }}</div>
     </section>
     {{ end }}
 

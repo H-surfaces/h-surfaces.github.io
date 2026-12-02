@@ -17,10 +17,12 @@ categories  = []
 [[author]]
   name        = "José M. Manzano"
   member      = true
+  institution = "University of Jaén"
 
 [[author]]
   name        = "Francisco Torralbo"
   member      = true
+  institution = "University of Granada"
 
 [event]
   name      = "Universidad de Granada"
@@ -38,7 +40,7 @@ categories  = []
 
 ## Invited speakers
 - Luis Alías (Universidad de Murcia, Spain)
-- Benôit Daniel (Institut Élie Cartan, Lorraine, France)
+- Benoît Daniel (Institut Élie Cartan, Lorraine, France)
 - Isabel Fernández (Universidad de Sevilla, Spain)
 - José A. Gálvez (Universidad de Granada, Spain)
 - Laurent Hauswirth (Université Gustave Eiffel, France)

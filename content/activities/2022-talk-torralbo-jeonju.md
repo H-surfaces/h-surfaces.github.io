@@ -16,6 +16,7 @@ categories  = ["conference"]
 [[author]]
   name        = "Francisco Torralbo"
   member      = true
+  institution = "University of Granada"
 
 [event]
   name      = "Geometric Analysis: Past, present and future"

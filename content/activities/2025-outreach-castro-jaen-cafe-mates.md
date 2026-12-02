@@ -16,6 +16,7 @@ categories  = ["Divulgación", "dissemination"]
 [[author]]
   name        = "Ildefonso Castro"
   member      = true
+  institution = "University of Jaén"
 
 [event]
   name      = "Café con mates - Día internacional de las matemáticas"

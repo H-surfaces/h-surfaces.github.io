@@ -18,6 +18,7 @@ projects    = ["PID2019-111531GA-I00", "E-FQM-309-UGR18"] # List of projects cod
 [[author]]
   name        = "Francisco Torralbo"
   member      = true
+  institution = "University of Granada"
 
 [event]
   name      = "II Festival Solidario"

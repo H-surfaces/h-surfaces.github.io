@@ -13,6 +13,8 @@
     </div>
     <div class="member-id">
       <h3 class="member-name">{{ with $m.url }}<a href="{{ . }}" rel="noopener">{{ $m.name }}</a>{{ else }}{{ $m.name }}{{ end }}</h3>
+      {{- /* position: only when the card asks for it (showPosition: home and project pages, params.showMemberPosition) */ -}}
+      {{ if $m.showPosition }}{{ with $m.position }}<p class="member-position">{{ . }}</p>{{ end }}{{ end }}
       {{ with $m.institution }}<p class="member-inst">{{ . }}</p>{{ end }}
     </div>
   </div>

@@ -18,6 +18,7 @@ categories  = ["Investigación"]
 [[author]]
   name        = "José M. Manzano"
   member      = true
+  institution = "University of Jaén"
 
 [event]
   name      = "Séminaire de Géométrie Différentielle"

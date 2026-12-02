@@ -21,6 +21,7 @@ imageCaption = "Participantes del taller"
 [[author]]
   name        = "José M. Manzano"
   member      = true
+  institution = "University of Jaén"
 
 [event]
   name      = "Café con Ciencia"

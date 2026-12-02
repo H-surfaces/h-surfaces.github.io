@@ -65,8 +65,8 @@ Campos principales:
 `title`, `summary` (tarjeta), `description` (resumen destacado), `date`, `projects = ["código"]`,
 `image`, y el bloque `[event]` con `name`, `acronym` (se muestra como `<abbr>` con el nombre completo en
 el tooltip), `url`, `location`, `type`, `dateBegin`, `dateEnd`. **Autor obligatorio:** un `[[author]]` por persona
-(`name` y `member = true`, que toma la foto, la institución y la web de `data/members.toml`; `institution` solo si difiere de la
-del miembro) y `[file]` con `slides` / `notes`. La cabecera de la actividad muestra los autores como la del blog (foto,
+(`name`, `member = true`, que toma la foto y la web de `data/members.toml`, e `institution`, **obligatoria: la que tenía la
+persona en el momento de la actividad**, no la actual de `members.toml`, para conservar el historial; Hugo avisa si falta) y `[file]` con `slides` / `notes`. La cabecera de la actividad muestra los autores como la del blog (foto,
 nombre, institución y, con varios, pila de avatares). Si una actividad, una entrada de blog o una entrada de galería no tiene
 autor, Hugo lo avisa al compilar (`the author is required`).
 
@@ -197,7 +197,10 @@ mirrored copies» (o `swap_colors = true`) lo invierte en las copias que inviert
 
 ## Miembros y enlaces
 
-`data/members.toml` admite: `name`, `role`, `institution`, `photo`, `bio` (Markdown), `url`, `email`,
+`data/members.toml` admite: `name`, `role` (papel en el grupo), `position` (posición o tipo de contrato, en inglés: se
+muestra entre el nombre y la institución en las tarjetas de la portada y en las de las páginas de proyecto (en estas, la posición
+es la que figura en cada `[[member]]` del proyecto, no la de `members.toml`), y se oculta en todas con
+`params.showMemberPosition = false`; vacío = no se muestra), `institution`, `photo`, `bio` (Markdown), `url`, `email`,
 `orcid`, `mrauthid` (MathSciNet), `zbmathid`, `arxiv`, `gscholar`, `researchgate`, `linkedin`, `twitter`,
 `mastodon` (`"@usuario@instancia"`, el enlace lleva `rel="me"`) y `bluesky` (`"usuario.bsky.social"`).
 Sin foto se muestra un avatar con las iniciales.

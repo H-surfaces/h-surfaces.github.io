@@ -18,10 +18,12 @@ categories  = []
 [[author]]
   name        = "Ildefonso Castro"
   member      = true
+  institution = "University of Jaén"
 
 [[author]]
   name        = "José M. Manzano"
   member      = true
+  institution = "University of Jaén"
 
 [event]
 #name      = "VI Seminario de Análisis Geométrico en la UJA"

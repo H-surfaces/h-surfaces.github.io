@@ -16,6 +16,7 @@ categories  = []
 [[author]]
   name        = "Jesús Castro-Infantes"
   member      = true
+  institution = "Universidad Politécnica de Madrid"
 
 [event]
 #name      = "VII Seminario de Análisis Geométrico en la UJA"

@@ -5,7 +5,7 @@ status: Done
 assignee:
   - '@claude'
 created_date: '2026-12-01T15:39:29Z'
-updated_date: '2026-12-02T20:18:00Z'
+updated_date: '2026-12-02T20:40:49Z'
 labels:
   - diseno
   - actividades
@@ -57,6 +57,8 @@ Decisión adicional: en las actividades el autor es siempre obligatorio y deja d
 2026-12-02: implementado. Datos: las 49 actividades pasan a [[author]] por persona con member (10 sin autor -> Francisco Torralbo; nombres empaquetados separados; 'Miguel Manzano' y 'José Miguel Manzano Prego' unificados en 'José M. Manzano'; institución solo cuando difiere de la del miembro, p. ej. Andrea del Prete en Pavia). Plantillas: la cabecera de actividad reutiliza blog-author.html; tarjetas y filas usan author-names.html (nuevo, también usado por blog-card); fn/activity-author.html eliminado; params.defaultAuthor eliminado (hugo.toml, share-article); el único chequeo de autor está en fn/require-author.html (warnf), llamado desde las plantillas single de actividades, blog y galería; probado con una actividad, una entrada de blog y una de galería sin autor (un aviso por entrada). Verificado: compila sin avisos (85 páginas), cabecera en escritorio, móvil y modo oscuro con foto, nombres con & e institución; CLAUDE.md, README y las tres plantillas de creación actualizados. Criterio 4 (role y twitter): propuesta aplicada = quitarlos de los [author] de las actividades porque no se mostraban en ninguna plantilla (role: Ramón y Cajal Researcher, Full Professor... y twitter: mathzano en 17 actividades de Manzano); pendiente de confirmación del usuario; el usuario puede querer pasar el twitter de Manzano a data/members.toml.
 
 2026-12-02: decisión del usuario sobre el criterio 4: se elimina role de los [author] de las actividades (ya hecho en la migración) y el usuario de X de Manzano (mathzano) pasa a data/members.toml (twitter), que se muestra en su tarjeta con el icono x-twitter (nuevo en icons.css; el SVG se extrajo de full-sets.tar.gz y quedó en tools/icon-sources/fontawesome-free/svgs/brands/).
+
+2026-12-02 (cambio posterior pedido por el usuario): la institución de un autor de actividad es la que tenía en el momento de la actividad, no la actual de members.toml. Las 49 actividades llevan institution explícita en cada [[author]], recuperada de los datos anteriores a la migración (commit 0324481): Manzano, Ildefonso, Santiago y Andrea del Prete (2024-2025) en University of Jaén; Torralbo en University of Granada; Jesús Castro-Infantes en Universidad Politécnica de Madrid; Andrea del Prete en University of Pavia (2024-talk-delprete-jaen). En las dos actividades de organización que antes tenían University of Granada para ambos, Manzano figura ahora en University of Jaén y Torralbo en University of Granada. fn/require-author.html avisa (warnf) si un autor de actividad no tiene institution; la plantilla de creación y la documentación lo reflejan.
 <!-- SECTION:NOTES:END -->
 
 ## Final Summary

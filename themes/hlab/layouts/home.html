@@ -52,7 +52,9 @@
       <h2 id="members-title">{{ partial "icon.html" "users" }} Members</h2>
     </header>
     <div class="member-grid">
-      {{ range hugo.Data.members.member }}{{ partial "member-card.html" . }}{{ end }}
+      {{- /* params.showMemberPosition (default true): position / contract type under the name */ -}}
+      {{ $showPos := partial "fn/show-member-position.html" . }}
+      {{ range hugo.Data.members.member }}{{ partial "member-card.html" (merge . (dict "showPosition" $showPos)) }}{{ end }}
     </div>
   </div>
 </section>

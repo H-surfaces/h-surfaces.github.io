@@ -19,12 +19,13 @@ tags        = []
 categories  = []
 
 # The author is required: one [[author]] per person (Hugo warns at build time if there is none).
-# `member = true` takes the photo, institution and website from data/members.toml (the name must match; or use
-# member = "Exact name in members.toml"). Add `institution` only if it differs from the member's.
+# `member = true` takes the photo and the website from data/members.toml (the name must match; or use
+# member = "Exact name in members.toml"). `institution` is also required and must be the one the author had AT THE TIME
+# of the activity (data/members.toml holds the current one), so the history is kept.
 [[author]]
   name        = ""
   member      = true
-  # institution = ""
+  institution = ""
 
 [event]
   name      = ""

@@ -17,6 +17,7 @@ categories  = []
 [[author]]
   name        = "Ildefonso Castro"
   member      = true
+  institution = "University of Jaén"
 
 [event]
   name      = "The International Conference Riemannian Geometry and Applications (RIGA)"

@@ -16,6 +16,7 @@ categories  = []
 [[author]]
   name        = "Ildefonso Castro"
   member      = true
+  institution = "University of Jaén"
 
 [event]
   name      = "Minisimposium Geometry of submanifolds. Celebrating Bang-Yen Chen’s 80th anniversary - 9th ECM"

@@ -18,6 +18,7 @@ categories  = []
 [[author]]
   name        = "José M. Manzano"
   member      = true
+  institution = "University of Jaén"
 
 [event]
   name      = "Seminar of the Geometry & Geometric Analysis"

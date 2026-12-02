@@ -1,0 +1,3 @@
+{{- /* Whether the member cards show `position`: params.showMemberPosition (true if it is not set). */ -}}
+{{- $show := true -}}{{- if isset site.Params "showmemberposition" }}{{ $show = site.Params.showMemberPosition }}{{ end -}}
+{{- return $show -}}

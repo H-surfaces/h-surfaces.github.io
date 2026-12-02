@@ -19,6 +19,7 @@ projects    = ["PID2019-111531GA-I00"] # List of projects code that funded the t
 [[author]]
   name        = "José M. Manzano"
   member      = true
+  institution = "University of Jaén"
 
 [event]
   name      = "Charla divulgación IES"
