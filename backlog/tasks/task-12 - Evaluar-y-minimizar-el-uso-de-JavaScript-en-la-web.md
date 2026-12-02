@@ -1,10 +1,11 @@
 ---
 id: TASK-12
 title: Evaluar y minimizar el uso de JavaScript en la web
-status: To Do
-assignee: []
+status: In Progress
+assignee:
+  - '@claude'
 created_date: '2026-12-02T21:29:20Z'
-updated_date: '2026-12-02T21:29:34Z'
+updated_date: '2026-12-02T21:46:19Z'
 labels:
   - herramientas
   - rendimiento
@@ -33,6 +34,14 @@ Inventario al 2026-12-02: ocho scripts en el tema (menú móvil en header.html, 
 - [ ] #6 README y CLAUDE.md documentan la política de uso de JavaScript y dónde se mantiene
 <!-- AC:END -->
 
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Eliminar los puntos 1, 2, 3, 7 y 8 de la evaluación: menú móvil con CSS, --hdr fijo y sin resaltado de sección, tooltips sin script y shortcode cloakemail.
+2. Verificar sin scripts: menú en móvil, submenú fijo, tooltips dentro de la ventana.
+3. Pendiente de decisión del usuario: filtros (puntos 4 y 5) y botones de copiar (punto 6); después, documentación final.
+<!-- SECTION:PLAN:END -->
+
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
@@ -47,4 +56,6 @@ EVALUACIÓN (2026-12-02), pendiente de decisión del usuario. Recomendación ent
 8. Shortcode cloakemail (onclick con atob): ofuscación de email contra spam, sin uso en el contenido ni email publicado. (Eliminar si no se va a usar.)
 9. Visor obj (obj.html y obj-viewer.min.js, 616 KB): render 3D, cortes, color por curvatura y simetrías requieren WebGL y no tienen equivalente en CSS; ya solo se carga al pulsar el botón y sin JS queda el póster con las descargas. (Mantener; opcionalmente reducir el tamaño del paquete o añadir vistas renderizadas estáticas.)
 Resumen: sin el visor quedarían 0 scripts si se aceptan los puntos 1 a 8.
+
+2026-12-02: implementados los puntos 1, 2, 3, 7 y 8 pedidos por el usuario. (1) Menú móvil: checkbox focusable solo en pantallas pequeñas + label + CSS (:checked ~ .site-nav); sin script; comprobado que abre y cierra. (2) El script de --hdr se elimina: el header mide 73px en todos los anchos (comprobado en 1300, 900, 700 y 375) y el CSS ya fija --hdr:73px; el submenú sigue pegado bajo el header (top 73). (3) Se elimina el resaltado de la sección en curso del submenú y su regla CSS. (7) Se eliminan los scripts de posicionado de los tooltips; hubo que quitar position:relative de .ai-badge y .lic-badge para anclarlos a .post-meta, con ancho máximo acotado: comprobado a 375px que ambos quedan dentro de la ventana. (8) Se elimina el shortcode cloakemail (sin uso). Resultado: la portada ya no carga ningún script. Quedan los puntos 4, 5, 6 (pendientes de decisión) y 9 (se mantiene el visor). Nota: sin JS el header solo puede desajustarse si el usuario amplía mucho el tamaño de la letra (el valor 73px es fijo).
 <!-- SECTION:NOTES:END -->

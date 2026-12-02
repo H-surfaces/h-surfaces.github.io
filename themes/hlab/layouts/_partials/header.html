@@ -7,9 +7,9 @@
         <span class="brand-sub">{{ site.Params.subtitle }}</span>
       </span>
     </a>
-    <button class="nav-toggle" aria-controls="site-nav" aria-expanded="false" type="button">
-      <span class="nav-toggle-bar"></span><span class="visually-hidden">Menu</span>
-    </button>
+    {{- /* Mobile menu without JavaScript: the checkbox (focusable, only on small screens) opens the nav through CSS */}}
+    <input type="checkbox" id="nav-toggle-input" class="nav-toggle-input" aria-controls="site-nav" aria-label="Menu">
+    <label class="nav-toggle" for="nav-toggle-input" aria-hidden="true"><span class="nav-toggle-bar"></span></label>
     <nav id="site-nav" class="site-nav" aria-label="Main">
       <ul>
         {{- $current := . }}
@@ -22,7 +22,3 @@
     </nav>
   </div>
 </header>
-<script>
-  (function(){var b=document.querySelector('.nav-toggle'),n=document.getElementById('site-nav');
-  if(!b||!n)return;b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)});})();
-</script>

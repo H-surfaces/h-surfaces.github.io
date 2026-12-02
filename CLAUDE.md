@@ -81,6 +81,10 @@ la conversación con la persona usuaria, en español. Estilo formal: Source Seri
   `full-sets.tar.gz` y el script extrae de ahí cualquier icono nuevo. Para añadir uno: ver `tools/icon-sources/README.md`.
 * Campos con Markdown/HTML en línea permitidos: `event.name/acronym/location`, `institution` de autores, `ai_usage.label/tool`,
   títulos, resúmenes, bios. En atributos y metadatos se usa texto plano (`plain.html`).
+* **JavaScript mínimo** (TASK-12, en curso): ya sin script el menú móvil (checkbox + CSS; sin JS el menú era inaccesible en móvil), el
+  submenú fijo (`--hdr` = 73px fijo en CSS; el header mide 73px en todos los anchos) y los tooltips de IA/licencia (anclados a `.post-meta`,
+  no al badge, con `max-width` acotado). Se eliminaron el resaltado de sección del submenú y el shortcode `cloakemail`. Pendiente de
+  decidir: filtros de actividades y de blog/galería, botones de copiar; el visor 3D se mantiene (necesita WebGL).
 * Modo oscuro soportado (variables CSS). El texto de los botones `.button-ghost` en oscuro se corrigió.
 
 ## Datos de ejemplo / inventados (sustituir)

@@ -9,19 +9,4 @@
     {{ with .label }}<em>{{ . | partial "md.html" }}</em>{{ end }}
   </span>
 </span>
-{{ if not ($page.Store.Get "aiTipJs") }}{{ $page.Store.Set "aiTipJs" true }}
-<script>
-/* keep the tooltip under the badge, but inside the window */
-document.querySelectorAll('.ai-badge').forEach(function(b){
-  var t=b.querySelector('.ai-tip'); if(!t) return;
-  function place(){
-    t.style.transform='';
-    var r=t.getBoundingClientRect(), vw=document.documentElement.clientWidth, m=12, dx=0;
-    if(r.right>vw-m) dx=vw-m-r.right;
-    if(r.left+dx<m) dx=m-r.left;
-    if(dx) t.style.transform='translateX('+Math.round(dx)+'px)';
-  }
-  ['mouseenter','focus','focusin','touchstart'].forEach(function(ev){ b.addEventListener(ev,function(){ place(); requestAnimationFrame(place); }); });
-});
-</script>
-{{ end }}{{ end }}
+{{ end }}

@@ -1,7 +1,7 @@
 {{- /* Section submenu under the site header (sticky).
        Input: dict "items" (slice of {href, icon, label}) and optionally "cats" (dict slug -> name) and "total" (number of items):
        category filter chips are then shown at the right of the bar (handled by partial "category-filter.html").
-       Needs partial "subnav-script.html". */ -}}
+       Sticky below the header: `--hdr` (header height, 73px) is fixed in main.css; no script. */ -}}
 <nav class="subnav" aria-label="Sections of this page">
   <div class="wrap subnav-inner">
     <ul class="subnav-links">
