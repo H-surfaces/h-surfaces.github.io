@@ -6,6 +6,7 @@ Without arguments it checks every page. Reports invalid JSON and missing propert
 Rich-result validators: https://validator.schema.org and https://search.google.com/test/rich-results (online, optional).
 """
 import glob, json, os, re, sys
+import tomllib
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "public")
 REQUIRED = {
@@ -15,10 +16,12 @@ REQUIRED = {
     "Event": ["name", "startDate", "location"],
     "BlogPosting": ["headline", "datePublished", "author", "publisher"],
     "NewsArticle": ["headline", "datePublished", "author", "publisher"],
+    "ItemList": ["name", "itemListElement"],
+    "ScholarlyArticle": ["name", "author", "datePublished", "url"],
 }
 # expected type by page (regular expression on the path -> type)
 EXPECTED = [(r"^index\.html$", "Organization"), (r"^activities/[^/]+/index\.html$", "Event"),
-            (r"^blog/[^/]+/index\.html$", "BlogPosting"), (r"^news/[^/]+/index\.html$", "NewsArticle")]
+            (r"^blog/[^/]+/index\.html$", "BlogPosting"), (r"^news/[^/]+/index\.html$", "NewsArticle"), (r"^publications/index\.html$", "ItemList")]
 SCRIPT = re.compile(r'<script type="?application/ld\+json"?>(.*?)</script>', re.S)
 
 
@@ -47,6 +50,17 @@ def check(path, show):
         for n in nodes(top):
             if isinstance(n.get("@type"), str):
                 types.append(n["@type"])
+        for n in top:
+            if n.get("@type") == "ItemList":  # /publications/: one ScholarlyArticle per entry of data/publications.toml, all complete
+                data_toml = tomllib.load(open(os.path.join(ROOT, "..", "data", "publications.toml"), "rb"))
+                expected = len(data_toml.get("paper", [])) + len(data_toml.get("proceeding", []))
+                items = [e.get("item", {}) for e in n.get("itemListElement", [])]
+                if len(items) != expected:
+                    errors.append(f"ItemList has {len(items)} items, data/publications.toml has {expected}")
+                for it in items:
+                    for prop in REQUIRED["ScholarlyArticle"]:
+                        if not it.get(prop):
+                            errors.append(f"ScholarlyArticle without '{prop}' ({str(it.get('name'))[:40]})")
         for n in top:  # the required properties are only checked in the main nodes, not in the nested ones
             for prop in REQUIRED.get(n.get("@type"), []):
                 if not n.get(prop):

@@ -279,9 +279,13 @@ campos nuevos. Las URL absolutas salen de `baseURL` (provisional hasta TASK-2).
 | Actividad | `Event` | nombre, descripción, fechas (con hora solo si la hay), lugar, `organizer` (organización de congresos) o `performer` (resto), evento superior (`superEvent`) |
 | Entrada de blog | `BlogPosting` | titular, fechas, autores como `Person`, resumen, imagen, categoría, editor |
 | Noticia | `NewsArticle` | igual; el autor es el grupo (`Organization`) |
+| `/publications/` | `ItemList` de `ScholarlyArticle` | una por entrada de `data/publications.toml` (artículos, preprints y actas): título, resumen (con su TeX), autores (con MathSciNet en `sameAs`), DOI y arXiv (`identifier`/`sameAs`), revista > volumen > número o conferencia (`isPartOf`), páginas, acceso abierto y, en preprints, `creativeWorkStatus: Preprint` |
 
-`ScholarlyArticle` (publicaciones) queda para valorar aparte. Comprobación (solo biblioteca estándar de Python): `python3 tools/check-jsonld.py [--print] [página]`
-valida el JSON y las propiedades esperadas de cada página; opcionalmente, <https://validator.schema.org> y la prueba de resultados enriquecidos de Google.
+Fecha de las publicaciones (`datePublished`): el año de `journal.year` / `conference.year`; si falta (preprints), el mes derivado del identificador de arXiv
+(`2611.31046` → `2026-11`, el de la primera versión). Solo se marca `/publications/` (no cada listado, para no duplicar). Esta definición está en `fn/jsonld-publication.html`.
+
+Comprobación (solo biblioteca estándar de Python): `python3 tools/check-jsonld.py [--print] [página]`
+valida el JSON y las propiedades esperadas de cada página (en `/publications/` comprueba además que haya una `ScholarlyArticle` completa por cada entrada del fichero de datos); opcionalmente, <https://validator.schema.org> y la prueba de resultados enriquecidos de Google.
 
 ## Aspecto y recursos propios
 

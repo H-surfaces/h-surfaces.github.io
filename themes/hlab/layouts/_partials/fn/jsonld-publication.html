@@ -1,0 +1,47 @@
+{{- /* schema.org ScholarlyArticle (as a dict) from an entry of data/publications.toml.
+       Input: dict "item" (the entry) and "kind" (paper | proceeding | preprint).
+       Abstract: as written (with its TeX; stripping the formulas would garble them).
+       Date: the year of the journal / conference; without it (preprints) the month in which the arXiv identifier was assigned
+       (YYMM.nnnnn or archive/YYMMnnn), which is when the first version was submitted. */ -}}
+{{- $it := .item -}}
+{{- $kind := .kind -}}
+{{- $aid := "" -}}{{- with $it.arxiv }}{{ $aid = trim (.id | default "") " " }}{{ end -}}
+{{- $doi := $it.DOI | default "" -}}
+{{- $alt := $it.pdf | default ($it.url | default "") -}}
+{{- if and $alt (not (strings.HasPrefix $alt "http")) }}{{ $alt = $alt | absURL }}{{ end -}}
+{{- $doiUrl := cond (ne $doi "") (printf "https://doi.org/%s" $doi) "" -}}
+{{- $arxUrl := cond (ne $aid "") (printf "https://arxiv.org/abs/%s" $aid) "" -}}
+{{- $url := $doiUrl | default ($arxUrl | default $alt) -}}
+{{- $same := slice -}}{{- range slice $doiUrl $arxUrl }}{{ if and . (ne . $url) }}{{ $same = $same | append . }}{{ end }}{{ end -}}
+{{- $ids := slice -}}
+{{- with $doi }}{{ $ids = $ids | append (dict "@type" "PropertyValue" "propertyID" "DOI" "value" .) }}{{ end -}}
+{{- with $aid }}{{ $ids = $ids | append (dict "@type" "PropertyValue" "propertyID" "arXiv" "value" .) }}{{ end -}}
+{{- $authors := slice -}}
+{{- range $it.author }}{{ $sameA := slice }}{{ with .mathscinet }}{{ $sameA = slice (printf "https://mathscinet.ams.org/mathscinet/MRAuthorID/%s" .) }}{{ end }}{{ $authors = $authors | append (partial "fn/compact.html" (dict "@type" "Person" "name" .name "url" .url "sameAs" $sameA)) }}{{ end -}}
+{{- /* venue: journal (periodical > volume > issue) or conference proceedings (book) */ -}}
+{{- $venue := "" -}}{{- $year := "" -}}{{- $p1 := "" -}}{{- $p2 := "" -}}
+{{- with $it.journal }}
+  {{- $year = .year | default "" -}}{{- $p1 = .pageStart | default "" -}}{{- $p2 = .pageEnd | default "" -}}
+  {{- with (.name | default .abbr) }}
+    {{- $venue = dict "@type" "Periodical" "name" (partial "plain.html" .) -}}
+    {{- with $it.journal.volume }}{{ $venue = dict "@type" "PublicationVolume" "volumeNumber" (printf "%v" .) "isPartOf" $venue }}{{ end -}}
+    {{- with $it.journal.number }}{{ $venue = dict "@type" "PublicationIssue" "issueNumber" (printf "%v" .) "isPartOf" $venue }}{{ end -}}
+  {{- end -}}
+{{- end -}}
+{{- with $it.conference }}
+  {{- $year = .year | default "" -}}{{- $p1 = .pageStart | default "" -}}{{- $p2 = .pageEnd | default "" -}}
+  {{- with (.name | default .abbr) }}{{ $venue = dict "@type" "Book" "name" (partial "plain.html" .) }}{{ with $it.conference.volume }}{{ $venue = merge $venue (dict "volumeNumber" (printf "%v" .)) }}{{ end }}{{ end -}}
+{{- end -}}
+{{- $date := printf "%v" $year -}}
+{{- if and (not $year) $aid -}}
+  {{- with findRESubmatch `^(\d{2})(\d{2})\.\d+` $aid 1 }}{{ $m := index . 0 }}{{ $date = printf "20%s-%s" (index $m 1) (index $m 2) }}
+  {{- else }}{{ with findRESubmatch `/(\d{2})(\d{2})\d+$` $aid 1 }}{{ $m := index . 0 }}{{ $yy := int (index $m 1) }}{{ $date = printf "%d-%s" (cond (lt $yy 90) (add 2000 $yy) (add 1900 $yy)) (index $m 2) }}{{ end }}{{ end -}}
+{{- end -}}
+{{- $oa := and $it.openAccess (ne (printf "%v" $it.openAccess) "false") -}}
+{{- $status := "" -}}{{- if $it.toAppear }}{{ $status = "Accepted" }}{{ else if and (eq $kind "preprint") }}{{ $status = "Preprint" }}{{ end -}}
+{{- return (partial "fn/compact.html" (dict
+    "@type" "ScholarlyArticle" "name" (partial "plain.html" $it.title) "headline" (partial "plain.html" $it.title)
+    "abstract" ($it.abstract | default "")
+    "url" $url "sameAs" $same "identifier" $ids "author" $authors
+    "isPartOf" $venue "datePublished" $date "pageStart" $p1 "pageEnd" $p2
+    "creativeWorkStatus" $status "isAccessibleForFree" $oa "inLanguage" "en")) -}}

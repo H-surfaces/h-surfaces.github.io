@@ -1,5 +1,6 @@
 {{- /* Structured data (JSON-LD, schema.org) generated from the same data as the page; no script is run.
        Home: Organization (with its current members as Person) and WebSite. Activities: Event. Blog: BlogPosting. News: NewsArticle.
+       /publications/: ItemList of ScholarlyArticle.
        Absolute URLs come from baseURL. Context: the page. */ -}}
 {{- $home := site.Home.Permalink -}}
 {{- $logo := "favicon.svg" | absURL -}}
@@ -30,6 +31,11 @@
       "eventStatus" "https://schema.org/EventScheduled" "eventAttendanceMode" "https://schema.org/OfflineEventAttendanceMode"
       "location" $place "superEvent" $super "image" $img
       (cond (eq $type.key "organization") "organizer" "performer") $people)) -}}
+{{- else if and (eq .Section "publications") (not .IsPage) -}}
+  {{- /* /publications/: list of all the publications (ScholarlyArticle), in the order of the page */ -}}
+  {{- $els := slice -}}{{- $n := 0 -}}
+  {{- range slice "preprint" "paper" "proceeding" }}{{ range partial "fn/publications.html" (dict "kinds" (slice .)) }}{{ $n = add $n 1 }}{{ $els = $els | append (dict "@type" "ListItem" "position" $n "item" (partial "fn/jsonld-publication.html" .)) }}{{ end }}{{ end -}}
+  {{- $nodes = $nodes | append (dict "@type" "ItemList" "name" (partial "plain.html" .Title) "url" .Permalink "numberOfItems" $n "itemListElement" $els) -}}
 {{- else if and .IsPage (in (slice "blog" "news") .Section) -}}
   {{- $people := slice -}}{{- range partial "fn/authors.html" . }}{{ $people = $people | append (partial "fn/jsonld-person.html" .) }}{{ end -}}
   {{- $nodes = $nodes | append (partial "fn/compact.html" (dict
