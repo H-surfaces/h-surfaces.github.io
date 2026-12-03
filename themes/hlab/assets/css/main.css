@@ -224,7 +224,6 @@ p { margin: 0 0 1em; }
 
 .year-group { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 1.5rem; padding: 1.5rem 0; border-top: 2px solid var(--ink); }
 .year-group .year { font-family: var(--serif); font-weight: 400; font-size: 2rem; color: var(--accent); margin: 0; }
-.upcoming-group .year { font-family: var(--sans); font-size: 1.1rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
 @media (max-width: 700px) { .year-group { grid-template-columns: 1fr; gap: .5rem; } }
 
 .activity-rows { list-style: none; margin: 0; padding: 0; }
@@ -258,15 +257,7 @@ p { margin: 0 0 1em; }
 .block-title .count { margin-left: .4rem; }
 
 /* ---------------------------------------------------------------- Contacto */
-.contact-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 3rem; }
-@media (max-width: 900px) { .contact-grid { grid-template-columns: 1fr; gap: 2rem; } }
-.contact-sites { display: grid; gap: 1rem; align-content: start; }
-.site-card { font-style: normal; background: var(--card); border: 1px solid var(--rule); border-left: 3px solid var(--accent); border-radius: var(--radius); padding: 1.1rem 1.25rem; }
-.site-card h3 { margin: 0 0 .2rem; font-size: 1.15rem; }
-.site-card .dept { font-family: var(--sans); font-weight: 600; margin-bottom: .4rem; }
-.site-card p { margin: 0 0 .3rem; }
 .small-link { font-family: var(--sans); font-size: .9rem; font-weight: 600; text-decoration: none; }
-.upcoming h3 { font-size: 1.25rem; margin: 0 0 .6rem; padding-bottom: .6rem; border-bottom: 2px solid var(--ink); }
 .empty { color: var(--muted); font-style: italic; }
 
 /* ----------------------------------------------------------------- Entradas */
@@ -353,6 +344,9 @@ figcaption { font-family: var(--sans); font-size: .88rem; color: var(--muted); m
 .footer-title { font-family: var(--sans); font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; margin: 0 0 1rem; color: inherit; }
 .footer-main .footer-title { color: #fff; }
 .footer-about-text { max-width: 60ch; font-size: 1rem; line-height: 1.6; }
+.footer-institutions { margin: 1rem 0 0; font-family: var(--sans); font-size: .9rem; }
+.footer-institutions .label { display: block; font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; opacity: .7; margin-bottom: .15rem; }
+.footer-institutions .inst { white-space: nowrap; }
 .footer-about-text strong { color: #fff; }
 .footer-main a { color: #f0c9cf; }
 .footer-links ul { list-style: none; margin: 0; padding: 0; columns: 2; font-family: var(--sans); }
@@ -604,6 +598,10 @@ a.dateline-item span:not(.icon) { text-decoration: underline dotted; text-underl
 
 /* Home: latest news next to the introduction (wide screens) or right below it (narrow screens) */
 .hero.has-news .hero-layout { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 3.5rem; align-items: start; }
+.hero-institutions { margin: 1.2rem 0 0; font-family: var(--sans); font-size: .92rem; color: var(--ink-2); }
+.hero-institutions .label { display: block; font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: .15rem; }
+.hero-institutions .inst { white-space: nowrap; }
+.hero-aside { display: grid; gap: 1.5rem; }
 .hero-news { background: var(--card); border: 1px solid var(--rule); border-top: 3px solid var(--accent); border-radius: var(--radius); box-shadow: var(--shadow); padding: 1.1rem 1.25rem 1.2rem; scroll-margin-top: calc(var(--hdr) + 3rem); }
 .hero-news-head { display: flex; align-items: baseline; justify-content: space-between; gap: .8rem; margin-bottom: .4rem; padding-bottom: .6rem; border-bottom: 1px solid var(--rule); }
 .hero-news-head h2 { font-size: 1.2rem; margin: 0; }

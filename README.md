@@ -25,7 +25,7 @@ hugo --gc --minify                                             # construye el si
 
 | Qué | Dónde |
 |---|---|
-| Textos generales, menú, hero, «Where to find us», logos de financiadores | `hugo.toml` |
+| Textos generales, menú, hero, logos de financiadores | `hugo.toml` |
 | Miembros de la portada (foto, bio, institución, enlaces) | `data/members.toml` |
 | Publicaciones (artículos, actas, preprints) | `data/publications.toml` |
 | Tesis doctorales | `data/theses.toml` |
@@ -44,13 +44,14 @@ Plantillas de creación (`hugo new …`): `themes/hlab/archetypes/` (actividades
 ## Portada
 
 Secciones: presentación (`[params.hero]`, con noticias recientes a la derecha si las hay), miembros,
-últimas actividades, últimas publicaciones y «Where to find us» (con próximos eventos).
+últimas actividades y últimas publicaciones. En la cabecera, bajo «Latest news», una tarjeta «Upcoming activities» con los próximos eventos (hasta 3).
 
 * `params.newsMaxAgeDays` (90): las noticias más antiguas desaparecen de la portada.
 * `params.latestPublications` (8): total de entradas en «Latest publications». **Siempre se listan todos
   los preprints** y el resto de plazas se rellena con lo publicado, del año más reciente al más antiguo.
 * Botones «View all activities / publications» al final de cada sección.
-* `params.about` (pie de página) y `params.contact` (sedes; `email` vacío = oculto).
+* Bajo el texto de presentación y en el «About» del pie se lista, sin repetir, la institución de los miembros con `current = true` de `data/members.toml` (se mantiene sola).
+* `params.about` (pie de página). No hay sección de contacto: se eliminó por no ofrecer email ni formulario.
 
 ## Actividades
 

@@ -4,6 +4,9 @@
       <section class="footer-about" aria-labelledby="footer-about-title">
         <h2 id="footer-about-title" class="footer-title">About</h2>
         <div class="footer-about-text">{{ site.Params.about | partial "md.html" }}</div>
+        {{- with partial "fn/member-institutions.html" . }}
+        <p class="footer-institutions"><span class="label">Our members belong to</span>{{ range $i, $n := . }}{{ if $i }}<span aria-hidden="true"> · </span>{{ end }}<span class="inst">{{ $n | partial "md.html" }}</span>{{ end }}</p>
+        {{- end }}
       </section>
       <nav class="footer-links" aria-label="Footer">
         <h2 class="footer-title">Sections</h2>

@@ -1,0 +1,3 @@
+{{- /* Institutions of the current members (data/members.toml), without repeats, in member order. Returns a slice. */ -}}
+{{- $insts := slice }}{{ range hugo.Data.members.member }}{{ if and .current .institution }}{{ $insts = $insts | append .institution }}{{ end }}{{ end -}}
+{{- return ($insts | uniq) -}}

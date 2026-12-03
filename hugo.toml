@@ -109,22 +109,6 @@ enableRobotsTXT = true
     # Featured project (projectCode) linked from the home page
     project = "PID2025-174972NB-I00"
 
-  # Home page, section "Where to find us"
-  [params.contact]
-    email = ""   # e.g. "contact@example.org" (empty = hidden)
-    [[params.contact.sites]]
-      name    = "University of Granada"
-      dept    = "Department of Geometry and Topology"
-      address = "Faculty of Sciences, Avda. Fuentenueva s/n, 18071 Granada, Spain"
-      url     = "https://geometria.ugr.es/"
-      map     = "https://www.openstreetmap.org/search?query=Facultad%20de%20Ciencias%20Granada"
-    [[params.contact.sites]]
-      name    = "University of Jaén"
-      dept    = "Department of Mathematics"
-      address = "Campus Las Lagunillas s/n, 23071 Jaén, Spain"
-      url     = "https://www.ujaen.es/departamentos/matema/"
-      map     = "https://www.openstreetmap.org/search?query=Campus%20Las%20Lagunillas%20Jaen"
-
   # Funding bodies (footer logos)
   [[params.funders]]
     name = "Ministerio de Ciencia, Innovación y Universidades"
