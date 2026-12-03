@@ -1,0 +1,2 @@
+{{- /* microformats2: the authors of a page as hidden h-card (for cards in lists, where the names are plain text). Input: a page. */ -}}
+{{- range partial "fn/authors.html" . }}<span class="p-author h-card" hidden><data class="p-name" value="{{ .name }}"></data>{{ with .url }}<data class="u-url" value="{{ . }}"></data>{{ end }}</span>{{ end -}}

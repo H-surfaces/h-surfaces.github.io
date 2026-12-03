@@ -6,6 +6,7 @@
   {{- end }}
   <div class="activity-body">
     {{ partial "mf-core.html" $p }}
+    {{ partial "mf-authors.html" $p }}
     <p class="kicker">{{ with $cat }}<span class="type p-category {{ partial "fn/type-color.html" . }}">{{ . }}</span>{{ end }}
       <span class="dateline-item">{{ partial "icon.html" "calendar-days" }} <time class="dt-published" datetime="{{ $p.Date.Format "2006-01-02" }}">{{ $p.Date | time.Format ":date_long" }}</time></span>
       <span class="dateline-item">{{ partial "icon.html" "clock" }} <span>{{ partial "fn/reading-time.html" $p }} min</span></span></p>

@@ -2,6 +2,7 @@
   {{ with .Params.image }}<a class="activity-image" href="{{ $.RelPermalink }}" tabindex="-1" aria-hidden="true"><img src="{{ . | relURL }}" alt="" loading="lazy"></a>{{ end }}
   <div class="activity-body">
     {{ partial "mf-core.html" . }}
+    {{ partial "mf-group-author.html" . }}
     <p class="kicker"><time class="dt-published" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time></p>
     <h3 class="activity-title"><a href="{{ .RelPermalink }}">{{ .Title | partial "md.html" }}</a></h3>
     <p class="activity-summary p-summary">{{ partial "md-excerpt.html" (dict "text" (.Params.summary | default .Summary) "n" 220) }}</p>

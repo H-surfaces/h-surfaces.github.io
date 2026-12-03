@@ -1,3 +1,3 @@
 {{- /* microformats2: name (plain text, without math markup) and url of a page, as hidden <data> properties.
        Input: a page. Used inside an element with class h-entry or h-event. */ -}}
-<data class="p-name" value="{{ .Title | partial "plain.html" }}"></data><data class="u-url" value="{{ .Permalink }}"></data>
+<data class="p-name" value="{{ .Title | partial "plain.html" }}"></data><data class="u-url" value="{{ .Permalink }}"></data><data class="u-uid" value="{{ .Permalink }}"></data>

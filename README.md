@@ -244,6 +244,7 @@ campos nuevos).
 * El nombre y la url de cada elemento salen de `partials/mf-core.html`, como `<data>` ocultos (con CSS) y en texto plano, para que las fórmulas
   del título no ensucien el nombre.
 * No se usa `rel="me"` en las tarjetas de miembros: ese atributo afirma que el perfil enlazado es de quien es dueño de la página (aquí, el grupo).
+* Cada `h-entry` lleva además `u-uid` (su URL permanente) y autor: en blog los autores de la entrada; en noticias, el grupo (`h-card` oculto, `mf-group-author.html`).
 * Los listados de blog (`/blog/`) y noticias (`/news/`) son un `h-feed` (con nombre y url). En el blog solo entran las tarjetas de «Latest posts»; el RSS
   sigue siendo el canal completo.
 * Publicaciones, tesis y galería no llevan microformats (decisión tomada).
@@ -258,6 +259,14 @@ tools/.venv/bin/python tools/check-microformats.py --json blog/x/index.html   # 
 ```
 
 Sin argumentos revisa una página de cada tipo y avisa si falta alguna propiedad esperada (código de salida 1). Las rutas son relativas a `public/`.
+
+## Mastodon y tarjetas de enlace (Open Graph)
+
+* `<meta name="fediverse:creator" content="@usuario@instancia">` en blog y noticias, uno por autor con campo `mastodon` en `data/members.toml`
+  (Mastodon lo usa para atribuir la autoría en la tarjeta de enlace). Sin campo, sin etiqueta.
+* `og:image`: la imagen de la entrada o, si no tiene, `static/img/og-default.png` (1200×630; Mastodon no dibuja SVG). Se regenera con
+  `python3 tools/make-og-image.py` (necesita `rsvg-convert`: `brew install librsvg`) si cambia el dibujo de cabecera, los colores o el nombre.
+* También `og:site_name`, `og:locale` y, en blog y noticias, `article:published_time`.
 
 ## Datos estructurados (JSON-LD, schema.org)
 

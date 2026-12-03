@@ -13,7 +13,7 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "public")
 # properties that every item of a type must have (otherwise it is reported)
 REQUIRED = {
     "h-card": ["name"],
-    "h-entry": ["name", "url", "published"],
+    "h-entry": ["name", "url", "uid", "published", "author"],
     "h-event": ["name", "url", "start"],
     "h-feed": ["name"],
 }

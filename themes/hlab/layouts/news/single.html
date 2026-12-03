@@ -1,6 +1,7 @@
 {{ define "main" }}
 <article class="entry h-entry">
   {{ partial "mf-core.html" . }}
+  {{ partial "mf-group-author.html" . }}
   <header class="page-head">
     <div class="wrap narrow">
       <p class="eyebrow"><a href="{{ "news/" | relURL }}">News</a> · <time class="dt-published" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time></p>

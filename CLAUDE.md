@@ -91,7 +91,8 @@ la conversación con la persona usuaria, en español. Estilo formal: Source Seri
 * **Microformats2** (TASK-16): `h-card` (miembros, grupo en la portada), `h-entry` (blog, noticias), `h-event` (actividades); nombre y url como `<data>`
   ocultos con CSS (`mf-core.html`; si no, las fórmulas ensucian `p-name` y, sin `display: none`, ocupan celdas de las filas en rejilla). Sin `rel="me"` en
   tarjetas de miembros. Publicaciones, tesis y galería, sin marcar (decisión expresa). Verificación con `tools/check-microformats.py` (mf2py en `tools/.venv`, solo
-  desarrollo; ver README). `h-feed` en `/blog/` y `/news/`. **JSON-LD** (schema.org: Organization/WebSite, Event, BlogPosting, NewsArticle) generado por Hugo en
+  desarrollo; ver README). `h-feed` en `/blog/` y `/news/`; `u-uid` y autor en cada `h-entry` (en noticias, el grupo, oculto). TASK-19: `fediverse:creator` (campo `mastodon` de members.toml),
+  `og:image` por defecto `static/img/og-default.png` (PNG; se regenera con `tools/make-og-image.py`, requiere `rsvg-convert`) y `og:site_name/locale`, `article:published_time`. **JSON-LD** (schema.org: Organization/WebSite, Event, BlogPosting, NewsArticle) generado por Hugo en
   `_partials/jsonld.html`; `ScholarlyArticle` pendiente de valorar aparte; comprobar con `tools/check-jsonld.py`.
 * Modo oscuro soportado (variables CSS). El texto de los botones `.button-ghost` en oscuro se corrigió.
 

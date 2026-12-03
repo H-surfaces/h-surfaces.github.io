@@ -1,0 +1,4 @@
+{{- /* Mastodon handles ("@user@instance") of the authors of a page that have a `mastodon` field (context: the page). Returns a slice. */ -}}
+{{- $out := slice -}}
+{{- range partial "fn/authors.html" . }}{{ with .mastodon }}{{ $out = $out | append (printf "@%s" (strings.TrimPrefix "@" .)) }}{{ end }}{{ end -}}
+{{- return $out -}}
