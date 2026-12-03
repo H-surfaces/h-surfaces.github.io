@@ -3,7 +3,12 @@
 {{- $start := partial "fn/activity-start.html" . -}}
 {{- $end := partial "fn/activity-end.html" . -}}
 {{- $ev := .Params.event | default dict -}}
-<article class="entry">
+{{- /* microformats2: dt-start / dt-end with the time only when the activity has one */ -}}
+{{- $hasTime := and $ev.dateBegin (ne ($start.Format "15:04") "00:00") -}}
+{{- $dtS := cond $hasTime ($start.Format "2006-01-02T15:04") ($start.Format "2006-01-02") -}}
+{{- $dtE := cond $hasTime ($end.Format "2006-01-02T15:04") ($end.Format "2006-01-02") -}}
+<article class="entry h-event">
+  {{ partial "mf-core.html" . }}
   <header class="page-head">
     <div class="wrap narrow">
       <p class="eyebrow"><a href="{{ "activities/" | relURL }}">Activities</a> · <span class="type {{ partial "fn/type-color.html" $type.key }}">{{ $type.label }}</span></p>
@@ -16,11 +21,11 @@
     <aside class="fact-box" aria-label="Activity details">
       <dl>
         <div><dt>{{ partial "icon.html" "calendar-days" }} Date</dt><dd>
-          {{- if eq ($start.Format "2006-01-02") ($end.Format "2006-01-02") }}{{ $start | time.Format ":date_long" }}{{ if and $ev.dateBegin (ne ($start.Format "15:04") "00:00") }}, {{ $start.Format "15:04" }}{{ if ne ($end.Format "15:04") ($start.Format "15:04") }}–{{ $end.Format "15:04" }}{{ end }} h{{ end }}
-          {{- else }}{{ $start | time.Format ":date_long" }} – {{ $end | time.Format ":date_long" }}{{ end -}}
+          {{- if eq ($start.Format "2006-01-02") ($end.Format "2006-01-02") }}<time class="dt-start" datetime="{{ $dtS }}">{{ $start | time.Format ":date_long" }}{{ if $hasTime }}, {{ $start.Format "15:04" }}{{ end }}</time>{{ if and $hasTime (ne ($end.Format "15:04") ($start.Format "15:04")) }}–<time class="dt-end" datetime="{{ $dtE }}">{{ $end.Format "15:04" }}</time>{{ end }}{{ if $hasTime }} h{{ end }}
+          {{- else }}<time class="dt-start" datetime="{{ $dtS }}">{{ $start | time.Format ":date_long" }}</time> – <time class="dt-end" datetime="{{ $dtE }}">{{ $end | time.Format ":date_long" }}</time>{{ end -}}
         </dd></div>
         {{ if or $ev.name $ev.acronym }}<div><dt>{{ partial "icon.html" "flag" }} Event</dt><dd>{{ with $ev.url }}<a href="{{ . }}" rel="noopener">{{ end }}{{ partial "event-name.html" $ev }}{{ if $ev.url }}</a>{{ end }}</dd></div>{{ end }}
-        {{ with $ev.location }}<div><dt>{{ partial "icon.html" "location-dot" }} Venue</dt><dd>{{ . | partial "md.html" }}</dd></div>{{ end }}
+        {{ with $ev.location }}<div><dt>{{ partial "icon.html" "location-dot" }} Venue</dt><dd class="p-location">{{ . | partial "md.html" }}</dd></div>{{ end }}
         {{ with .Params.projects }}
         <div><dt>{{ partial "icon.html" "coins" }} Funding</dt><dd>
           {{- range $i, $code := . }}{{ if $i }}, {{ end }}{{ $pp := where (where site.RegularPages "Section" "projects") "Params.projectCode" $code }}{{ with index $pp 0 }}<a href="{{ .RelPermalink }}">{{ $code }}</a>{{ else }}{{ $code }}{{ end }}{{ end -}}
@@ -35,8 +40,8 @@
     <div class="entry-main">
       {{ with .Params.image }}<figure class="entry-image"><img src="{{ . | relURL }}" alt="{{ $.Params.imageCaption | default "" }}">{{ with $.Params.imageCaption }}<figcaption>{{ . }}</figcaption>{{ end }}</figure>{{ end }}
       {{ $abs := .Params.description | default .Params.summary }}
-      {{ with $abs }}<div class="abstract">{{ . | partial "md.html" }}</div>{{ end }}
-      <div class="prose">{{ .Content }}</div>
+      {{ with $abs }}<div class="abstract p-summary">{{ . | partial "md.html" }}</div>{{ end }}
+      <div class="prose e-description">{{ .Content }}</div>
     </div>
   </div>
   <nav class="wrap narrow pager" aria-label="More activities">

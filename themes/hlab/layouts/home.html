@@ -18,10 +18,11 @@
 {{/* 1. About the group */}}
 <section class="hero{{ if or $recent $up }} has-news{{ end }}" id="about" aria-labelledby="hero-title">
   <div class="wrap hero-layout">
-    <div class="hero-text">
+    <div class="hero-text h-card">
+      <data class="u-url" value="{{ site.Home.Permalink }}"></data><data class="u-logo" value="{{ "favicon.svg" | absURL }}"></data>
       <p class="eyebrow">{{ site.Params.subtitle }}</p>
-      <h1 id="hero-title">{{ site.Params.hero.title | default site.Title }}</h1>
-      <p class="lead">{{ site.Params.hero.lead | partial "md.html" }}</p>
+      <h1 id="hero-title" class="p-name">{{ site.Params.hero.title | default site.Title }}</h1>
+      <p class="lead p-note">{{ site.Params.hero.lead | partial "md.html" }}</p>
       <div class="hero-body">{{ site.Params.hero.text | partial "md.html" }}</div>
       {{- with partial "fn/member-institutions.html" . }}
       <p class="hero-institutions"><span class="label">Our members belong to</span>{{ range $i, $n := . }}{{ if $i }}<span class="sep" aria-hidden="true"> · </span>{{ end }}<span class="inst">{{ $n | partial "md.html" }}</span>{{ end }}</p>

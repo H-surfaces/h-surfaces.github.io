@@ -13,3 +13,7 @@
 *.swp
 *~
 node_modules/
+
+# Python virtual environment of the development tools (tools/check-microformats.py)
+/tools/.venv/
+__pycache__/

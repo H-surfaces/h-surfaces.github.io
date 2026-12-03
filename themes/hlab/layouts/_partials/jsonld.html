@@ -1,0 +1,45 @@
+{{- /* Structured data (JSON-LD, schema.org) generated from the same data as the page; no script is run.
+       Home: Organization (with its current members as Person) and WebSite. Activities: Event. Blog: BlogPosting. News: NewsArticle.
+       Absolute URLs come from baseURL. Context: the page. */ -}}
+{{- $home := site.Home.Permalink -}}
+{{- $logo := "favicon.svg" | absURL -}}
+{{- $orgName := site.Params.hero.title | default site.Title -}}
+{{- $publisher := dict "@type" "Organization" "name" $orgName "url" $home "logo" $logo -}}
+{{- $img := "" -}}
+{{- with .Params.image }}{{ with $.Resources.GetMatch . }}{{ $img = .Permalink }}{{ else }}{{ $img = . | absURL }}{{ end }}{{ end -}}
+{{- $nodes := slice -}}
+{{- if .IsHome -}}
+  {{- $members := slice -}}
+  {{- range hugo.Data.members.member }}{{ if .current }}{{ $members = $members | append (partial "fn/jsonld-person.html" .) }}{{ end }}{{ end -}}
+  {{- $nodes = $nodes | append (partial "fn/compact.html" (dict "@type" "Organization" "@id" (printf "%s#organization" $home) "name" $orgName "url" $home "logo" $logo "description" (partial "plain.html" site.Params.hero.lead) "member" $members)) -}}
+  {{- $nodes = $nodes | append (dict "@type" "WebSite" "name" site.Title "url" $home "inLanguage" "en") -}}
+{{- else if and .IsPage (eq .Section "activities") -}}
+  {{- $type := partial "fn/activity-type.html" . -}}
+  {{- $start := partial "fn/activity-start.html" . -}}
+  {{- $end := partial "fn/activity-end.html" . -}}
+  {{- $ev := .Params.event | default dict -}}
+  {{- $hasTime := and $ev.dateBegin (ne ($start.Format "15:04") "00:00") -}}
+  {{- $fmt := cond $hasTime "2006-01-02T15:04" "2006-01-02" -}}
+  {{- $people := slice -}}{{- range partial "fn/authors.html" . }}{{ $people = $people | append (partial "fn/jsonld-person.html" .) }}{{ end -}}
+  {{- $place := "" -}}{{- with $ev.location }}{{ $place = dict "@type" "Place" "name" (partial "plain.html" .) "address" (partial "plain.html" .) }}{{ end -}}
+  {{- $super := "" -}}{{- if and (ne $type.key "organization") (or $ev.name $ev.acronym) }}{{ $super = partial "fn/compact.html" (dict "@type" "Event" "name" (partial "plain.html" ($ev.name | default $ev.acronym)) "url" $ev.url) }}{{ end -}}
+  {{- $nodes = $nodes | append (partial "fn/compact.html" (dict
+      "@type" "Event" "name" (partial "plain.html" .Title) "url" .Permalink
+      "description" (partial "plain.html" (.Params.summary | default .Params.description))
+      "startDate" ($start.Format $fmt) "endDate" ($end.Format $fmt)
+      "eventStatus" "https://schema.org/EventScheduled" "eventAttendanceMode" "https://schema.org/OfflineEventAttendanceMode"
+      "location" $place "superEvent" $super "image" $img
+      (cond (eq $type.key "organization") "organizer" "performer") $people)) -}}
+{{- else if and .IsPage (in (slice "blog" "news") .Section) -}}
+  {{- $people := slice -}}{{- range partial "fn/authors.html" . }}{{ $people = $people | append (partial "fn/jsonld-person.html" .) }}{{ end -}}
+  {{- $nodes = $nodes | append (partial "fn/compact.html" (dict
+      "@type" (cond (eq .Section "blog") "BlogPosting" "NewsArticle")
+      "headline" (partial "plain.html" .Title) "url" .Permalink "mainEntityOfPage" .Permalink
+      "description" (partial "plain.html" (.Params.summary | default .Summary))
+      "datePublished" (.Date.Format "2006-01-02") "dateModified" (.Lastmod.Format "2006-01-02")
+      "author" (cond (gt (len $people) 0) $people $publisher) "publisher" $publisher
+      "image" $img "articleSection" .Params.category "inLanguage" "en")) -}}
+{{- end -}}
+{{- with $nodes -}}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@graph" . | jsonify | safeJS }}</script>
+{{- end -}}

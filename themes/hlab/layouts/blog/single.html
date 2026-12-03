@@ -2,16 +2,17 @@
 {{- partial "fn/require-author.html" . -}}
 {{- $cat := .Params.category | default "" -}}
 {{- $refs := partial "fn/post-refs.html" . -}}
-<article class="entry post">
+<article class="entry post h-entry">
+  {{ partial "mf-core.html" . }}
   <header class="page-head">
     <div class="wrap narrow">
-      <p class="eyebrow"><a href="{{ "blog/" | relURL }}">Blog</a>{{ with $cat }} · <a class="type {{ partial "fn/type-color.html" . }}" href="{{ printf "blog/#%s" (urlize .) | relURL }}">{{ . }}</a>{{ end }}</p>
+      <p class="eyebrow"><a href="{{ "blog/" | relURL }}">Blog</a>{{ with $cat }} · <a class="type p-category {{ partial "fn/type-color.html" . }}" href="{{ printf "blog/#%s" (urlize .) | relURL }}">{{ . }}</a>{{ end }}</p>
       <h1>{{ .Title | partial "md.html" }}</h1>
       {{ with .Params.subtitle }}<p class="post-subtitle lead">{{ . | partial "md.html" }}</p>{{ end }}
       <div class="post-meta">
         {{ partial "blog-author.html" . }}
         <p class="post-dateline">
-          <span class="dateline-item">{{ partial "icon.html" "calendar-days" }} <time datetime="{{ .Date.Format "2006-01-02" }}"><span class="d-long">{{ .Date | time.Format ":date_long" }}</span><span class="d-short">{{ .Date | time.Format ":date_medium" }}</span></time></span>
+          <span class="dateline-item">{{ partial "icon.html" "calendar-days" }} <time class="dt-published" datetime="{{ .Date.Format "2006-01-02" }}"><span class="d-long">{{ .Date | time.Format ":date_long" }}</span><span class="d-short">{{ .Date | time.Format ":date_medium" }}</span></time></span>
           <span class="dateline-item dateline-pair"><span>{{ partial "icon.html" "clock" }} <span>{{ partial "fn/reading-time.html" . }} min</span></span>{{ partial "license-badge.html" . }}</span>
           {{ partial "ai-badge.html" . }}
         </p>
@@ -21,13 +22,13 @@
 
   <div class="wrap narrow post-body">
     {{ with .Params.summary }}
-    <div class="abstract" aria-label="Summary"><p class="abstract-label">Summary</p>{{ . | partial "md.html" }}</div>
+    <div class="abstract" aria-label="Summary"><p class="abstract-label">Summary</p><div class="p-summary mf-wrap">{{ . | partial "md.html" }}</div></div>
     {{ end }}
     {{ with .Params.image }}<figure class="entry-image"><img src="{{ . | relURL }}" alt="{{ $.Params.imageCaption | default "" }}">{{ with $.Params.imageCaption }}<figcaption>{{ . | partial "md.html" }}</figcaption>{{ end }}</figure>{{ end }}
 
     {{- /* justified text: `justify = true|false` in the post, otherwise params.blog.justify (false by default) */ -}}
     {{- $justify := site.Params.blog.justify | default false -}}{{- if isset .Params "justify" }}{{ $justify = .Params.justify }}{{ end }}
-    <div class="prose{{ if $justify }} prose-justified{{ end }}">{{ .Content }}</div>
+    <div class="prose e-content{{ if $justify }} prose-justified{{ end }}">{{ .Content }}</div>
 
     {{ with $refs }}
     <section class="block post-refs" id="references" aria-labelledby="refs-title">

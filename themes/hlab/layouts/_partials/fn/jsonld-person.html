@@ -1,0 +1,8 @@
+{{- /* schema.org Person (as a dict) from an author or member entry (fields: name, url, institution, position, photo, orcid...).
+       No e-mail. */ -}}
+{{- $a := . -}}
+{{- $same := slice -}}
+{{- range partial "fn/member-links.html" (dict "m" $a "email" false) }}{{ if ne .u $a.url }}{{ $same = $same | append .u }}{{ end }}{{ end -}}
+{{- $img := "" -}}{{- with partial "fn/photo.html" $a.photo }}{{ $img = . | absURL }}{{ end -}}
+{{- $aff := "" -}}{{- with $a.institution }}{{ $aff = dict "@type" "Organization" "name" (partial "plain.html" .) }}{{ end -}}
+{{- return (partial "fn/compact.html" (dict "@type" "Person" "name" $a.name "url" $a.url "jobTitle" $a.position "affiliation" $aff "image" $img "sameAs" $same)) -}}

@@ -7,7 +7,8 @@
   (dict "href" "#archive" "icon" "calendar-days" "label" "Archive")) "cats" $cats "total" (len $posts)) }}{{ end }}
 {{ $feed := "" }}{{ with .OutputFormats.Get "rss" }}{{ $feed = .RelPermalink }}{{ end }}
 {{ partial "page-head.html" (dict "eyebrow" "Blog" "title" .Title "lead" .Content "feed" $feed) }}
-<div class="wrap">
+<div class="wrap h-feed">
+  {{ partial "mf-core.html" . }}
   {{- $n := site.Params.blog.latestCount | default 6 -}}
   {{ if $posts }}
 

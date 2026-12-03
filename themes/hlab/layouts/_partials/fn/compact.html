@@ -1,0 +1,3 @@
+{{- /* Copy of a dict without the empty values (top level). */ -}}
+{{- $o := dict -}}{{- range $k, $v := . }}{{ if $v }}{{ $o = merge $o (dict $k $v) }}{{ end }}{{ end -}}
+{{- return $o -}}

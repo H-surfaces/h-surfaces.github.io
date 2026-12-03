@@ -2,18 +2,19 @@
 {{- $type := partial "fn/activity-type.html" $p -}}
 {{- $start := partial "fn/activity-start.html" $p -}}
 {{- $summary := partial "fn/activity-summary.html" $p -}}
-<article class="activity-card{{ if $p.Params.image }} has-image{{ end }}" data-type="{{ $type.key }}">
+<article class="activity-card h-event{{ if $p.Params.image }} has-image{{ end }}" data-type="{{ $type.key }}">
   {{- with $p.Params.image }}
   <a class="activity-image" href="{{ $p.RelPermalink }}" tabindex="-1" aria-hidden="true">
     <img src="{{ . | relURL }}" alt="" loading="lazy">
   </a>
   {{- end }}
   <div class="activity-body">
+    {{ partial "mf-core.html" $p }}
     <p class="kicker"><span class="type {{ partial "fn/type-color.html" $type.key }}">{{ $type.label }}</span>
-      <time datetime="{{ $start.Format "2006-01-02" }}">{{ $start | time.Format ":date_long" }}</time></p>
+      <time class="dt-start" datetime="{{ $start.Format "2006-01-02" }}">{{ $start | time.Format ":date_long" }}</time></p>
     <h3 class="activity-title"><a href="{{ $p.RelPermalink }}">{{ $p.Title | partial "md.html" }}</a></h3>
     <p class="activity-author">{{ partial "author-names.html" $p }}</p>
-    {{ with $summary }}<p class="activity-summary">{{ partial "md-excerpt.html" (dict "text" . "n" 220) }}</p>{{ end }}
-    {{ with $p.Params.event }}{{ if or .name .acronym }}<p class="activity-event">{{ partial "event-name.html" . }}{{ with .location }} · {{ . | partial "md.html" }}{{ end }}</p>{{ end }}{{ end }}
+    {{ with $summary }}<p class="activity-summary p-summary">{{ partial "md-excerpt.html" (dict "text" . "n" 220) }}</p>{{ end }}
+    {{ with $p.Params.event }}{{ if or .name .acronym }}<p class="activity-event">{{ partial "event-name.html" . }}{{ with .location }} · <span class="p-location">{{ . | partial "md.html" }}</span>{{ end }}</p>{{ end }}{{ end }}
   </div>
 </article>

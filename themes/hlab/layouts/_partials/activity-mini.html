@@ -1,8 +1,9 @@
 {{- /* Compact activity item for the home page header (same look as news-mini). Input: an activity page. */ -}}
 {{- $start := partial "fn/activity-start.html" . -}}
 {{- $ev := .Params.event | default dict -}}
-<li class="news-mini">
-  <time class="kicker" datetime="{{ $start.Format "2006-01-02" }}">{{ $start | time.Format ":date_long" }}</time>
+<li class="news-mini h-event">
+  {{ partial "mf-core.html" . }}
+  <time class="kicker dt-start" datetime="{{ $start.Format "2006-01-02" }}">{{ $start | time.Format ":date_long" }}</time>
   <h3 class="news-mini-title"><a href="{{ .RelPermalink }}">{{ .Title | partial "md.html" }}</a></h3>
-  {{- with $ev.location }}<p class="news-mini-summary">{{ partial "icon.html" "location-dot" }} {{ . | partial "md.html" }}</p>{{ end }}
+  {{- with $ev.location }}<p class="news-mini-summary p-location">{{ partial "icon.html" "location-dot" }} {{ . | partial "md.html" }}</p>{{ end }}
 </li>

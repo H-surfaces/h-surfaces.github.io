@@ -227,6 +227,53 @@ los autores; `label` y `tool` de `ai_usage`; y las bios. Las fórmulas se escrib
 `layouts/_markup/render-passthrough.html`). En atributos y metadatos (tooltips, `<title>`, RSS) se usa la
 versión en texto plano. Otros campos (categorías, instituciones de los socios de un proyecto…) son texto.
 
+## Microformats (microformats2)
+
+El HTML lleva clases de [microformats2](https://microformats.org/wiki/microformats2) para que lectores, herramientas de IndieWeb y
+sistemas federados entiendan el contenido. No cambian el aspecto ni usan JavaScript, y salen de los datos existentes (no hay
+campos nuevos).
+
+| Dónde | Microformat | Propiedades |
+|---|---|---|
+| Tarjeta de miembro (portada y proyectos, `member-card.html`) | `h-card` | nombre, institución (`p-org`), posición (`p-job-title`), bio (`p-note`), foto, web y perfiles (`u-url`), correo (`u-email`) |
+| Presentación de la portada | `h-card` del grupo | nombre, descripción, `u-url`, `u-logo` |
+| Entradas de blog (ficha y tarjetas) | `h-entry` | nombre, url, `dt-published`, `p-summary`, `e-content`, `p-category`, autores (`p-author h-card`) |
+| Noticias (ficha, listado, tarjetas) | `h-entry` | nombre, url, `dt-published`, `p-summary`, `e-content` |
+| Actividades (ficha, filas y tarjetas) | `h-event` | nombre, url, `dt-start`, `dt-end` (con hora solo si la actividad la tiene), `p-location`, `p-summary`, `e-description`, autores |
+
+* El nombre y la url de cada elemento salen de `partials/mf-core.html`, como `<data>` ocultos (con CSS) y en texto plano, para que las fórmulas
+  del título no ensucien el nombre.
+* No se usa `rel="me"` en las tarjetas de miembros: ese atributo afirma que el perfil enlazado es de quien es dueño de la página (aquí, el grupo).
+* Los listados de blog (`/blog/`) y noticias (`/news/`) son un `h-feed` (con nombre y url). En el blog solo entran las tarjetas de «Latest posts»; el RSS
+  sigue siendo el canal completo.
+* Publicaciones, tesis y galería no llevan microformats (decisión tomada).
+
+**Comprobarlos** (solo en desarrollo; el entorno `tools/.venv` no se versiona):
+
+```bash
+python3 -m venv tools/.venv && tools/.venv/bin/pip install mf2py     # una vez
+hugo --gc --minify
+tools/.venv/bin/python tools/check-microformats.py                     # páginas representativas
+tools/.venv/bin/python tools/check-microformats.py --json blog/x/index.html   # ver lo que lee el analizador
+```
+
+Sin argumentos revisa una página de cada tipo y avisa si falta alguna propiedad esperada (código de salida 1). Las rutas son relativas a `public/`.
+
+## Datos estructurados (JSON-LD, schema.org)
+
+Hugo los genera en tiempo de compilación, sin JavaScript (`_partials/jsonld.html`, llamado desde `head.html`), a partir de los mismos datos que la página; no hay
+campos nuevos. Las URL absolutas salen de `baseURL` (provisional hasta TASK-2).
+
+| Página | Tipo schema.org | Contenido |
+|---|---|---|
+| Portada | `Organization` y `WebSite` | nombre, descripción, logo y miembros actuales como `Person` (cargo, institución, foto y perfiles; nunca el correo) |
+| Actividad | `Event` | nombre, descripción, fechas (con hora solo si la hay), lugar, `organizer` (organización de congresos) o `performer` (resto), evento superior (`superEvent`) |
+| Entrada de blog | `BlogPosting` | titular, fechas, autores como `Person`, resumen, imagen, categoría, editor |
+| Noticia | `NewsArticle` | igual; el autor es el grupo (`Organization`) |
+
+`ScholarlyArticle` (publicaciones) queda para valorar aparte. Comprobación (solo biblioteca estándar de Python): `python3 tools/check-jsonld.py [--print] [página]`
+valida el JSON y las propiedades esperadas de cada página; opcionalmente, <https://validator.schema.org> y la prueba de resultados enriquecidos de Google.
+
 ## Aspecto y recursos propios
 
 * **Fuentes:** variables, WOFF2 en `themes/hlab/static/fonts/` con sus licencias OFL (`themes/hlab/assets/css/fonts.css`).

@@ -1,16 +1,17 @@
 {{- $p := . -}}
 {{- $cat := $p.Params.category | default "" -}}
-<article class="activity-card blog-card{{ if $p.Params.image }} has-image{{ end }}" data-category="{{ $cat | urlize }}">
+<article class="activity-card blog-card h-entry{{ if $p.Params.image }} has-image{{ end }}" data-category="{{ $cat | urlize }}">
   {{- with $p.Params.image }}
   <a class="activity-image" href="{{ $p.RelPermalink }}" tabindex="-1" aria-hidden="true"><img src="{{ . | relURL }}" alt="" loading="lazy"></a>
   {{- end }}
   <div class="activity-body">
-    <p class="kicker">{{ with $cat }}<span class="type {{ partial "fn/type-color.html" . }}">{{ . }}</span>{{ end }}
-      <span class="dateline-item">{{ partial "icon.html" "calendar-days" }} <time datetime="{{ $p.Date.Format "2006-01-02" }}">{{ $p.Date | time.Format ":date_long" }}</time></span>
+    {{ partial "mf-core.html" $p }}
+    <p class="kicker">{{ with $cat }}<span class="type p-category {{ partial "fn/type-color.html" . }}">{{ . }}</span>{{ end }}
+      <span class="dateline-item">{{ partial "icon.html" "calendar-days" }} <time class="dt-published" datetime="{{ $p.Date.Format "2006-01-02" }}">{{ $p.Date | time.Format ":date_long" }}</time></span>
       <span class="dateline-item">{{ partial "icon.html" "clock" }} <span>{{ partial "fn/reading-time.html" $p }} min</span></span></p>
     <h3 class="activity-title"><a href="{{ $p.RelPermalink }}">{{ $p.Title | partial "md.html" }}</a></h3>
     {{ with $p.Params.subtitle }}<p class="post-subtitle">{{ . | partial "md.html" }}</p>{{ end }}
     <p class="activity-author">{{ partial "author-names.html" $p }}</p>
-    {{ with $p.Params.summary }}<p class="activity-summary">{{ partial "md-excerpt.html" (dict "text" . "n" 240) }}</p>{{ end }}
+    {{ with $p.Params.summary }}<p class="activity-summary p-summary">{{ partial "md-excerpt.html" (dict "text" . "n" 240) }}</p>{{ end }}
   </div>
 </article>

@@ -4,12 +4,12 @@
 {{- if eq $n 1 -}}
 {{- $a := index $authors 0 -}}
 {{- $photo := partial "fn/photo.html" $a.photo -}}
-<div class="post-author">
-  {{- if $photo }}<img class="avatar" src="{{ $photo | relURL }}" alt="Photo of {{ $a.name }}" loading="lazy">
+<div class="post-author p-author h-card">
+  {{- if $photo }}<img class="avatar u-photo" src="{{ $photo | relURL }}" alt="Photo of {{ $a.name }}" loading="lazy">
   {{- else }}{{ $ini := "" }}{{ range first 2 (split $a.name " ") }}{{ $ini = printf "%s%s" $ini (substr . 0 1) }}{{ end }}<span class="avatar avatar-initials" aria-hidden="true">{{ $ini }}</span>{{ end }}
   <div>
-    <p class="author-name">{{ with $a.url }}<a href="{{ . }}" rel="noopener">{{ end }}{{ $a.name }}{{ if $a.url }}</a>{{ end }}</p>
-    {{ with $a.institution }}<p class="author-meta">{{ . | partial "md.html" }}</p>{{ end }}
+    <p class="author-name"><span class="p-name">{{ with $a.url }}<a class="u-url" href="{{ . }}" rel="noopener">{{ end }}{{ $a.name }}{{ if $a.url }}</a>{{ end }}</span></p>
+    {{ with $a.institution }}<p class="author-meta p-org">{{ . | partial "md.html" }}</p>{{ end }}
   </div>
 </div>
 {{- else if gt $n 1 -}}
@@ -28,7 +28,7 @@
     <p class="author-name">
       {{- range $i, $a := $authors -}}
         {{- if $i }}{{ if eq (add $i 1) $n }} <span class="amp">&amp;</span> {{ else }}, {{ end }}{{ end -}}
-        {{- with $a.url }}<a href="{{ . }}" rel="noopener">{{ end }}{{ $a.name }}{{ if $a.url }}</a>{{ end -}}
+        {{- with $a.url }}<a class="p-author h-card" href="{{ . }}" rel="noopener">{{ else }}<span class="p-author h-card">{{ end }}{{ $a.name }}{{ if $a.url }}</a>{{ else }}</span>{{ end -}}
         {{- if and $numbered $a.institution }}<sup>{{ range $k, $in := $insts }}{{ if eq $in $a.institution }}{{ add $k 1 }}{{ end }}{{ end }}</sup>{{ end -}}
       {{- end -}}
     </p>

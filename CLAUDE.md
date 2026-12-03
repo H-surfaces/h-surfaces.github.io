@@ -88,6 +88,11 @@ la conversación con la persona usuaria, en español. Estilo formal: Source Seri
   JS, por decisión expresa de la persona usuaria (no quiere más complejidad)**: filtros de actividades (tipo), del blog (categoría y año) y de la
   galería, botones de copiar de «Share this article» y el visor 3D (necesita WebGL). Si el JS falla, esos controles simplemente no funcionan;
   ningún contenido queda oculto. No proponer sustituirlos por CSS (`:has()`, páginas estáticas) salvo que lo pida.
+* **Microformats2** (TASK-16): `h-card` (miembros, grupo en la portada), `h-entry` (blog, noticias), `h-event` (actividades); nombre y url como `<data>`
+  ocultos con CSS (`mf-core.html`; si no, las fórmulas ensucian `p-name` y, sin `display: none`, ocupan celdas de las filas en rejilla). Sin `rel="me"` en
+  tarjetas de miembros. Publicaciones, tesis y galería, sin marcar (decisión expresa). Verificación con `tools/check-microformats.py` (mf2py en `tools/.venv`, solo
+  desarrollo; ver README). `h-feed` en `/blog/` y `/news/`. **JSON-LD** (schema.org: Organization/WebSite, Event, BlogPosting, NewsArticle) generado por Hugo en
+  `_partials/jsonld.html`; `ScholarlyArticle` pendiente de valorar aparte; comprobar con `tools/check-jsonld.py`.
 * Modo oscuro soportado (variables CSS). El texto de los botones `.button-ghost` en oscuro se corrigió.
 
 ## Datos de ejemplo / inventados (sustituir)
