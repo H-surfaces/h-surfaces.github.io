@@ -47,6 +47,8 @@ Secciones: presentación (`[params.hero]`, con noticias recientes a la derecha s
 últimas actividades y últimas publicaciones. En la cabecera, bajo «Latest news», una tarjeta «Upcoming activities» con los próximos eventos (hasta 3).
 
 * `params.newsMaxAgeDays` (90): las noticias más antiguas desaparecen de la portada.
+* Submenú de la portada: «About» (bloque inicial) y «News» (noticias y próximos eventos), este último solo por debajo de 1000 px, donde ese bloque
+  queda apilado bajo «About»; se omite si no hay noticias recientes ni eventos próximos.
 * `params.latestActivities` (3): actividades pasadas en «Latest activities».
 * `params.latestPublications` (5): total de entradas en «Latest publications». **Siempre se listan todos
   los preprints** y el resto de plazas se rellena con lo publicado, del año más reciente al más antiguo.

@@ -9,11 +9,11 @@
 {{- $up = sort $up "ts" "asc" -}}
 
 {{/* Section submenu */}}
-{{ partial "subnav.html" (dict "items" (slice
-  (dict "href" "#about" "icon" "circle-info" "label" "About")
-  (dict "href" "#members" "icon" "users" "label" "Members")
-  (dict "href" "#activities" "icon" "calendar-days" "label" "Activities")
-  (dict "href" "#publications" "icon" "book-open" "label" "Publications"))) }}
+{{- /* "News" (latest news + upcoming activities) is only shown below 1000px, where that block is stacked under "About" (class subnav-narrow) */ -}}
+{{- $items := slice (dict "href" "#about" "icon" "circle-info" "label" "About") }}
+{{- if or $recent $up }}{{ $items = $items | append (dict "href" "#highlights" "icon" "newspaper" "label" "News" "class" "subnav-narrow") }}{{ end }}
+{{- $items = $items | append (dict "href" "#members" "icon" "users" "label" "Members") (dict "href" "#activities" "icon" "calendar-days" "label" "Activities") (dict "href" "#publications" "icon" "book-open" "label" "Publications") }}
+{{ partial "subnav.html" (dict "items" $items) }}
 
 {{/* 1. About the group */}}
 <section class="hero{{ if or $recent $up }} has-news{{ end }}" id="about" aria-labelledby="hero-title">
@@ -37,7 +37,7 @@
       {{- end }}
     </div>
     {{ if or $recent $up }}
-    <div class="hero-aside">
+    <div class="hero-aside" id="highlights">
       {{ with $recent }}
       <aside class="hero-news" id="news" aria-labelledby="news-title">
         <header class="hero-news-head">

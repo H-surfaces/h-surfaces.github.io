@@ -601,7 +601,7 @@ a.dateline-item span:not(.icon) { text-decoration: underline dotted; text-underl
 .hero-institutions { margin: 1.2rem 0 0; font-family: var(--sans); font-size: .92rem; color: var(--ink-2); }
 .hero-institutions .label { display: block; font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: .15rem; }
 .hero-institutions .inst { white-space: nowrap; }
-.hero-aside { display: grid; gap: 1.5rem; }
+.hero-aside { display: grid; gap: 1.5rem; scroll-margin-top: calc(var(--hdr) + 3rem); }
 .hero-news { background: var(--card); border: 1px solid var(--rule); border-top: 3px solid var(--accent); border-radius: var(--radius); box-shadow: var(--shadow); padding: 1.1rem 1.25rem 1.2rem; scroll-margin-top: calc(var(--hdr) + 3rem); }
 .hero-news-head { display: flex; align-items: baseline; justify-content: space-between; gap: .8rem; margin-bottom: .4rem; padding-bottom: .6rem; border-bottom: 1px solid var(--rule); }
 .hero-news-head h2 { font-size: 1.2rem; margin: 0; }
@@ -615,6 +615,7 @@ a.dateline-item span:not(.icon) { text-decoration: underline dotted; text-underl
 .news-mini-title a { color: var(--ink); text-decoration: none; }
 .news-mini-title a:hover { color: var(--accent); }
 .news-mini-summary { font-size: .9rem; line-height: 1.5; color: var(--ink-2); margin: 0; }
+@media (min-width: 1001px) { .subnav-narrow { display: none; } }
 @media (max-width: 1000px) {
   .hero.has-news .hero-layout { grid-template-columns: 1fr; gap: 2.2rem; }
 }
