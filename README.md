@@ -47,7 +47,8 @@ Secciones: presentación (`[params.hero]`, con noticias recientes a la derecha s
 últimas actividades y últimas publicaciones. En la cabecera, bajo «Latest news», una tarjeta «Upcoming activities» con los próximos eventos (hasta 3).
 
 * `params.newsMaxAgeDays` (90): las noticias más antiguas desaparecen de la portada.
-* `params.latestPublications` (8): total de entradas en «Latest publications». **Siempre se listan todos
+* `params.latestActivities` (3): actividades pasadas en «Latest activities».
+* `params.latestPublications` (5): total de entradas en «Latest publications». **Siempre se listan todos
   los preprints** y el resto de plazas se rellena con lo publicado, del año más reciente al más antiguo.
 * Botones «View all activities / publications» al final de cada sección.
 * Bajo el texto de presentación y en el «About» del pie se lista, sin repetir, la institución de los miembros con `current = true` de `data/members.toml` (se mantiene sola).

@@ -10,12 +10,13 @@
 
 {{/* Section submenu */}}
 {{ partial "subnav.html" (dict "items" (slice
+  (dict "href" "#about" "icon" "circle-info" "label" "About")
   (dict "href" "#members" "icon" "users" "label" "Members")
   (dict "href" "#activities" "icon" "calendar-days" "label" "Activities")
   (dict "href" "#publications" "icon" "book-open" "label" "Publications"))) }}
 
 {{/* 1. About the group */}}
-<section class="hero{{ if or $recent $up }} has-news{{ end }}" aria-labelledby="hero-title">
+<section class="hero{{ if or $recent $up }} has-news{{ end }}" id="about" aria-labelledby="hero-title">
   <div class="wrap hero-layout">
     <div class="hero-text">
       <p class="eyebrow">{{ site.Params.subtitle }}</p>
@@ -93,7 +94,7 @@
     </header>
     <div class="activity-grid">
       {{- $past := slice }}{{ range $acts }}{{ if le .ts $nowU }}{{ $past = $past | append . }}{{ end }}{{ end }}
-      {{ range first 6 $past }}{{ partial "activity-card.html" .page }}{{ end }}
+      {{ range first (int (site.Params.latestActivities | default 3)) $past }}{{ partial "activity-card.html" .page }}{{ end }}
     </div>
     <p class="section-cta"><a class="button button-ghost" href="{{ "activities/" | relURL }}">View all activities <span class="cta-count">{{ len $acts }}</span></a></p>
   </div>

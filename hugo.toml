@@ -86,9 +86,12 @@ enableRobotsTXT = true
   # "classic" = numbered lists with text buttons (original design; copy in tools/backup-classic-publications/).
   publicationLinks = "icons"
 
+  # Number of past activities in "Latest activities" on the home page.
+  latestActivities = 3
+
   # Total number of entries in "Latest publications" on the home page.
   # All preprints are always listed first; the rest of the slots are filled with the most recent published work.
-  latestPublications = 8
+  latestPublications = 5
 
   # "About" block in the footer
   about = "*CMC Granada-Jaén* brings together researchers from the University of Granada and the University of Jaén working in Geometric Analysis, in particular in the theory of constant mean curvature surfaces in homogeneous spaces."
