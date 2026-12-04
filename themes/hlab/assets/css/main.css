@@ -275,7 +275,7 @@ p { margin: 0 0 1em; }
 .fact-box .funding { margin: 0; padding-left: 1rem; }
 .abstract { font-size: 1.15rem; line-height: 1.6; color: var(--ink-2); border-left: 3px solid var(--accent); padding: .2rem 0 .2rem 1.2rem; margin: 0 0 2rem; }
 .abstract p:last-child { margin: 0; }
-data.p-name, data.u-url, data.u-logo { display: none; } /* microformats2 values, not shown (would also take a cell of the grid rows) */
+data.p-name, data.u-url, data.u-uid, data.u-logo { display: none; } /* microformats2 values, not shown (would also take a cell of the grid rows) */
 .mf-wrap { display: contents; } /* wrapper for microformats2 (p-summary) that does not affect the layout */
 .entry-image { margin: 0 0 2rem; }
 .entry-image img { width: 100%; border-radius: var(--radius); }
