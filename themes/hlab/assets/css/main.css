@@ -771,6 +771,8 @@ body.kind-home .site-footer { margin-top: 0; }
 .bio-text { font-size: .98rem; color: var(--ink-2); }
 .bio-text p { margin: 0 0 .4rem; }
 .bio-links { border-top: 0; padding-top: .4rem; margin-top: 0; }
+.title-row { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 1.4rem; }
+.title-row .feed-link { margin: 0 0 .8rem; }
 .feed-link { margin: .9rem 0 0; font-family: var(--sans); font-size: .95rem; }
 .feed-link a { display: inline-flex; align-items: center; gap: .4rem; font-weight: 600; }
 .feed-link .icon { color: var(--accent); }
