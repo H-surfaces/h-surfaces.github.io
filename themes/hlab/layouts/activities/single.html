@@ -24,7 +24,7 @@
           {{- if eq ($start.Format "2006-01-02") ($end.Format "2006-01-02") }}<time class="dt-start" datetime="{{ $dtS }}">{{ $start | time.Format ":date_long" }}{{ if $hasTime }}, {{ $start.Format "15:04" }}{{ end }}</time>{{ if and $hasTime (ne ($end.Format "15:04") ($start.Format "15:04")) }}–<time class="dt-end" datetime="{{ $dtE }}">{{ $end.Format "15:04" }}</time>{{ end }}{{ if $hasTime }} h{{ end }}
           {{- else }}<time class="dt-start" datetime="{{ $dtS }}">{{ $start | time.Format ":date_long" }}</time> – <time class="dt-end" datetime="{{ $dtE }}">{{ $end | time.Format ":date_long" }}</time>{{ end -}}
         </dd></div>
-        {{ if or $ev.name $ev.acronym }}<div><dt>{{ partial "icon.html" "flag" }} Event</dt><dd>{{ with $ev.url }}<a href="{{ . }}" rel="noopener">{{ end }}{{ partial "event-name.html" $ev }}{{ if $ev.url }}</a>{{ end }}</dd></div>{{ end }}
+        {{ if or $ev.name $ev.acronym }}<div><dt>{{ partial "icon.html" "flag" }} Event</dt><dd>{{ with $ev.url }}<a href="{{ . }}" rel="noopener">{{ end }}{{ partial "event-name.html" $ev }}{{ if $ev.url }}<span class="icon icon-arrow-up-right-from-square ext-icon" aria-hidden="true"></span></a>{{ end }}</dd></div>{{ end }}
         {{ with $ev.location }}<div><dt>{{ partial "icon.html" "location-dot" }} Venue</dt><dd class="p-location">{{ . | partial "md.html" }}</dd></div>{{ end }}
         {{ with .Params.projects }}
         <div><dt>{{ partial "icon.html" "coins" }} Funding</dt><dd>

@@ -23,7 +23,8 @@ OUT = os.path.join(HERE, "..", "themes", "hlab", "assets", "css", "icons.css")
 
 FA_SOLID = ["users", "calendar-days", "newspaper", "book-open", "location-dot", "envelope", "globe",
             "flag", "coins", "file-lines", "hashtag", "user", "hourglass-half", "circle-info",
-            "building-columns", "clock", "share-nodes", "robot", "cube", "download", "file-code", "code-branch", "rss"]
+            "building-columns", "clock", "share-nodes", "robot", "cube", "download", "file-code", "code-branch", "rss",
+            "arrow-up-right-from-square"]
 FA_REGULAR = []
 FA_BRANDS = ["creative-commons", "mastodon", "bluesky", "x-twitter"]
 ACADEMICONS = ["arxiv", "orcid", "google-scholar", "open-access", "doi"]

@@ -25,9 +25,9 @@ categories  = []
   institution = "University of Granada"
 
 [event]
-  name      = "Universidad de Granada"
+  name      = "H-Workshop 2023"
   url       = "http://www4.ujaen.es/~jmprego/hw23/"
-  location  = "Granada (Spain)"  # Institution (City, Country) 
+  location  = "IMAG - University of Granada (Granada, Spain)"  # Institution (City, Country) 
   type      = "conference"  # Talk | Course
   dateBegin = 2023-02-06
   dateEnd   = 2023-02-10
@@ -253,8 +253,6 @@ In the second talk, I will present a more advanced example: Lawson minimal surfa
 The complex quadric and its non-compact dual, the complex hyperbolic quadric, are Kähler-Einstein spaces that exist in any complex dimension. In this work, we study minimal Lagrangian submanifolds of these spaces and give classifications under additional assumptions. A key observation is that these Lagrangian immersions can be seen as Gauss maps of hypersurfaces of spheres and of spacelike hypersurfaces of anti-de Sitter spaces respectively. All this can be seen as a generalization of the work of I. Castro and F. Urbano on minimal Lagrangian surfaces in $\mathbb{S}^2\times\mathbb{S}^2$ [Comm. Anal. Geom. 15 (2007), 217–248], since this ambient space is precisely the complex two-dimensional quadric.
 
 </details>
-
-You can find more information in the [official webpage](http://www4.ujaen.es/~jmprego/hw23/).
 
 ## Supported by
 

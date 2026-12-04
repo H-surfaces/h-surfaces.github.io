@@ -24,9 +24,9 @@ categories  = []
   institution = "University of Granada"
 
 [event]
-  name      = "Universidad de Granada"
+  name      = "H-Workshop 2026"
   url       = "http://www4.ujaen.es/~jmprego/hw26/"
-  location  = "Granada (Spain)"  # Institution (City, Country) 
+  location  = "IMAG - University of Granada (Granada, Spain)"  # Institution (City, Country) 
   type      = "conference"  # Talk | Course
   dateBegin = 2026-06-15
   dateEnd   = 2026-06-18
@@ -327,8 +327,6 @@ The talk is based on joint work with Antonio Alarcón.
 In this talk, I will first show how Montiel-Urbano's conformally invariant functional \(W^+\) can be used to derive a lower bound for the first eigenvalue of the area Jacobi operator on complex curves in Kähler surfaces. The bound is expressed in terms of the infimum of the ambient Ricci curvature (which can be seen as an extrinsic analogue of the classical Lichnerowicz theorem for the Laplace–Beltrami operator), and on a Kähler-Einstein surface with positive Einstein constant \(c\), it reduces to \(2c\). In this setting, the bound is attained by all complex curves of genus \(g \leq 1\). I will then introduce a conformally invariant functional for closed real surfaces in higher dimensional Fano manifolds, and show how it yields both lower and upper bounds for the first eigenvalue of the area Jacobi operator on holomorphic curves therein.
 
 </details>
-
-You can find more information in the [official webpage](http://www4.ujaen.es/~jmprego/hw26/).
 
 ## Supported by
 
