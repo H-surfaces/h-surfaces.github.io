@@ -14,6 +14,11 @@ tags        = []  # Comma separated list
 categories  = []
 
 [[author]]
+  name        = "Ildefonso Castro"
+  member      = true
+  institution = "University of Jaén"
+
+[[author]]
   name        = "José M. Manzano"
   member      = true
   institution = "University of Jaén"

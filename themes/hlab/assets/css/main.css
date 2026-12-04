@@ -376,6 +376,9 @@ h1 .katex, h2 .katex, h3 .katex { font-size: 1em; }
 /* Project head with figures */
 .head-grid { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 3rem; align-items: start; }
 .stat-figures dl { background: var(--card); padding: 0 1rem; border-radius: var(--radius); border-bottom: 1px solid var(--rule); }
+/* Baja la tarjeta para que su borde superior coincida con el del título (altura del eyebrow: .78rem × 1.65 + .6rem) */
+.head-grid .stat-figures { margin-top: calc(.78rem * 1.65 + .6rem); }
+@media (max-width: 900px) { .head-grid .stat-figures { margin-top: 0; } }
 @media (max-width: 900px) { .head-grid { grid-template-columns: 1fr; gap: 1.5rem; } .stat-figures { max-width: 360px; } }
 .hero .hero-text { max-width: 900px; }
 .toc-inline .count { font-family: var(--sans); font-weight: 400; color: var(--muted); font-size: .85em; }
