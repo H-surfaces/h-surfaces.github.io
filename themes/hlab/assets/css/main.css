@@ -397,6 +397,15 @@ h1 .katex, h2 .katex, h3 .katex { font-size: 1em; }
 .thesis-abstract div { margin-top: .5rem; color: var(--ink-2); font-size: .98rem; }
 .thesis-title a { color: var(--ink); }
 
+/* Talk abstracts in conference pages: collapsed <details>, no JavaScript */
+.talk-abstract { margin: .3rem 0 1.2rem; }
+.talk-abstract summary { font-family: var(--sans); font-weight: 600; font-size: .9rem; color: var(--accent); cursor: pointer; }
+.talk-abstract[open] summary { margin-bottom: .6rem; }
+.talk-abstract > :last-child { margin-bottom: 0; }
+
+/* KaTeX: the default 1.21em is calibrated for Times; with Source Serif 4 the formulas look too large */
+.katex { font-size: 1.08em; }
+
 /* ------------------------------------------------------------------ Blog */
 .post-subtitle { font-family: var(--serif); font-style: italic; color: var(--ink-2); margin: 0 0 .6rem; }
 .page-head .post-subtitle.lead { margin: -.2rem 0 1.2rem; max-width: 60ch; }
