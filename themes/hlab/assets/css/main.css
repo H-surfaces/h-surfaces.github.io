@@ -839,3 +839,6 @@ body.kind-home .site-footer { margin-top: 0; }
   .entry.post .post-toc { position: absolute; top: 0; bottom: 0; left: calc(1.5rem + var(--measure) + 2rem); width: 12rem; margin: 0; max-width: none; }
   .post-toc-inner { position: sticky; top: calc(var(--hdr) + 1.5rem); max-height: calc(100vh - var(--hdr) - 3rem); overflow-y: auto; }
 }
+
+/* Summary of the blog posts in sans-serif (the rest of the text is serif); remove this rule to go back to serif */
+.entry.post .abstract { font-family: var(--sans); font-size: 1.15rem; line-height: 1.6; }
