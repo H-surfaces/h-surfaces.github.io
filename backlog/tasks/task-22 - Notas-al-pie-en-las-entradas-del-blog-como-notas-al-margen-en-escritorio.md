@@ -1,10 +1,10 @@
 ---
 id: TASK-22
 title: Notas al pie en las entradas del blog, como notas al margen en escritorio
-status: In Progress
+status: Done
 assignee: []
 created_date: '2026-12-08T10:36:29Z'
-updated_date: '2026-12-08T22:14:25Z'
+updated_date: '2026-12-08T22:17:51Z'
 labels:
   - feature
 dependencies: []
@@ -38,3 +38,9 @@ Implementado: fn/sidenotes.html (reescritura de las notas estándar), CSS en mai
 
 Verificado también en Safari (claro y oscuro). En estrecho el cuadro se ancla al botón con CSS anchor positioning (fallback: parte inferior de la pantalla).
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Notas al margen a partir de notas al pie estándar de Markdown: fn/sidenotes.html reescribe el HTML; escritorio en columna derecha (apiladas), estrecho con popover anclado al botón (CSS anchor positioning), sin JavaScript; tabla de contenido sobre el texto si hay notas. Verificado en Chrome y Safari (claro/oscuro, móvil).
+<!-- SECTION:FINAL_SUMMARY:END -->
