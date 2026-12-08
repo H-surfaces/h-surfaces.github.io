@@ -135,6 +135,13 @@ lectura se calcula siempre automáticamente.
   con Hugo sin JavaScript. En pantallas de 980 px o más cuelga a la derecha del texto y acompaña el scroll (`position: sticky`) sin mover ni estrechar
   el texto; en pantallas estrechas va encima del texto, tras el resumen. Si la entrada tiene referencias (`publications`), añade al final un enlace a «References». No aparece si la entrada no tiene encabezados en esos niveles. Los encabezados
   con fórmulas, cursiva o código se muestran como en el texto. No marca la sección activa (haría falta JavaScript).
+* **Notas al margen (TASK-22):** se escriben con las notas al pie estándar de Markdown (`texto[^1]` y, en cualquier parte, `[^1]: nota`; varios
+  párrafos con sangría de 4 espacios), sin sintaxis propia, y se ven igual en cualquier otro renderizador. La plantilla (`fn/sidenotes.html`) mueve
+  cada nota junto a su referencia. En pantallas de 980 px o más salen en la columna derecha, alineadas con su referencia (si no caben, se apilan hacia
+  abajo sin solaparse); en pantallas estrechas la referencia es un botón que abre la nota como un cuadro sobre el texto (atributo `popover`, sin
+  JavaScript: se cierra con Esc, con otro clic o fuera del cuadro). El cuadro se abre justo debajo del botón (o encima si no cabe) con *CSS anchor positioning*; si el navegador no lo soporta, queda en la parte inferior de la pantalla. Si el navegador no soporta `popover`, en pantallas estrechas se muestran las notas
+  al final, con enlaces de ida y vuelta. Una segunda referencia a la misma nota es un enlace a la primera. Si la entrada tiene notas, la tabla de contenido
+  va encima del texto en todos los anchos (la columna derecha es de las notas). Una entrada sin notas no cambia. Ejemplo: `prescribed-curvature-rotational-surfaces`.
 * **«About the author(s)»** aparece al final solo para los autores con `bio`.
 * **Uso de IA:** bloque `[ai_usage]` con `level` (1–5), `label`, `tool`, `note`; se muestra como «AI: n/5»
   con tooltip.

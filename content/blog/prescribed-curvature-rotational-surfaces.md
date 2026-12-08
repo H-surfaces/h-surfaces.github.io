@@ -28,7 +28,7 @@ toc          = true      # table of contents (default: params.blog.toc)
 
 ## The question
 
-A surface of revolution is obtained by spinning a curve around an axis. Its shape is therefore determined by the *generatrix* curve, and so are its curvatures. A natural inverse problem is the following: **if we prescribe a function $f(d)$ of the distance $d$ from a point of the surface to the axis, can we find a rotational surface whose mean curvature $H$ (or Gauss curvature $K$, or a principal curvature) equals $f(d)$?**
+A surface of revolution is obtained by spinning a curve around an axis. Its shape is therefore determined by the *generatrix* curve, and so are its curvatures.[^gen] A natural inverse problem is the following: **if we prescribe a function $f(d)$ of the distance $d$ from a point of the surface to the axis, can we find a rotational surface whose mean curvature $H$ (or Gauss curvature $K$, or a principal curvature) equals $f(d)$?**
 
 ## Why it is worth asking
 
@@ -38,7 +38,7 @@ Many classical surfaces appear as particular answers to this question for very s
 - the **torus of revolution**, which can be characterised by a relation between its curvatures and the distance to the axis;
 - the **Mylar balloon** and **Flamm's paraboloid**, which show up in physical models.
 
-Looking at all of them as members of a single family allows us to prove new uniqueness results instead of studying each surface in isolation.
+Looking at all of them as members of a single family allows us to prove new uniqueness results instead of studying each surface in isolation.[^iso]
 
 ## The main idea
 
@@ -47,3 +47,8 @@ Instead of working directly with the generatrix curve, we work with its *geometr
 ## Further reading
 
 The articles on which this post is based are listed in the references below.
+
+[^gen]: Here $H$ denotes the mean curvature and $K$ the Gauss curvature; for a surface of revolution both depend only on the generatrix and its derivatives.
+[^iso]: Sample note with several paragraphs.
+
+    It can contain *emphasis*, formulas such as $\kappa_1\kappa_2=K$ and [links](https://example.org). This longer note shows how margin notes stack when they do not fit next to their reference.

@@ -1,9 +1,10 @@
 ---
 id: TASK-22
 title: Notas al pie en las entradas del blog, como notas al margen en escritorio
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-08T10:36:29Z'
+updated_date: '2026-12-08T22:14:25Z'
 labels:
   - feature
 dependencies: []
@@ -19,13 +20,21 @@ Las entradas del blog no tienen un tratamiento propio de las notas al pie, y las
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Se presentan opciones y recomendación (cómo obtener las notas al margen desde las notas al pie estándar de Markdown, cómo mostrar y ocultar en pantallas estrechas, y cómo conviven con la tabla de contenido de TASK-21) y la persona usuaria decide antes de implementar
-- [ ] #2 Las entradas usan notas al pie estándar de Markdown ([^1] y su definición), sin sintaxis ni shortcodes propios, y siguen funcionando si se copian a otro renderizador
-- [ ] #3 En escritorio cada nota se muestra en una columna junto al texto, alineada con su referencia, sin solaparse con otras notas ni con el contenido
-- [ ] #4 En pantallas estrechas las notas están ocultas y se pueden mostrar como un cuadro sobre el texto mediante un botón, y volver a ocultar
-- [ ] #5 La referencia numerada del texto y la nota se enlazan en ambos sentidos y son accesibles con teclado y lector de pantalla
-- [ ] #6 Sin JavaScript o si este falla, ninguna nota queda inaccesible
-- [ ] #7 Se ve bien en escritorio y móvil, en claro y oscuro, y en Safari y Chrome, también con fórmulas matemáticas y enlaces dentro de las notas
-- [ ] #8 Una entrada sin notas no cambia de aspecto ni reserva columna
-- [ ] #9 El README.md documenta cómo escribir las notas y CLAUDE.md anota la decisión; hay una entrada de ejemplo con notas
+- [x] #1 Se presentan opciones y recomendación (cómo obtener las notas al margen desde las notas al pie estándar de Markdown, cómo mostrar y ocultar en pantallas estrechas, y cómo conviven con la tabla de contenido de TASK-21) y la persona usuaria decide antes de implementar
+- [x] #2 Las entradas usan notas al pie estándar de Markdown ([^1] y su definición), sin sintaxis ni shortcodes propios, y siguen funcionando si se copian a otro renderizador
+- [x] #3 En escritorio cada nota se muestra en una columna junto al texto, alineada con su referencia, sin solaparse con otras notas ni con el contenido
+- [x] #4 En pantallas estrechas las notas están ocultas y se pueden mostrar como un cuadro sobre el texto mediante un botón, y volver a ocultar
+- [x] #5 La referencia numerada del texto y la nota se enlazan en ambos sentidos y son accesibles con teclado y lector de pantalla
+- [x] #6 Sin JavaScript o si este falla, ninguna nota queda inaccesible
+- [x] #7 Se ve bien en escritorio y móvil, en claro y oscuro, y en Safari y Chrome, también con fórmulas matemáticas y enlaces dentro de las notas
+- [x] #8 Una entrada sin notas no cambia de aspecto ni reserva columna
+- [x] #9 El README.md documenta cómo escribir las notas y CLAUDE.md anota la decisión; hay una entrada de ejemplo con notas
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Implementado: fn/sidenotes.html (reescritura de las notas estándar), CSS en main.css, blog-toc (post-toc-inline si hay notas), ejemplo en prescribed-curvature-rotational-surfaces. Verificado en Chrome (escritorio 1280 y móvil 375). Pendiente: claro/oscuro y Safari (AC 7).
+
+Verificado también en Safari (claro y oscuro). En estrecho el cuadro se ancla al botón con CSS anchor positioning (fallback: parte inferior de la pantalla).
+<!-- SECTION:NOTES:END -->

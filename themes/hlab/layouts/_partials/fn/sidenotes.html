@@ -1,0 +1,37 @@
+{{- /* Margin notes for blog posts, from standard Markdown footnotes ([^1]). Goldmark leaves the references in the text and the notes in a
+       block at the end; here each note is moved next to its reference (a <span class="sn-body" popover>, no script):
+       wide screens: CSS puts it in the right margin; narrow ones: the reference is a button (popovertarget) that opens it as a box over the text.
+       The original block of notes is kept, hidden (`.sn-fallback`), and CSS shows it only if the browser lacks popover support on narrow screens.
+       A repeated reference to the same note becomes a plain link to the first one. A note not found gets a warning.
+       Input: the rendered content (string). Returns dict "content" (the new HTML) and "count" (number of notes placed). */ -}}
+{{- $c := string . -}}
+{{- $count := 0 -}}
+{{- $block := index (findRESubmatch `(?s)<div class="footnotes" role="doc-endnotes">.*?</ol>\s*</div>` $c 1) 0 | default (slice) -}}
+{{- if $block -}}
+  {{- $html := index $block 0 -}}
+  {{- /* notes: id -> body without backlinks and paragraph tags */ -}}
+  {{- $notes := dict -}}
+  {{- range findRESubmatch `(?s)<li id="fn:([^"]+)">(.*?)</li>` $html -}}
+    {{- $b := index . 2 | replaceRE `(?:&#160;|\s)*<a href="#fnref[^"]*" class="footnote-backref"[^>]*>[^<]*</a>` "" | strings.TrimSpace | replaceRE `</p>\s*<p>` "<br><br>" | replaceRE `^<p>` "" | replaceRE `</p>$` "" -}}
+    {{- $notes = merge $notes (dict (index . 1) $b) -}}
+  {{- end -}}
+  {{- $seen := dict -}}
+  {{- range findRESubmatch `<sup id="(fnref\d*:[^"]+)"><a href="#fn:([^"]+)" class="footnote-ref" role="doc-noteref">([^<]+)</a></sup>` $c -}}
+    {{- $m := index . 0 -}}{{- $rid := index . 1 -}}{{- $nid := index . 2 -}}{{- $num := index . 3 -}}
+    {{- $new := "" -}}
+    {{- if not (index $notes $nid) -}}
+      {{- warnf "blog post: footnote %s has a reference but no note" $nid -}}
+    {{- else if index $seen $nid -}}
+      {{- $new = printf `<sup id="%s" class="sn-again"><a href="#sn-%s">%s</a></sup>` $rid $nid $num -}}
+    {{- else -}}
+      {{- $seen = merge $seen (dict $nid true) -}}
+      {{- $count = add $count 1 -}}
+      {{- $new = printf `<span class="sn" id="%s"><sup class="sn-mark" aria-hidden="true">%s</sup><button type="button" class="sn-ref" style="anchor-name:--sn-%s" popovertarget="sn-%s" aria-label="Note %s">%s</button><span class="sn-body" style="position-anchor:--sn-%s" id="sn-%s" popover role="note"><span class="sn-num">%s</span> %s</span></span>` $rid $num $nid $nid $num $num $nid $nid $num (index $notes $nid) -}}
+    {{- end -}}
+    {{- if $new }}{{ $c = strings.Replace $c $m $new 1 }}{{ end -}}
+  {{- end -}}
+  {{- if $count -}}
+    {{- $c = strings.Replace $c $html (printf `<div class="footnotes sn-fallback" role="doc-endnotes">%s</div>` (replaceRE `^<div class="footnotes" role="doc-endnotes">|</div>$` "" $html)) 1 -}}
+  {{- end -}}
+{{- end -}}
+{{- return (dict "content" ($c | safeHTML) "count" $count) -}}

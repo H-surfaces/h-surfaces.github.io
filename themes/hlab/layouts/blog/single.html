@@ -2,6 +2,8 @@
 {{- partial "fn/require-author.html" . -}}
 {{- $cat := .Params.category | default "" -}}
 {{- $refs := partial "fn/post-refs.html" . -}}
+{{- /* footnotes as margin notes (see fn/sidenotes.html) */ -}}
+{{- $notes := partial "fn/sidenotes.html" .Content -}}
 <article class="entry post h-entry">
   {{ partial "mf-core.html" . }}
   <header class="page-head">
@@ -24,12 +26,12 @@
     {{ with .Params.summary }}
     <div class="abstract" aria-label="Summary"><p class="abstract-label">Summary</p><div class="p-summary mf-wrap">{{ . | partial "md.html" }}</div></div>
     {{ end }}
-    {{ partial "blog-toc.html" (dict "page" . "refs" (gt (len $refs) 0)) }}
+    {{ partial "blog-toc.html" (dict "page" . "refs" (gt (len $refs) 0) "notes" (gt $notes.count 0)) }}
     {{ with .Params.image }}<figure class="entry-image"><img src="{{ . | relURL }}" alt="{{ $.Params.imageCaption | default "" }}">{{ with $.Params.imageCaption }}<figcaption>{{ . | partial "md.html" }}</figcaption>{{ end }}</figure>{{ end }}
 
     {{- /* justified text: `justify = true|false` in the post, otherwise params.blog.justify (false by default) */ -}}
     {{- $justify := site.Params.blog.justify | default false -}}{{- if isset .Params "justify" }}{{ $justify = .Params.justify }}{{ end }}
-    <div class="prose e-content{{ if $justify }} prose-justified{{ end }}">{{ .Content }}</div>
+    <div class="prose e-content{{ if $justify }} prose-justified{{ end }}">{{ $notes.content }}</div>
 
     {{ with $refs }}
     <section class="block post-refs" id="references" aria-labelledby="refs-title">

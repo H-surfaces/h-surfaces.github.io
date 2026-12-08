@@ -836,6 +836,29 @@ body.kind-home .site-footer { margin-top: 0; }
 /* previous / next post: same column as the text (so that it does not go under the table of contents that hangs to the right) */
 .entry.post .pager { max-width: var(--measure); margin-left: 0; padding-left: 0; padding-right: 0; }
 @media (min-width: 980px) {
-  .entry.post .post-toc { position: absolute; top: 0; bottom: 0; left: calc(1.5rem + var(--measure) + 2rem); width: 12rem; margin: 0; max-width: none; }
-  .post-toc-inner { position: sticky; top: calc(var(--hdr) + 1.5rem); max-height: calc(100vh - var(--hdr) - 3rem); overflow-y: auto; }
+  .entry.post .post-toc:not(.post-toc-inline) { position: absolute; top: 0; bottom: 0; left: calc(1.5rem + var(--measure) + 2rem); width: 12rem; margin: 0; max-width: none; }
+  .post-toc:not(.post-toc-inline) .post-toc-inner { position: sticky; top: calc(var(--hdr) + 1.5rem); max-height: calc(100vh - var(--hdr) - 3rem); overflow-y: auto; }
+}
+
+/* Margin notes of the blog posts (from the Markdown footnotes; partial fn/sidenotes.html). Wide: in the right margin, next to their reference
+   (float with negative margin, stacked with `clear` if they do not fit). Narrow: the reference is a button that opens the note (popover) as a box over the text. */
+.sn-ref { font: inherit; font-family: var(--sans); font-size: .75em; line-height: 1; vertical-align: super; padding: .1em .35em; margin: 0 .05em; color: var(--accent); background: none; border: 1px solid var(--rule); border-radius: 3px; cursor: pointer; }
+.sn-ref:hover { border-color: var(--accent); }
+.sn-mark { display: none; font-family: var(--sans); font-size: .75em; color: var(--accent); }
+.sn-again a { font-family: var(--sans); font-size: .75em; text-decoration: none; color: var(--accent); }
+.sn-body { font-family: var(--sans); font-size: .88rem; line-height: 1.45; color: var(--ink-2); text-align: left; font-style: normal; font-weight: 400; }
+.sn-num { color: var(--accent); font-weight: 600; margin-right: .2em; }
+.sn-body:popover-open { display: block; position: fixed; inset: auto 1rem 1rem; margin: 0 auto; width: auto; max-width: 30rem; max-height: 60vh; overflow: auto; padding: .9rem 1.1rem; background: var(--paper); color: var(--ink); border: 1px solid var(--rule); border-radius: 6px; box-shadow: 0 6px 28px rgba(0,0,0,.25); }
+.sn-body::backdrop { background: transparent; }
+/* narrow: where anchor positioning exists, the box opens just below its button (above if it does not fit); otherwise it stays at the bottom of the screen */
+@supports (position-anchor: --a) and (top: anchor(bottom)) {
+  .sn-body:popover-open { top: anchor(bottom); bottom: auto; margin: .6rem auto 0; left: 1rem; right: 1rem; position-try-fallbacks: flip-block; }
+}
+.sn-fallback { display: none; }
+@supports not selector(:popover-open) { @media (max-width: 979px) { .sn-fallback { display: block; } } }
+@media (min-width: 980px) {
+  .sn-ref { display: none; }
+  .sn-mark { display: inline; vertical-align: super; line-height: 1; }
+  .sn-body { display: block; position: static; float: right; clear: right; width: 12rem; margin: .2rem -14rem .6rem 0; padding: 0; border: 0; background: none; overflow: visible; inset: auto; height: auto; }
+  .sn-fallback { display: none !important; }
 }

@@ -2,7 +2,8 @@
        frontmatter, or when it does not say anything and params.blog.toc is true. Not shown if the post has no headings in the levels
        of params.blog.tocStartLevel / tocEndLevel. On wide screens it hangs to the right of the text (CSS, sticky); on narrow ones it goes above the text.
        If the post has references (the "References" section, id `references`), a last link points to it.
-       Input: dict "page" (the post) and "refs" (true if the post has references). */ -}}
+       Input: dict "page" (the post), "refs" (true if the post has references) and "notes" (true if it has margin notes: the right column is then
+       theirs, and the table stays above the text on every width). */ -}}
 {{- $p := .page -}}
 {{- $on := site.Params.blog.toc | default false -}}
 {{- if isset $p.Params "toc" }}{{ $on = $p.Params.toc }}{{ end -}}
@@ -10,7 +11,7 @@
   {{- /* levels: params.blog.tocStartLevel / tocEndLevel; built from the fragments (and not .TableOfContents) so that formulas are rendered */ -}}
   {{- $t := partial "fn/toc-items.html" (dict "headings" $p.Fragments.Headings "min" (site.Params.blog.tocStartLevel | default 2) "max" (site.Params.blog.tocEndLevel | default 3)) -}}
   {{- if in $t "<li>" }}
-<aside class="post-toc" aria-labelledby="toc-title">
+<aside class="post-toc{{ if .notes }} post-toc-inline{{ end }}" aria-labelledby="toc-title">
   <div class="post-toc-inner">
     <p class="abstract-label" id="toc-title">Contents</p>
     <nav aria-labelledby="toc-title"><ul>{{ $t }}{{ if .refs }}<li><a href="#references">References</a></li>{{ end }}</ul></nav>
