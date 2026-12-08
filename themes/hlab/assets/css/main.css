@@ -273,7 +273,7 @@ p { margin: 0 0 1em; }
 .fact-box dt { font-family: var(--sans); font-size: .74rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
 .fact-box dd { margin: .15rem 0 0; font-size: .98rem; }
 .fact-box .funding { margin: 0; padding-left: 1rem; }
-.abstract { font-size: 1.15rem; line-height: 1.6; color: var(--ink-2); border-left: 3px solid var(--accent); padding: .2rem 0 .2rem 1.2rem; margin: 0 0 2rem; }
+.abstract { font-family: var(--sans); font-size: 1.15rem; line-height: 1.6; color: var(--ink-2); border-left: 3px solid var(--accent); padding: .2rem 0 .2rem 1.2rem; margin: 0 0 2rem; }
 .abstract p:last-child { margin: 0; }
 data.p-name, data.u-url, data.u-uid, data.u-logo { display: none; } /* microformats2 values, not shown (would also take a cell of the grid rows) */
 .mf-wrap { display: contents; } /* wrapper for microformats2 (p-summary) that does not affect the layout */
@@ -839,6 +839,3 @@ body.kind-home .site-footer { margin-top: 0; }
   .entry.post .post-toc { position: absolute; top: 0; bottom: 0; left: calc(1.5rem + var(--measure) + 2rem); width: 12rem; margin: 0; max-width: none; }
   .post-toc-inner { position: sticky; top: calc(var(--hdr) + 1.5rem); max-height: calc(100vh - var(--hdr) - 3rem); overflow-y: auto; }
 }
-
-/* Summary of the blog posts in sans-serif (the rest of the text is serif); remove this rule to go back to serif */
-.entry.post .abstract { font-family: var(--sans); font-size: 1.15rem; line-height: 1.6; }

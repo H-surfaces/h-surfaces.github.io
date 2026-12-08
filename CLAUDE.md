@@ -72,7 +72,7 @@ la conversación con la persona usuaria, en español. Estilo formal: Source Seri
   **no hay feed conjunto** (decisión explícita). `justify` (texto justificado con guiones) existe pero está **desactivado por
   defecto**: no gustó; se puede activar por entrada con `justify = true`.
   Resumen, referencias, autores y "Share this article" miden lo mismo que el texto (`--measure`); el `pager` aún no (pendiente de decidir).
-* **Resumen de las entradas del blog** (`.abstract`) en sans-serif, 1.15rem (decisión tras probarlo contra serif); el de las actividades sigue en serif.
+* **Resumen** (`.abstract`: entradas del blog, actividades y galería) en sans-serif, 1.15rem (decisión tras probarlo contra serif). Los `.lead` (resumen de noticias y proyectos, introducciones de página, portada) y los resúmenes de las tarjetas siguen en serif.
 * **Tabla de contenido del blog** (TASK-21): `toc` en el frontmatter, por defecto `params.blog.toc` (false); niveles `tocStartLevel`/`tocEndLevel` (2–3). Se construye
   con `.Fragments.Headings` (`fn/toc-items.html`) y no con `.TableOfContents`, porque este deja las fórmulas como TeX sin renderizar; `site.Config` no expone
   `markup.tableOfContents`, por eso los niveles están en params. En escritorio (≥ 980 px: columna de 12rem a 2rem del texto; más estrecho no cabe sin mover el texto, que está centrado en 820 px) **cuelga fuera** de la columna de 820 px, sticky, para que el texto no se
