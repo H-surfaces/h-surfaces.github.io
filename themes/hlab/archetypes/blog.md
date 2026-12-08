@@ -19,6 +19,8 @@ imageCaption = ""
 # optional `key` field. They are listed as "References" at the end of the post
 # and the publications list links back to this post.
 publications = []        # e.g. ["10.1016/j.difgeo.2025.102298", "2512.01602"]
+# ---- Table of contents from the headings (default: params.blog.toc, false) ---------------------------
+# toc        = true
 # ---- Justified body text with automatic hyphenation (default: params.blog.justify, false) -------------
 # justify    = true
 

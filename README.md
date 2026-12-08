@@ -130,6 +130,11 @@ lectura se calcula siempre automáticamente.
   separados con «&» e instituciones numeradas si difieren). Cada autor admite `name`, `institution`,
   `url`, `photo`, `bio` y `member = true` (o el nombre exacto de `data/members.toml`) para heredar foto,
   institución, web y enlaces; lo escrito en la entrada prevalece. El email no se muestra.
+* **Tabla de contenido:** `toc = true` en la entrada la muestra (valor por defecto: `params.blog.toc`, `false`; `toc = false` la oculta aunque el
+  valor global sea `true`). Lista los encabezados de los niveles `params.blog.tocStartLevel`–`tocEndLevel` (2–3: `##` y `###`), con enlaces, y se genera
+  con Hugo sin JavaScript. En pantallas de 980 px o más cuelga a la derecha del texto y acompaña el scroll (`position: sticky`) sin mover ni estrechar
+  el texto; en pantallas estrechas va encima del texto, tras el resumen. Si la entrada tiene referencias (`publications`), añade al final un enlace a «References». No aparece si la entrada no tiene encabezados en esos niveles. Los encabezados
+  con fórmulas, cursiva o código se muestran como en el texto. No marca la sección activa (haría falta JavaScript).
 * **«About the author(s)»** aparece al final solo para los autores con `bio`.
 * **Uso de IA:** bloque `[ai_usage]` con `level` (1–5), `label`, `tool`, `note`; se muestra como «AI: n/5»
   con tooltip.

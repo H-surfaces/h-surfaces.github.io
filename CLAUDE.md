@@ -72,6 +72,11 @@ la conversación con la persona usuaria, en español. Estilo formal: Source Seri
   **no hay feed conjunto** (decisión explícita). `justify` (texto justificado con guiones) existe pero está **desactivado por
   defecto**: no gustó; se puede activar por entrada con `justify = true`.
   Resumen, referencias, autores y "Share this article" miden lo mismo que el texto (`--measure`); el `pager` aún no (pendiente de decidir).
+* **Tabla de contenido del blog** (TASK-21): `toc` en el frontmatter, por defecto `params.blog.toc` (false); niveles `tocStartLevel`/`tocEndLevel` (2–3). Se construye
+  con `.Fragments.Headings` (`fn/toc-items.html`) y no con `.TableOfContents`, porque este deja las fórmulas como TeX sin renderizar; `site.Config` no expone
+  `markup.tableOfContents`, por eso los niveles están en params. En escritorio (≥ 980 px: columna de 12rem a 2rem del texto; más estrecho no cabe sin mover el texto, que está centrado en 820 px) **cuelga fuera** de la columna de 820 px, sticky, para que el texto no se
+  mueva; el aside es `position: absolute` en `.post-body`. Enlace final a «References» si la entrada las tiene. Sin resaltado de sección activa (JS). Convive con las notas al margen de TASK-22 (misma columna derecha:
+  pendiente de decidir allí; propuesta: la tabla pasa a la izquierda si hay notas).
 * **Galería**: visor three.js propio (`tools/obj-viewer/`, compilar con `tools/build-viewer.sh`), panel "Options" con cortes,
   color por curvatura H/K (con escala mínima relativa al tamaño), apariencia, borde, PNG y **simetrías** declaradas en
   `[symmetry]` (pieza con `role = "piece"`, generadores reflection/rotation/inversion/translation/matrix; `swap_colors`).

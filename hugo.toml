@@ -100,6 +100,9 @@ enableRobotsTXT = true
   [params.blog]
     justify     = false  # justified text with automatic hyphenation in the body of the posts (CSS only); default for posts that do not say `justify` in their frontmatter
     feedLimit   = 15     # items in each RSS feed (full text included)
+    toc         = false  # table of contents in the posts (default for posts that do not say `toc` in their frontmatter)
+    tocStartLevel = 2    # levels of the headings listed in the table of contents (2 = ##, 3 = ###)
+    tocEndLevel   = 3
     latestCount = 6      # posts shown in the "Latest posts" block of /blog/ (the archive lists them all)
     license    = "CC BY 4.0"
     licenseUrl = "https://creativecommons.org/licenses/by/4.0/"

@@ -24,6 +24,7 @@
     {{ with .Params.summary }}
     <div class="abstract" aria-label="Summary"><p class="abstract-label">Summary</p><div class="p-summary mf-wrap">{{ . | partial "md.html" }}</div></div>
     {{ end }}
+    {{ partial "blog-toc.html" (dict "page" . "refs" (gt (len $refs) 0)) }}
     {{ with .Params.image }}<figure class="entry-image"><img src="{{ . | relURL }}" alt="{{ $.Params.imageCaption | default "" }}">{{ with $.Params.imageCaption }}<figcaption>{{ . | partial "md.html" }}</figcaption>{{ end }}</figure>{{ end }}
 
     {{- /* justified text: `justify = true|false` in the post, otherwise params.blog.justify (false by default) */ -}}

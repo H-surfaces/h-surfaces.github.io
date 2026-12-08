@@ -6,6 +6,7 @@ date     = 2026-10-20T10:00:00+02:00
 category = "Research"
 summary  = "Given a function of the distance to the axis of revolution, can we find a rotational surface whose mean or Gauss curvature is exactly that function? We explain the idea behind our recent articles on rotational surfaces and what it tells us about familiar shapes such as the catenoid or the Mylar balloon."
 publications = ["10.1016/j.difgeo.2025.102298", "2512.10423"]
+toc          = true      # table of contents (default: params.blog.toc)
 
 # SAMPLE with two authors (the second one is invented): with several authors the header shows a stack of small avatars
 # `member` takes the photo, institution, website and links (ORCID, arXiv...) from data/members.toml; the fields written

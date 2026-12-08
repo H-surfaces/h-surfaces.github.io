@@ -368,7 +368,7 @@ figcaption { font-family: var(--sans); font-size: .88rem; color: var(--muted); m
 h1 .katex, h2 .katex, h3 .katex { font-size: 1em; }
 
 @media print {
-  .site-header, .site-footer, .filters, .pager, .toc-inline { display: none; }
+  .site-header, .site-footer, .filters, .pager, .toc-inline, .post-toc { display: none; }
   body { background: #fff; color: #000; }
 }
 .entry .page-head .wrap.narrow, .entry .pager.wrap.narrow { max-width: 1040px; }
@@ -822,3 +822,20 @@ body.kind-home .site-footer { margin-top: 0; }
 .entry.post, .entry.surface { --measure: 39.3rem; }
 .entry.post .prose, .entry.post .abstract, .entry.post .post-refs, .entry.post .author-bio, .entry.post .share { max-width: var(--measure); }
 .entry.surface .abstract, .entry.surface .prose > :not(.obj-viewer), .entry.surface .post-refs, .entry.surface .share { max-width: var(--measure); }
+
+/* Table of contents of the blog posts (partial blog-toc.html). Narrow: a block above the text. Wide: hangs to the right of the text,
+   outside the 820px column, so that the text is exactly where it is in a post without it (sticky, no script). */
+.entry.post .post-body { position: relative; }
+.post-toc { margin: 0 0 2rem; max-width: var(--measure); font-family: var(--sans); font-size: .92rem; }
+.post-toc-inner { border-left: 1px solid var(--rule); padding-left: 1rem; }
+.post-toc ul { list-style: none; margin: 0; padding: 0; }
+.post-toc ul ul { padding-left: .9rem; margin: .1rem 0 .2rem; }
+.post-toc li { margin: .3rem 0; line-height: 1.35; }
+.post-toc a { color: var(--ink-2); text-decoration: none; }
+.post-toc a:hover { color: var(--accent); text-decoration: underline; }
+/* previous / next post: same column as the text (so that it does not go under the table of contents that hangs to the right) */
+.entry.post .pager { max-width: var(--measure); margin-left: 0; padding-left: 0; padding-right: 0; }
+@media (min-width: 980px) {
+  .entry.post .post-toc { position: absolute; top: 0; bottom: 0; left: calc(1.5rem + var(--measure) + 2rem); width: 12rem; margin: 0; max-width: none; }
+  .post-toc-inner { position: sticky; top: calc(var(--hdr) + 1.5rem); max-height: calc(100vh - var(--hdr) - 3rem); overflow-y: auto; }
+}

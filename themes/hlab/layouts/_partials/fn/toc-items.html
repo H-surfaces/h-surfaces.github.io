@@ -1,0 +1,12 @@
+{{- /* <li> items of a table of contents, from .Fragments.Headings (recursive). Input: dict "headings", "min", "max" (levels).
+       Headings above the minimum level (the root, an h1) are skipped and their children are listed in their place. The title is
+       rendered as Markdown, so formulas, emphasis and code look as in the heading. */ -}}
+{{- $min := .min -}}{{- $max := .max -}}
+{{- range .headings -}}
+  {{- if lt .Level $min -}}
+    {{- partial "fn/toc-items.html" (dict "headings" .Headings "min" $min "max" $max) -}}
+  {{- else if le .Level $max -}}
+    {{- $sub := partial "fn/toc-items.html" (dict "headings" .Headings "min" $min "max" $max) -}}
+<li><a href="#{{ .ID }}">{{ .Title | partial "md.html" }}</a>{{ if in $sub "<li>" }}<ul>{{ $sub }}</ul>{{ end }}</li>
+  {{- end -}}
+{{- end -}}
