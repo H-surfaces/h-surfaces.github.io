@@ -11,7 +11,7 @@
   {{- $url = $p -}}
 {{- else if hasPrefix $p "/" -}}
   {{- $fs = printf "static%s" $p -}}
-  {{- if fileExists $fs }}{{ $url = $p | relURL }}{{ else }}{{ warnf "%s: file not found: %s" $page.File.Path $fs }}{{ end -}}
+  {{- if fileExists $fs }}{{ $url = (strings.TrimPrefix "/" $p) | relURL }}{{ else }}{{ warnf "%s: file not found: %s" $page.File.Path $fs }}{{ end -}}
 {{- else if $p -}}
   {{- with $page.Resources.GetMatch $p }}{{ $url = .RelPermalink }}{{ $fs = path.Join "content" $page.File.Dir $p }}{{ else }}{{ warnf "%s: file not found in the page bundle: %s" $page.File.Path $p }}{{ end -}}
 {{- end -}}

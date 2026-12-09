@@ -1,3 +1,3 @@
 +++
-title = "H-lab Granada-Jaén"
+title = "CMC lab Granada-Jaén"
 +++

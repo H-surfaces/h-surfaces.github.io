@@ -1,4 +1,4 @@
-baseURL      = "https://example.org/"   # Change to the final URL
+baseURL      = "http://localhost:1313/"   # Only for `hugo server`; the production baseURL is in config/production/hugo.toml
 locale       = "en-GB"
 defaultContentLanguage = "en"
 title        = "CMC lab Granada-Jaén"

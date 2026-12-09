@@ -1,0 +1,4 @@
+# Se aplica al compilar con `hugo` (entorno "production", también en el workflow de GitHub Pages).
+# `hugo server` usa el entorno "development" y se queda con el baseURL de la raíz de hugo.toml (http://localhost:1313/).
+# Si el repositorio se renombra a <organización>.github.io o se usa un dominio propio, quita "CMC-web/".
+baseURL = "https://cmc-lab.github.io/CMC-web/"

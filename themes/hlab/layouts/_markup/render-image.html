@@ -1,0 +1,4 @@
+{{- /* Markdown images: same treatment of root-relative destinations as in render-link.html. */ -}}
+{{- $d := .Destination -}}
+{{- if and (hasPrefix $d "/") (not (hasPrefix $d "//")) }}{{ $d = (strings.TrimPrefix "/" $d) | relURL }}{{ end -}}
+<img src="{{ $d | safeURL }}" alt="{{ .PlainText }}"{{ with .Title }} title="{{ . }}"{{ end }}>

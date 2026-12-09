@@ -16,8 +16,9 @@ hugo --gc --minify                                             # construye el si
   en Hugo 0.169+: sin él el servidor sirve lo que haya en `public/` y se desincroniza al construir a mano.
 * El servidor a veces **no detecta cambios en plantillas, CSS o ficheros nuevos**. Si algo no se ve
   reflejado, reinicia el servidor y recarga la página.
-* Antes de publicar, pon la URL definitiva en `baseURL` (`hugo.toml`); la usan el RSS y las etiquetas
-  canónicas. `public/` se regenera entero (`rm -rf public; hugo --gc --minify`).
+* **`baseURL`**: `hugo.toml` lleva `http://localhost:1313/` (solo para `hugo server`) y `config/production/hugo.toml` la URL de
+  GitHub Pages, que usa `hugo` al compilar (RSS, etiquetas canónicas y sitemap). `public/` se regenera entero
+  (`rm -rf public; hugo --gc --minify`) y no se sube al repositorio.
 * En TOML, **todas las claves sueltas deben ir antes de las tablas** (`[event]`, `[author]`,
   `[[file]]`…). Las entradas con fecha futura no se publican.
 
@@ -332,6 +333,20 @@ valida el JSON y las propiedades esperadas de cada página (en `/publications/` 
 
 Source Serif 4, Source Sans 3 y Academicons (SIL OFL 1.1), Font Awesome Free (iconos CC BY 4.0, código MIT),
 KaTeX (MIT) y three.js (MIT).
+
+## Publicación en GitHub Pages
+
+El repositorio está en la organización `cmc-lab` de GitHub y la web se publica en <https://cmc-lab.github.io/CMC-web/>.
+Cada *push* a `main` ejecuta `.github/workflows/hugo.yml`: instala Hugo (versión fijada en `HUGO_VERSION`, la misma que
+en local), compila con `hugo --gc --minify` y despliega `public/`. También se ejecuta cada día (las entradas con fecha futura
+solo aparecen al recompilar) y se puede lanzar a mano desde la pestaña *Actions*. Requiere *Settings → Pages → Source: GitHub Actions*.
+
+* **Cómo editar** (miembros de la organización): editar el fichero en GitHub (icono del lápiz) o clonar el repositorio, y proponer
+  el cambio en un *pull request*. Al fusionarlo en `main` la web se recompila sola (1-2 minutos). Si falla, la pestaña
+  *Actions* muestra el error (suele ser un TOML mal escrito o una fórmula LaTeX inválida).
+* **Enlaces dentro del sitio**: en Markdown se pueden escribir como `[texto](/projects/mi-proyecto/)`; los *render hooks*
+  (`layouts/_markup/render-link.html` y `render-image.html`) les añaden el prefijo `/CMC-web/` necesario en Pages.
+* Si se cambia el nombre del repositorio a `<organización>.github.io` o se usa un dominio propio, hay que quitar `CMC-web/` del `baseURL` de `config/production/hugo.toml`.
 
 ## Tareas del proyecto (Backlog.md)
 

@@ -110,8 +110,7 @@ la conversación con la persona usuaria, en español. Estilo formal: Source Seri
 
 ## Datos de ejemplo / inventados (sustituir)
 Tesis en `data/theses.toml`; autores y emails de ejemplo en las entradas de galería; el segundo autor del post
-`prescribed-curvature-rotational-surfaces` (Daniel López-López) y las bios de muestra; `baseURL = "https://example.org/"`
-provisional (afecta al RSS y a las URL canónicas). Faltan los datos de año/volumen de una publicación aceptada en
+`prescribed-curvature-rotational-surfaces` (Daniel López-López) y las bios de muestra. Faltan los datos de año/volumen de una publicación aceptada en
 *American Journal of Mathematics* (aparece como "To appear in").
 
 ## Tareas pendientes
@@ -143,3 +142,10 @@ Do not edit Backlog task, draft, document, decision, or milestone markdown files
 
 </CRITICAL_INSTRUCTION>
 <!-- BACKLOG.MD GUIDELINES END -->
+
+## Publicación (GitHub Pages)
+* Organización `cmc-lab`; web en `https://cmc-lab.github.io/CMC-web/` (`baseURL` de `config/production/hugo.toml`), compilada por `.github/workflows/hugo.yml`
+  en cada push a `main` y a diario (fechas futuras). Fijar `HUGO_VERSION` igual que `hugo version` local.
+* **Trampa:** `relURL` deja **sin tocar** las rutas que empiezan por `/` (no añade el subdirectorio del `baseURL`); hay que pasarle la
+  ruta sin la barra inicial (`"projects/" | relURL`, `strings.TrimPrefix "/" $p | relURL`). Por eso los *render hooks* de enlaces e imágenes
+  y `fn/resolve-file.html` quitan la barra. El `baseURL` de producción está en `config/production/hugo.toml` y el de `hugo.toml` es `http://localhost:1313/`: así `hugo server` (entorno development) sirve en la raíz sea cual sea el `launch.json` (el de la carpeta H-lab no lleva flags; poner el `baseURL` de producción en `hugo.toml` dejaba la vista previa sin CSS y con 404 en `/`).
