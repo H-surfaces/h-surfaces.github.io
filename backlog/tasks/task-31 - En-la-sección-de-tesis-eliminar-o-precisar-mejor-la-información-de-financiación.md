@@ -3,10 +3,10 @@ id: TASK-31
 title: >-
   En la sección de tesis, eliminar o precisar mejor la información de
   financiación
-status: In Progress
+status: Done
 assignee: []
 created_date: '2026-12-09T21:08:39Z'
-updated_date: '2026-12-09T21:12:27Z'
+updated_date: '2026-12-09T21:22:39Z'
 labels:
   - contenido
   - tesis
@@ -26,7 +26,7 @@ Cada tesis de la sección Theses (data/theses.toml, themes/hlab/layouts/_partial
 <!-- AC:BEGIN -->
 - [x] #1 Se decide si se elimina la información de financiación de las tesis, se reformula como vínculo con el proyecto o se añade un campo propio de financiación
 - [x] #2 La plantilla y data/theses.toml reflejan la decisión, sin afirmar una financiación que no se conoce con certeza
-- [ ] #3 Los datos de cada una de las 4 tesis se revisan con la persona usuaria
+- [x] #3 Los datos de cada una de las 4 tesis se revisan con la persona usuaria
 - [x] #4 La cabecera de data/theses.toml y la sección Tesis del README (incluida la frase sobre datos de ejemplo) se actualizan
 <!-- AC:END -->
 
@@ -34,4 +34,14 @@ Cada tesis de la sección Theses (data/theses.toml, themes/hlab/layouts/_partial
 
 <!-- SECTION:NOTES:BEGIN -->
 2026-12-09: decisión del usuario: quitar «Funded by» pero mantener `projects` para indicar que la tesis se desarrolló dentro de uno o varios proyectos, y añadir un campo `funding`. Implementado: thesis-item.html muestra «Developed within project(s): <código>» (enlace) y, si existe, «Funding: …» (Markdown en línea); CSS .thesis-funding; cabecera de data/theses.toml y sección Tesis del README actualizadas (ya no dicen que los datos sean de ejemplo). Verificado: compila sin avisos y el campo funding se renderiza (probado con un valor temporal, revertido). Pendiente #3: confirmar con el usuario el campo funding de cada una de las 4 tesis (hoy ninguna lo lleva).
+
+2026-12-09: el usuario añade funding a 3 de las 4 tesis (Santiago: Acción 10 del Plan Propio de la UJA; Del Prete: Università dell'Aquila; Castro Infantes: FPU, Ministerio de Ciencia, Innovación y Universidades). Paula Carretero (en curso) sin funding por ahora. Compila sin avisos y se muestran en /theses/. Pendiente: dato de Paula Carretero y revisar los códigos de projects (fechas de Del Prete y Carretero).
+
+2026-12-09: el usuario da por revisadas las tesis; la de Paula Carretero queda sin funding hasta que haya dato (el campo es opcional y no se muestra vacío).
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+En Theses, la línea «Funded by» pasa a «Developed within project(s)», que mantiene `projects` sin afirmar financiación, y se añade el campo opcional `funding` (Markdown en línea, mostrado como «Funding»). El usuario ha rellenado funding en 3 de las 4 tesis; la cuarta (en curso) queda sin dato. Documentado en la cabecera de data/theses.toml, el README y CLAUDE.md; compilación sin avisos.
+<!-- SECTION:FINAL_SUMMARY:END -->

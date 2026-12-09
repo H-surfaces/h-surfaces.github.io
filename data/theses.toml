@@ -44,6 +44,7 @@
   url          = ""
   projects     = ["PID2022-142559NB-I00"]
   abstract     = ""
+  funding      = "Acción 10 del Plan Propio de la Universidad de Jaén"
 
 [[thesis]]
   title        = "Minimal graphs in three-dimensional Killing submersions"
@@ -59,6 +60,7 @@
   # mentions     = ["International Doctorate"]
   url          = ""
   projects     = ["PID2022-142559NB-I00"]
+  funding      = "Università degli Studi dell'Aquila"
   abstract     = ""
 
 [[thesis]]
@@ -73,4 +75,5 @@
   # grade        = "Sobresaliente cum laude"
   url          = ""
   projects     = ["PID2019-111531GA-I00"]
+  funding      = "Formación de Profesorado Universitario (FPU). Ministerio de Ciencia, Innovación y Universidades"
   abstract     = ""
