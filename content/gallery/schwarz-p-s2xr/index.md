@@ -1,4 +1,5 @@
 +++
+draft = true   # Example entry (TASK-25): not published until replaced by a real one
 title    = "Schwarz P-type minimal surface"
 subtitle = "A surface with 16 symmetric pieces in the product space"
 date     = 2026-11-25T10:00:00+01:00

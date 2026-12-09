@@ -1,4 +1,5 @@
 +++
+draft = true
 title = "Blog"
 heading = "Research notes and outreach"  # Visible heading of the page (the title stays "Blog" for the menu and the browser tab)
 outputs = ["html", "rss"]

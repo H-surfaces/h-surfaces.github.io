@@ -3,3 +3,9 @@
 # El repositorio debe llamarse exactamente `h-surfaces.github.io` (sitio de organización de GitHub Pages) para que la web salga en la raíz.
 # Si el repositorio tuviera otro nombre (p. ej. CMC-web), la URL sería https://h-surfaces.github.io/CMC-web/ y habría que añadir "CMC-web/".
 baseURL = "https://h-surfaces.github.io/"
+
+# Files of static/ that are not published: the backup copies of photos (img/people/bak).
+[[module.mounts]]
+  source = "static"
+  target = "static"
+  files = ["! img/people/bak/**", "**"]

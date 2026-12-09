@@ -1,4 +1,5 @@
 +++
+draft = true   # Example entry (TASK-25): not published until replaced by a real one
 # SAMPLE ENTRY: built with the OBJ files left in static/gallery/. Texts, author, links and references are placeholders: replace them.
 title    = "Self-shrinker of genus 1"
 subtitle = "Dihedral symmetry"

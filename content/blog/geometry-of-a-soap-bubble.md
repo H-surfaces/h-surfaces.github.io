@@ -1,4 +1,5 @@
 +++
+draft = true   # Example entry (TASK-25): not published until replaced by a real one
 # SAMPLE POST: example content to test the blog. Replace or delete it.
 title    = "The geometry of a soap bubble"
 subtitle = "Why nature chooses spheres and what mathematicians have to say about it"

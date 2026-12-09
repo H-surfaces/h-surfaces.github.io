@@ -1,4 +1,5 @@
 +++
+draft = true   # Example entry (TASK-25): not published until replaced by a real one
 title    = "Catenoid from a wedge"
 subtitle = "Test of rotations and reflections"
 date     = 2026-11-25T11:00:00+01:00

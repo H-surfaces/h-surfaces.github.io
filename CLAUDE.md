@@ -149,3 +149,11 @@ Do not edit Backlog task, draft, document, decision, or milestone markdown files
 * **Trampa:** `relURL` deja **sin tocar** las rutas que empiezan por `/` (no añade el subdirectorio del `baseURL`); hay que pasarle la
   ruta sin la barra inicial (`"projects/" | relURL`, `strings.TrimPrefix "/" $p | relURL`). Por eso los *render hooks* de enlaces e imágenes
   y `fn/resolve-file.html` quitan la barra. El `baseURL` de producción está en `config/production/hugo.toml` y el de `hugo.toml` es `http://localhost:1313/`: así `hugo server` (entorno development) sirve en la raíz sea cual sea el `launch.json` (el de la carpeta H-lab no lleva flags; poner el `baseURL` de producción en `hugo.toml` dejaba la vista previa sin CSS y con 404 en `/`).
+
+## Entradas de ejemplo en borrador (TASK-25)
+* Las 3 entradas del blog y las 5 de la galería (y los `_index.md` de `blog` y `gallery`) tienen `draft = true`; en producción no se publican y
+  `header.html`/`footer.html` omiten las entradas de menú sin URL (`.URL` vacío cuando la página está en borrador; ojo: `.Page` no es nil). Ver en
+  local con `hugo server -D` (el `launch.json` del repositorio lo lleva; el de la carpeta H-lab no, así que allí no se ven).
+* `config/production/hugo.toml` monta `static/` sin `img/people/bak/**` (copias de seguridad de fotos); la opción antigua `excludeFiles` ya no
+  existe, se usa `files = ["! patrón", "**"]`. Decisión del usuario: **no** se excluye `static/gallery/` (los dos `.obj` de ejemplo se publican aunque
+  no estén enlazados), para no tener que acordarse de quitar la exclusión al publicar entradas reales de la galería.

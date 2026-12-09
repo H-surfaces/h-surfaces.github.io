@@ -1,4 +1,5 @@
 +++
+draft = true   # Example entry (TASK-25): not published until replaced by a real one
 # SAMPLE POST: example content to test the blog. Replace or delete it.
 title    = "Surfaces with a handle and many ends in $\\mathbb{H}^2\\times\\mathbb{R}$"
 date     = 2026-10-05T09:30:00+02:00

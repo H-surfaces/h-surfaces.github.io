@@ -1,4 +1,5 @@
 +++
+draft = true   # Example entry (TASK-25): not published until replaced by a real one
 # SAMPLE POST: example content to test the blog. Replace or delete it.
 title    = "Prescribing the curvature of a surface of revolution"
 subtitle = "From a function of the distance to the axis to the shape of the surface"

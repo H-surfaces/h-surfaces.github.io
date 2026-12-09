@@ -11,7 +11,7 @@
       <nav class="footer-links" aria-label="Footer">
         <h2 class="footer-title">Sections</h2>
         <ul>
-          {{ range site.Menus.main }}<li><a href="{{ .URL }}">{{ .Name }}</a></li>{{ end }}
+          {{ range site.Menus.main }}{{ if .URL }}<li><a href="{{ .URL }}">{{ .Name }}</a></li>{{ end }}{{ end }}
         </ul>
       </nav>
     </div>

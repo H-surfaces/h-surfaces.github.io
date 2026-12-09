@@ -126,6 +126,12 @@ la bio no se muestra en las páginas de proyecto. Cada proyecto lista automátic
 
 ## Blog
 
+> **Entradas de ejemplo en borrador (TASK-25).** Todas las entradas actuales del blog y de la galería, y los índices `/blog/` y
+> `/gallery/`, llevan `draft = true`: la web publicada no las compila y los menús de la cabecera y del pie omiten Blog y Gallery
+> mientras no tengan URL. Para verlas en local, `hugo server -D` (`--buildDrafts`; ya lo lleva `.claude/launch.json`). Cuando haya
+> entradas reales, quita `draft = true` de ellas y del `_index.md` de la sección. Los modelos 3D de ejemplo de `static/gallery/`
+> sí se copian a la web publicada (no están enlazados desde ninguna página).
+
 `content/blog/*.md`. Campos: `title`, `subtitle`, `date`, `category` (filtro y color), `summary`, `image`,
 `publications` (DOI / arXiv / `key` de `data/publications.toml`: se listan como «References» y la lista
 de publicaciones enlaza de vuelta), `license` / `licenseUrl` (por defecto `params.blog`). El tiempo de
@@ -171,6 +177,8 @@ sustituidas por su código TeX y los enlaces locales convertidos en absolutos. S
 autodescubrimiento en todas las páginas.
 
 ## Galería de superficies
+
+Véase la nota sobre las entradas de ejemplo en borrador en la sección *Blog*.
 
 Cada superficie es un *page bundle*: `content/gallery/<nombre>/index.md` con sus ficheros al lado
 (`hugo new gallery/mi-superficie`). Frontmatter: `title`, `subtitle`, `date`, `category`, `summary`,
