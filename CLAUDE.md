@@ -81,7 +81,7 @@ la conversación con la persona usuaria, en español. Estilo formal: Source Seri
   resumen + enlace); RSS separado `/blog/index.xml` y `/news/index.xml` (texto completo, 15 elementos, fórmulas como TeX);
   **no hay feed conjunto** (decisión explícita). `justify` (texto justificado con guiones) existe pero está **desactivado por
   defecto**: no gustó; se puede activar por entrada con `justify = true`.
-  Resumen, referencias, autores y "Share this article" miden lo mismo que el texto (`--measure`); el `pager` aún no (pendiente de decidir).
+  Resumen, referencias, autores y "Share this article" y el `pager` (anterior/siguiente) miden lo mismo que el texto (`--measure`), en blog y galería (TASK-5).
 * **Resumen** (`.abstract`: entradas del blog, actividades y galería) en sans-serif, 1.15rem (decisión tras probarlo contra serif). Los `.lead` (resumen de noticias y proyectos, introducciones de página, portada) y los resúmenes de las tarjetas siguen en serif.
 * **Tabla de contenido del blog** (TASK-21): `toc` en el frontmatter, por defecto `params.blog.toc` (false); niveles `tocStartLevel`/`tocEndLevel` (2–3). Se construye
   con `.Fragments.Headings` (`fn/toc-items.html`) y no con `.TableOfContents`, porque este deja las fórmulas como TeX sin renderizar; `site.Config` no expone

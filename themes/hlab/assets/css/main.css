@@ -580,6 +580,8 @@ abbr.event-acronym { text-decoration: underline dotted; text-underline-offset: .
 .entry.surface .post-refs, .entry.surface .share, .entry.surface .pager { margin-left: max(0px, calc((100% - var(--col)) / 2)); }
 .entry.surface .abstract, .entry.surface .post-refs, .entry.surface .share, .entry.surface .pager { max-width: var(--col); }
 .entry.surface .prose { max-width: none; }
+/* previous / next surface: same width as the text, like the blog pager (TASK-5) */
+.entry.surface .pager { max-width: var(--measure); padding-left: 0; padding-right: 0; }
 .entry.surface .prose > :not(.obj-viewer) { max-width: 70ch; }
 
 /* Interactive OBJ viewer */
