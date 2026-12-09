@@ -340,6 +340,13 @@ valida el JSON y las propiedades esperadas de cada página (en `/publications/` 
 * **Visor 3D:** `tools/obj-viewer/viewer.src.js` se empaqueta con `tools/build-viewer.sh` (requiere
   node/npm; three.js r187, licencia MIT).
 
+## Licencia
+
+El contenido de este repositorio (textos, datos y entradas) se publica bajo **Creative Commons Attribution 4.0 International**
+(CC BY 4.0, fichero `LICENSE`), salvo que una entrada del blog indique otra (`license` / `licenseUrl` en su frontmatter).
+No cubre los materiales de terceros: logos de instituciones y de financiación, fotografías de personas y los recursos de
+la sección siguiente, que conservan sus propias licencias.
+
 ## Licencias de terceros
 
 Source Serif 4, Source Sans 3 y Academicons (SIL OFL 1.1), Font Awesome Free (iconos CC BY 4.0, código MIT),
