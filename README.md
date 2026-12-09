@@ -109,6 +109,10 @@ la bio no se muestra en las páginas de proyecto. Cada proyecto lista automátic
   conservan siempre el número y los botones de texto. Una copia del diseño original (plantilla, CSS e iconos) está
   en `tools/backup-classic-publications/`; se puede borrar cuando ya no haga falta.
 * El icono de acceso abierto enlaza al DOI (o a `openAccessUrl`).
+* **Abstract**: si la entrada tiene `abstract` (admite LaTeX), la tarjeta muestra un botón «+» (tooltip «Abstract») arriba a la derecha, a la
+  derecha de «Blog post» si existe, que despliega el abstract debajo de la tarjeta (HTML nativo `<details>`, oculto por defecto, sin
+  JavaScript). Sin `abstract` no hay botón. Se aplica en la página Publications, la portada y las páginas de proyecto (actas incluidas);
+  no en las referencias de blog y galería.
 * El orden es por año descendente; una entrada sin año va la primera.
 
 ## Tesis

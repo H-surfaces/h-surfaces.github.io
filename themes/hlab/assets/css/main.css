@@ -862,3 +862,20 @@ body.kind-home .site-footer { margin-top: 0; }
   .sn-body { display: block; position: static; float: right; clear: right; width: 12rem; margin: .2rem -14rem .6rem 0; padding: 0; border: 0; background: none; overflow: visible; inset: auto; height: auto; }
   .sn-fallback { display: none !important; }
 }
+
+/* Publication abstract: "+" button at the top right of the card (right of the "Blog post" link); the abstract opens below the card.
+   Native <details>: the <summary> is taken out of the flow and placed at the corner of the (positioned) card. */
+.publication.has-abstract .pub-authors { padding-right: 2.3rem; }
+.publication.has-abstract .pub-blog-links { margin-right: 2.3rem; }
+.pub-abstract { grid-column: 1 / -1; }
+.pub-abstract > summary { position: absolute; top: .95rem; right: 0; width: 1.7rem; height: 1.7rem; display: grid; place-items: center; list-style: none; cursor: pointer; border: 1px solid var(--rule); border-radius: 50%; font-family: var(--sans); font-size: 1.1rem; line-height: 1; color: var(--ink-2); background: var(--paper); }
+.pub-abstract > summary::-webkit-details-marker { display: none; }
+.pub-abstract > summary span { display: block; transition: transform .15s; }
+.pub-abstract > summary:hover { border-color: var(--accent); color: var(--accent); }
+.pub-abstract > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.pub-abstract[open] > summary { border-color: var(--accent); color: var(--accent); }
+.pub-abstract[open] > summary span { transform: rotate(45deg); }
+.pub-abstract-text { margin: .7rem 0 .2rem; padding: .7rem .9rem; background: var(--paper-2); border-radius: var(--radius); font-size: .93rem; line-height: 1.55; color: var(--ink-2); text-align: left; }
+.pub-compact .pub-abstract > summary { top: .62rem; }
+@media (max-width: 520px) { .pub-abstract > summary { width: 2rem; height: 2rem; } .publication.has-abstract .pub-authors { padding-right: 2.6rem; } .publication.has-abstract .pub-blog-links { margin-right: 2.6rem; } }
+@media print { .pub-abstract > summary { display: none; } }

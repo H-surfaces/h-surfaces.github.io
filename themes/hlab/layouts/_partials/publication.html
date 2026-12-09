@@ -2,7 +2,9 @@
        optional "noblog" (hide link to blog posts), "numbered" (keep the number: lists of references in posts) and
        "compact" (default true; false = links on a separate line).
        Links: with params.publicationLinks = "icons" (default) the PDF / DOI / arXiv buttons are icons and the list has no
-       number; "classic" (or a numbered / non-compact list) = numbered list with text buttons. */ -}}
+       number; "classic" (or a numbered / non-compact list) = numbered list with text buttons.
+       Abstract: if the entry has `abstract` (and the list is not "numbered"), a "+" button at the top right of the card opens
+       it below the card (native <details>, hidden by default, no JavaScript). No abstract, no button. */ -}}
 {{- $it := .item -}}
 {{- $kind := .kind -}}
 {{- $compact := ne .compact false -}}
@@ -22,9 +24,10 @@
 {{- end -}}
 {{- if and (not $pdfUrl) $aid }}{{ $pdfUrl = printf "https://arxiv.org/pdf/%s" $aid }}{{ $pdfTitle = "PDF on arXiv" }}{{ end -}}
 {{- if and (not $pdfUrl) $alt }}{{ $pdfUrl = $alt }}{{ $pdfTitle = "PDF" }}{{ end -}}
+{{- $abstract := "" -}}{{- if not .numbered }}{{ $abstract = trim ($it.abstract | default "") " \n\t" }}{{ end -}}
 {{- $posts := slice -}}
 {{- if not .noblog }}{{ $posts = partial "fn/pub-posts.html" $it }}{{ end -}}
-<li class="publication pub-{{ $kind }}{{ if $compact }} pub-compact{{ end }}{{ if $icons }} pub-icons{{ end }}">
+<li class="publication pub-{{ $kind }}{{ if $compact }} pub-compact{{ end }}{{ if $icons }} pub-icons{{ end }}{{ if $abstract }} has-abstract{{ end }}">
   <p class="pub-authors">
     {{- $n := len $it.author -}}
     {{- range $i, $a := $it.author -}}
@@ -59,5 +62,11 @@
   </ul>
   {{- if and $compact $posts }}
   <ul class="pub-links pub-blog-links">{{ range $posts }}<li class="pub-blog-link"><a href="{{ .RelPermalink }}" title="{{ partial "plain.html" .Title }}">{{ if eq .Section "gallery" }}Surface{{ else }}Blog post{{ end }}</a></li>{{ end }}</ul>
+  {{- end }}
+  {{- if $abstract }}
+  <details class="pub-abstract">
+    <summary title="Abstract" aria-label="Abstract"><span aria-hidden="true">+</span></summary>
+    <div class="pub-abstract-text">{{ $abstract | partial "md.html" }}</div>
+  </details>
   {{- end }}
 </li>

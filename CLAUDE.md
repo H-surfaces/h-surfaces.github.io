@@ -44,6 +44,10 @@ la conversación con la persona usuaria, en español. Estilo formal: Source Seri
   Aspecto (`params.publicationLinks`): `"icons"` por defecto (PDF/DOI/arXiv como iconos a la derecha, sin número; las
   *References* de blog/galería conservan número y texto) o `"classic"` (original). Se descartó una columna de iconos a la izquierda.
   Icono de PDF elegido: `file-pdf-box` (MDI, letras PDF); se descartó el icono tipo Acrobat por evocar la marca de Adobe.
+  Abstract (TASK-23): botón «+» (tooltip «Abstract») arriba a la derecha de la tarjeta, a la derecha de «Blog post»; el abstract se despliega
+  debajo de la tarjeta con `<details>` nativo (el `<summary>` va en posición absoluta en la esquina). Solo si hay `abstract`; en publicaciones,
+  portada, proyectos y actas, no en las *References* de blog/galería. Ojo: ahora todos los abstracts se renderizan con KaTeX en servidor, así
+  que una fórmula inválida en `publications.toml` rompe la compilación (p. ej. `\widetilde\mathrm{SL}` → `\widetilde{\mathrm{SL}}`).
 * **Miembros** (`data/members.toml`): recoge a todas las personas, incluidos antiguos participantes de proyectos; `current = true` (miembro
   actual de CMC, nombre elegido por la persona usuaria; alternativa `active`) hace que salga en la portada y `false` no; aviso si falta. `position` (posición/contrato en inglés; vacío = no se muestra; Benoît Daniel pendiente) se
   ve en las tarjetas de la portada entre nombre e institución, con `params.showMemberPosition` (true) para ocultarla. Las tarjetas de
