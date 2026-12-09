@@ -155,8 +155,7 @@ Do not edit Backlog task, draft, document, decision, or milestone markdown files
 * Las 3 entradas del blog y las 5 de la galería (y los `_index.md` de `blog` y `gallery`) tienen `draft = true`; en producción no se publican y
   `header.html`/`footer.html` omiten las entradas de menú sin URL (`.URL` vacío cuando la página está en borrador; ojo: `.Page` no es nil). Ver en
   local con `hugo server -D` (el `launch.json` del repositorio lo lleva; el de la carpeta H-lab no, así que allí no se ven).
-* `config/production/hugo.toml` monta `static/` sin `img/people/bak/**` (copias de seguridad de fotos); la opción antigua `excludeFiles` ya no
-  existe, se usa `files = ["! patrón", "**"]`. Decisión del usuario: **no** se excluye `static/gallery/` (los dos `.obj` de ejemplo se publican aunque
+* Se borraron las copias de seguridad de fotos (`static/img/people/bak/`; siguen en el historial de git) y con ellas la exclusión de `static/` en `config/production/hugo.toml`. Decisión del usuario: **no** se excluye `static/gallery/` (los dos `.obj` de ejemplo se publican aunque
   no estén enlazados), para no tener que acordarse de quitar la exclusión al publicar entradas reales de la galería.
 * Indicativo de borrador (TASK-27): `baseof.html` pone una banda `.draft-banner` bajo la cabecera y `draft-badge.html` una etiqueta en tarjetas y
   filas (blog, noticias, actividades, galería, proyectos, archivo del blog, portada) cuando `fn/page-status.html` devuelve «Draft», «Scheduled»
