@@ -67,7 +67,7 @@ la conversación con la persona usuaria, en español. Estilo formal: Source Seri
   sale de `fn/active-funders.html`: logos (sin repetir) de los proyectos activos hoy (misma regla que la etiqueta «Ongoing»), o los de `params.hero.project`
   si no hay ninguno; no existe `params.funders`. La ficha del proyecto tiene al final una sección «Funding bodies» con los logos (panel blanco, también en oscuro; no está en el menú
   «Project sections», porque «Funding» ya sale en el cuadro de datos). Decisión del usuario: solo el Ministerio como financiador; Junta, FEDER y AEI no se muestran
-  (**pendiente de que el usuario confirme que la convocatoria no exige citarlos**, TASK-28 #4).
+  (el usuario comprobó que la convocatoria no exige mostrarlos; los ficheros de logo sin uso se dejan en `static/img/logos/` por si hacen falta).
 * **Actividades**: ficheros `content/activities/año-tipo-autor-lugar[-detalle].md` (minúsculas, sin tildes; tipo = el que calcula
   `fn/activity-type.html`; lugar = ciudad en inglés; detalle solo si hay colisión). No existe el campo `external` ni un autor por
   defecto (venían de la web personal de la persona usuaria): **el autor es obligatorio** en actividades, blog y galería, con un

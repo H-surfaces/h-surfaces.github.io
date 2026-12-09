@@ -3,10 +3,10 @@ id: TASK-28
 title: >-
   Logos de financiación, un solo logo en el pie y logos por proyecto en su
   página
-status: In Progress
+status: Done
 assignee: []
 created_date: '2026-12-09T15:16:31Z'
-updated_date: '2026-12-09T20:41:10Z'
+updated_date: '2026-12-09T20:44:54Z'
 labels:
   - config
 dependencies: []
@@ -26,11 +26,11 @@ Tercera parte: en la página principal, la sección «Funding bodies» (el bloqu
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 hugo.toml solo conserva la entrada del Ministerio de Ciencia, Innovación y Universidades (MICINN.jpg) en params.funders
+- [x] #1 hugo.toml solo conserva la entrada del Ministerio de Ciencia, Innovación y Universidades (MICINN.jpg) en params.funders
 - [x] #2 El pie se ve bien con un solo logo en escritorio y móvil, claro y oscuro, y se decide si se cambia el título «Funding bodies»
 - [x] #3 No hay referencias rotas a los logos eliminados y la ficha del proyecto pid2019-111531ga-i00 sigue mostrando su logo
-- [ ] #4 Se comprueba que las condiciones de la financiación no exigen mostrar los logos retirados
-- [ ] #5 Se decide qué hacer con los ficheros de logo sin uso (dejarlos o moverlos a un archivo)
+- [x] #4 Se comprueba que las condiciones de la financiación no exigen mostrar los logos retirados
+- [x] #5 Se decide qué hacer con los ficheros de logo sin uso (dejarlos o moverlos a un archivo)
 - [x] #6 Al final de la página de cada proyecto hay una sección «Funding bodies» con el logotipo (enlazado a su url y con alt) de cada entrada de financialSupport; sin financialSupport no aparece
 - [x] #7 Las fichas de los tres proyectos tienen en financialSupport todas sus entidades financiadoras con logo (se añaden las que falten: AEI, Junta de Andalucía, FEDER...)
 - [x] #8 La sección nueva se ve bien en escritorio y móvil, claro y oscuro, y se decide si aparece en el menú «Sections of this page»; README.md y CLAUDE.md documentan el campo
@@ -53,4 +53,12 @@ Tercera parte: en la página principal, la sección «Funding bodies» (el bloqu
 
 <!-- SECTION:NOTES:BEGIN -->
 2026-12-09: implementado (partes 2 y 3, y la 1 resuelta por la 3). fn/active-funders.html calcula el pie «Funded by» (proyectos activos hoy; respaldo params.hero.project); se elimina params.funders; campo logoColor en financialSupport (color en pie y ficha, gris en listados); sección «Funding bodies» al final de la ficha (panel blanco), sin entrada en el menú de la página. Solo el Ministerio como financiador (decisión del usuario). Verificado: hugo compila sin avisos; en el navegador, ficha en escritorio y móvil con modo oscuro, pie con un logo; pid2019 muestra MCINN-AEI.jpg. Pendiente: #1 (superado: ya no hay params.funders; decidir si se da por cumplido), #4 (el usuario debe confirmar que la convocatoria no exige AEI/Junta/FEDER), #5 (MCINN-AEI.jpg sigue en uso por pid2019; JdA-economia-trans.png y FEDER.jpg sin uso, se dejan en static/img/logos).
+
+2026-12-09: el usuario confirma #4 (la financiación no exige mostrar los logos de AEI, Junta o FEDER), decide #5 (se dejan todos los logos en static/img/logos) y da por cumplido #1 (params.funders sustituido por el pie calculado).
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+El pie «Funded by» se calcula a partir de los proyectos activos hoy (respaldo: params.hero.project) y params.funders desaparece; los financiadores de cada proyecto (financialSupport, con logo gris y logoColor) se muestran en una sección «Funding bodies» al final de su ficha. Solo figura el Ministerio, con la conformidad del usuario sobre AEI/Junta/FEDER. Verificado con compilación sin avisos y en navegador (escritorio y móvil, claro y oscuro). Documentado en README y CLAUDE.md. Los logos sin uso se conservan.
+<!-- SECTION:FINAL_SUMMARY:END -->
