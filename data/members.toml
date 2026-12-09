@@ -79,7 +79,7 @@
   orcid       = "0000-0002-0879-8390"
 
 [[member]]
-  name        = "José S. Santiago Villanueva"
+  name        = "José S. Santiago"
   role        = "External collaborator"
   position    = ""
   current     = true
@@ -89,7 +89,7 @@
   bio         = ""
 
 [[member]]
-  name        = "Andrea del Prete"
+  name        = "Andrea Del Prete"
   role        = "External collaborator"
   position    = "Juan de la Cierva Postdoctoral Researcher"
   current     = true

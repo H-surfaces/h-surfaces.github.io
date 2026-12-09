@@ -14,7 +14,7 @@ tags        = ["Análisis Geométrico"]  # Comma separated list
 categories  = []
 
 [[author]]
-  name        = "Andrea del Prete"
+  name        = "Andrea Del Prete"
   member      = true
   institution = "University of Pavia"
 

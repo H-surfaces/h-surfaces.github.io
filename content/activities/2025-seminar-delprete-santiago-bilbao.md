@@ -15,13 +15,13 @@ tags        = ["Análisis Geométrico"]  # Comma separated list
 categories  = []
 
 [[author]]
-  name        = "Andrea del Prete"
+  name        = "Andrea Del Prete"
   member      = true
   institution = "University of Jaén"
 
 [[author]]
   name        = "José S. Santiago"
-  member      = "José S. Santiago Villanueva"
+  member      = "José S. Santiago"
   institution = "University of Jaén"
 
 [event]
