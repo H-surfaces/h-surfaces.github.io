@@ -102,10 +102,13 @@ p { margin: 0 0 1em; }
 }
 .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 68px; }
 .brand { display: flex; align-items: center; gap: .7rem; text-decoration: none; color: var(--ink); }
+/* Logo: the symbol \mathcal{H} (tools/make-logo.sh; img/logo-h.svg) as a mask painted with the text colour of the square */
 .brand-mark {
   width: 40px; height: 40px; display: grid; place-items: center; border-radius: var(--radius);
-  background: var(--accent); color: #fff; font-family: var(--serif); font-style: italic; font-size: 1.6rem; line-height: 1;
+  background: var(--accent); color: #fff;
 }
+.brand-mark::before { content: ""; width: 24px; height: 22.5px; background: currentColor;
+  -webkit-mask: url(../img/logo-h.svg) center / contain no-repeat; mask: url(../img/logo-h.svg) center / contain no-repeat; }
 @media (prefers-color-scheme: dark) { .brand-mark { color: #15161a; } }
 .brand-text { display: flex; flex-direction: column-reverse; line-height: 1.1; }   /* the small subtitle above the name (the HTML keeps the name first) */
 .brand-name { font-family: var(--sans); font-weight: 700; font-size: 1.2rem; letter-spacing: .01em; }

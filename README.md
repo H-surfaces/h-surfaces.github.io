@@ -333,6 +333,12 @@ valida el JSON y las propiedades esperadas de cada página (en `/publications/` 
   `tools/icon-sources/custom/`, y volver a ejecutarlo (instrucciones en
   `tools/icon-sources/README.md`). Uso: `{{ partial "icon.html" "nombre" }}`.
   MathSciNet y zbMATH se muestran como distintivos de texto («MR», «zb»).
+* **Logo (TASK-29):** el símbolo $\mathcal{H}$ compuesto con LaTeX (`tools/logo/logo.tex`). `tools/make-logo.sh` (necesita `pdflatex`, `latex` y `dvisvgm`)
+  genera `tools/logo/logo.pdf` (dibujo vectorial de origen) y los SVG que se publican: `themes/hlab/static/img/logo-h.svg` (un solo `path`, sin fuentes,
+  que el CSS usa como máscara en el cuadrado de la cabecera, `.brand-mark`, y así sigue los colores de claro y oscuro) y `themes/hlab/static/favicon.svg`
+  (símbolo blanco sobre cuadrado de acento; también es el logo del JSON-LD). **Por qué SVG y no PDF:** el navegador no usa un PDF como imagen, máscara ni favicon.
+  El SVG pesa ~2 KB y va como fichero aparte, no incrustado en el CSS (se cachea y no engorda `main.css`). La imagen Open Graph (`tools/make-og-image.py`) lo incluye:
+  si se cambia el logo hay que ejecutar los dos scripts.
 * **Imagen de la cabecera de la portada:** dibujo de línea de una superficie mínima con su borde (por defecto una
   catenoide), en `themes/hlab/static/img/hero-surface.svg`. El CSS la usa como máscara pintada con el color de
   acento (`.hero::before` en `main.css`, con su opacidad en claro, oscuro y móvil), así que sirve en ambos modos.
