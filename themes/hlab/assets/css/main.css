@@ -313,6 +313,9 @@ figcaption { font-family: var(--sans); font-size: .88rem; color: var(--muted); m
 .project-summary p { margin: 0; }
 .mini-logos { list-style: none; padding: 0; margin: 1rem 0 0; display: flex; gap: 1rem; flex-wrap: wrap; align-items: center; }
 .mini-logos img { height: 34px; width: auto; }
+.funding-logos { list-style: none; margin: 0; padding: 1.2rem 1.5rem; display: flex; flex-wrap: wrap; align-items: center; gap: 1.2rem 2.5rem; background: #fff; border: 1px solid var(--rule, #e5e5e5); border-radius: 6px; }
+.funding-logos img { height: 52px; width: auto; max-width: 260px; object-fit: contain; display: block; }
+@media (max-width: 600px) { .funding-logos img { height: 40px; } }
 
 /* ----------------------------------------------------------- Noticias/Tesis */
 .news-list, .thesis-list, .plain-list { list-style: none; margin: 0; padding: 0; }

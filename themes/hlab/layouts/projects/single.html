@@ -98,6 +98,15 @@
       <p class="empty">No activities linked to this project yet.</p>
       {{ end }}
     </section>
+
+    {{ with .Params.financialSupport }}
+    <section class="block" id="funding" aria-labelledby="pf-title">
+      <h2 id="pf-title" class="block-title">Funding bodies</h2>
+      <ul class="funding-logos">
+        {{ range . }}<li>{{ if .url }}<a href="{{ .url }}" rel="noopener">{{ end }}<img src="{{ .logoColor | default .logo | relURL }}" alt="{{ .institution }}" loading="lazy">{{ if .url }}</a>{{ end }}</li>{{ end }}
+      </ul>
+    </section>
+    {{ end }}
   </div>
 </article>
 {{ end }}

@@ -88,6 +88,13 @@ autor, Hugo lo avisa al compilar (`the author is required`).
 `position`, `institution`); la foto y los enlaces se toman de `data/members.toml` por nombre (Hugo avisa si la persona no está allí) y
 la bio no se muestra en las páginas de proyecto. Cada proyecto lista automáticamente sus publicaciones y actividades.
 
+**Financiadores** (TASK-28): cada `[[financialSupport]]` lleva `institution`, `acronym`, `url`, `logo` (versión en gris, para los mini-logos
+del listado de proyectos) y `logoColor` (opcional; versión en color, que se usa en el pie y en la sección «Funding bodies» al final de la
+ficha del proyecto, tras Activities; sin `financialSupport` esa sección no aparece). El bloque «Funded by» del pie (igual en todas
+las páginas) **se calcula solo**: muestra, sin repetir, los logos de los proyectos activos hoy (`startDate` ≤ hoy ≤ `endDate`) y, si
+no hay ninguno, los del proyecto de `params.hero.project`; si tampoco hay, no se muestra. Ya no existe `params.funders`. Como depende de la fecha
+de compilación, el workflow diario (04:15) lo actualiza cuando un proyecto empieza o termina. Los logos están en `static/img/logos/`.
+
 ## Publicaciones
 
 `data/publications.toml`: dos listas, `[[paper]]` (artículos y preprints) y `[[proceeding]]` (actas). Cada `[[paper]]` empieza por `preprint = true | false`, que indica si es un preprint (se muestra en «Preprints» y siempre en la portada) o un artículo publicado o aceptado. Campos de cada entrada:

@@ -63,6 +63,11 @@ la conversación con la persona usuaria, en español. Estilo formal: Source Seri
   de 800 px máx.; botones "View all…"; imagen de cabecera = catenoide en SVG usada como máscara (`tools/make-hero-surface.py`,
   una sola capa de máscara porque en Safari fallaba la composición). Sin sección de contacto/«Where to find us» (TASK-14: no daba contacto real);
   los próximos eventos están en la cabecera, bajo «Latest news», como tarjeta «Upcoming activities» (`activity-mini.html`). **Pendiente**: imágenes de cabecera para el resto de páginas.
+* **Financiadores** (TASK-28): `[[financialSupport]]` de cada proyecto (`institution`, `acronym`, `url`, `logo` gris, `logoColor` color opcional). El pie «Funded by»
+  sale de `fn/active-funders.html`: logos (sin repetir) de los proyectos activos hoy (misma regla que la etiqueta «Ongoing»), o los de `params.hero.project`
+  si no hay ninguno; no existe `params.funders`. La ficha del proyecto tiene al final una sección «Funding bodies» con los logos (panel blanco, también en oscuro; no está en el menú
+  «Project sections», porque «Funding» ya sale en el cuadro de datos). Decisión del usuario: solo el Ministerio como financiador; Junta, FEDER y AEI no se muestran
+  (**pendiente de que el usuario confirme que la convocatoria no exige citarlos**, TASK-28 #4).
 * **Actividades**: ficheros `content/activities/año-tipo-autor-lugar[-detalle].md` (minúsculas, sin tildes; tipo = el que calcula
   `fn/activity-type.html`; lugar = ciudad en inglés; detalle solo si hay colisión). No existe el campo `external` ni un autor por
   defecto (venían de la web personal de la persona usuaria): **el autor es obligatorio** en actividades, blog y galería, con un

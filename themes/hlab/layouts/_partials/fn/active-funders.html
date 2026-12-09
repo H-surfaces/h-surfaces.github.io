@@ -1,0 +1,23 @@
+{{- /* Funders to show in the footer: the `financialSupport` of the projects that are active today (startDate <= today <= endDate,
+       same rule as the "Ongoing" badge of projects/list.html), without repeats. If no project is active, those of the featured
+       project (params.hero.project). Returns a list of dicts (name, url, logo); `logoColor` takes precedence over `logo`. */ -}}
+{{- $projects := slice -}}
+{{- with site.GetPage "/projects" }}{{ $projects = .RegularPages }}{{ end -}}
+{{- $chosen := slice -}}
+{{- range $projects -}}
+  {{- $start := time.AsTime (.Params.startDate | default .Date) -}}
+  {{- $end := time.AsTime (.Params.endDate | default .Date) -}}
+  {{- if and (le $start.Unix now.Unix) (ge $end.Unix now.Unix) }}{{ $chosen = $chosen | append . }}{{ end -}}
+{{- end -}}
+{{- if not $chosen -}}
+  {{- with site.Params.hero.project }}{{ $code := . }}{{ range $projects }}{{ if eq .Params.projectCode $code }}{{ $chosen = $chosen | append . }}{{ end }}{{ end }}{{ end -}}
+{{- end -}}
+{{- $out := slice -}}{{- $seen := slice -}}
+{{- range $chosen -}}{{- range .Params.financialSupport -}}
+  {{- $logo := .logoColor | default .logo -}}
+  {{- if and $logo (not (in $seen $logo)) -}}
+    {{- $seen = $seen | append $logo -}}
+    {{- $out = $out | append (dict "name" .institution "url" .url "logo" $logo) -}}
+  {{- end -}}
+{{- end -}}{{- end -}}
+{{- return $out -}}

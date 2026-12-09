@@ -114,21 +114,3 @@ enableRobotsTXT = true
     text  = "The group arises from the collaboration between the Department of Geometry and Topology of the University of Granada and the Department of Mathematics of the University of Jaén. Our research lines include conjugate Plateau and Jenkins-Serrin constructions in product spaces, surface theory in Killing submersions, minimal and constant mean curvature surfaces with finite total curvature, and invariant Weingarten surfaces. Beyond research, the group is firmly committed to the dissemination of mathematics."
     # Featured project (projectCode) linked from the home page
     project = "PID2025-174972NB-I00"
-
-  # Funding bodies (footer logos)
-  [[params.funders]]
-    name = "Ministerio de Ciencia, Innovación y Universidades"
-    logo = "img/logos/MICINN.jpg"
-    url  = "https://www.ciencia.gob.es/"
-  [[params.funders]]
-    name = "Agencia Estatal de Investigación"
-    logo = "img/logos/MCINN-AEI.jpg"
-    url  = "https://www.aei.gob.es/"
-  [[params.funders]]
-    name = "Junta de Andalucía"
-    logo = "img/logos/JdA-economia-trans.png"
-    url  = "https://www.juntadeandalucia.es/"
-  [[params.funders]]
-    name = "European Union – ERDF"
-    logo = "img/logos/FEDER.jpg"
-    url  = "https://ec.europa.eu/regional_policy/funding/erdf_en"
