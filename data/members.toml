@@ -17,7 +17,7 @@
   current     = true
   institution = "University of Jaén"
   url         = "https://www4.ujaen.es/~jmprego/"
-  photo       = "img/people/jmmanzano.jpg"
+  photo       = "img/people/jmmanzano.png"
   bio         = ""
   mrauthid    = "944440"
   zbmathid    = "manzano.jose-maria"
@@ -33,7 +33,7 @@
   current     = true
   institution = "University of Granada"
   url         = "https://www.ugr.es/~ftorralbo/"
-  photo       = "img/people/ftorralbo.jpg"
+  photo       = "img/people/ftorralbo.png"
   bio         = ""
   mrauthid    = "874912"
   zbmathid    = "torralbo.francisco"
@@ -49,7 +49,7 @@
   current     = true
   institution = "University of Jaén"
   url         = "http://www4.ujaen.es/~icastro/"
-  photo       = "img/people/ildefonso.jpg"
+  photo       = "img/people/icastro.png"
   bio         = ""
   mrauthid    = "343059"
   zbmathid    = "castro.ildefonso"
@@ -62,7 +62,7 @@
   position    = "Permanent Lecturer"
   current     = true
   institution = "Universidad Politécnica de Madrid"
-  photo       = "img/people/j-castro-infantes.jpg"
+  photo       = "img/people/Jesus-Castro-Infantes.png"
   bio         = ""
   orcid       = "0000-0003-1893-4453"
 
@@ -85,7 +85,7 @@
   current     = true
   institution = "University of Jaén"
   url         = "https://www.ujaen.es/departamentos/matema/contactos/santiago-villanueva-jose-santiago"
-  photo       = "img/people/jsantiago2.jpg"
+  photo       = "img/people/jsantiago.png"
   bio         = ""
 
 [[member]]
@@ -94,7 +94,8 @@
   position    = "Juan de la Cierva Postdoctoral Researcher"
   current     = true
   institution = "University of Granada"
-  photo       = "img/people/adelprete.jpeg"
+  url         = "https://sites.google.com/view/andreadelprete/en"
+  photo       = "img/people/adelprete.png"
   bio         = ""
   orcid       = "0009-0007-2490-5380"
 
@@ -124,7 +125,7 @@
   current     = false
   institution = "University of Granada"
   url         = "https://www.ugr.es/~magdarp/"
-  photo       = "img/people/magdarp.jpeg"
+  photo       = "img/people/magdarp.png"
   bio         = ""
   gscholar    = "3nVlCu8AAAAJ"
   orcid       = "0000-0003-3589-2371"
@@ -136,6 +137,6 @@
   current     = false
   institution = "KU Leuven"
   url         = "https://perswww.kuleuven.be/~u0043959/"
-  photo       = "img/people/joeriVdV.jpg"
+  photo       = "img/people/joeriVdV.png"
   bio         = ""
   orcid       = "0000-0003-0521-625X"
