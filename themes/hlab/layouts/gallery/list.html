@@ -1,5 +1,5 @@
 {{ define "main" }}
-{{ partial "page-head.html" (dict "eyebrow" "Visualization" "title" .Title "lead" .Content) }}
+{{ partial "page-head.html" (dict "art" .Params.headerArt "eyebrow" "Visualization" "title" .Title "lead" .Content) }}
 <div class="wrap">
   {{- $items := .Pages.ByDate.Reverse -}}
   {{- $cats := dict -}}

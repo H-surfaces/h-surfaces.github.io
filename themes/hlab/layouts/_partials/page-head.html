@@ -1,4 +1,4 @@
-<header class="page-head">
+<header class="page-head{{ with .art }} has-art art-{{ . }}{{ end }}">
   <div class="wrap">
     {{ with .eyebrow }}<p class="eyebrow">{{ . }}</p>{{ end }}
     {{ if .feed }}<div class="title-row">{{ end }}

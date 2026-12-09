@@ -336,7 +336,15 @@ valida el JSON y las propiedades esperadas de cada página (en `/publications/` 
 * **Imagen de la cabecera de la portada:** dibujo de línea de una superficie mínima con su borde (por defecto una
   catenoide), en `themes/hlab/static/img/hero-surface.svg`. El CSS la usa como máscara pintada con el color de
   acento (`.hero::before` en `main.css`, con su opacidad en claro, oscuro y móvil), así que sirve en ambos modos.
-  Se genera con `python3 tools/make-hero-surface.py [catenoid|enneper|helicoid] [--az grados] [--el grados]`.
+  Se genera con `python3 tools/make-hero-surface.py [catenoid|enneper|helicoid|nodoid|unduloid|schwarzp] [--az grados] [--el grados]`
+  (opciones `--size AxB`, `--fit` para llenar el dibujo y `--horizontal` para poner el eje z en horizontal).
+* **Imágenes de cabecera de las secciones (TASK-4):** los listados de Projects, Activities, Publications, Blog, News, Theses y
+  Gallery llevan, muy tenue a la derecha de la cabecera, el dibujo de una superficie: nodoide y onduloide de Delaunay (curvatura media
+  constante no nula) y la superficie de tipo Schwarz P de la galería cortada por el plano x = 0 (se lee de su OBJ y se sombrea por profundidad),
+  desde distintos ángulos. Cada sección elige el suyo con `headerArt = "nombre"` en su `_index.md`; los ficheros están en
+  `themes/hlab/static/img/head/<nombre>.svg` y se regeneran todos con `tools/make-head-surfaces.sh` (tabla de nombre, superficie, azimut y elevación;
+  solo hace falta Python 3). Para añadir una variante: nueva línea en el script, regla `.art-<nombre>::before` en `main.css` y `headerArt` en el
+  `_index.md`. Las fichas individuales (entrada de blog, actividad…) no llevan imagen.
 * **Colores por tipo:** `data/type_colors.toml` (los no listados salen en gris); soporte de modo oscuro.
 * **JavaScript (mínimo, decisión de diseño):** el sitio funciona sin él y solo lo usa donde no hay alternativa razonable. El menú móvil
   (checkbox + CSS), el submenú fijo (`--hdr` fijo en CSS) y los tooltips de IA y licencia (anclados al bloque de metadatos) no usan scripts, y la

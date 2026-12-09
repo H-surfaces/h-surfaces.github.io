@@ -1,5 +1,5 @@
 {{ define "main" }}
-{{ partial "page-head.html" (dict "eyebrow" "Research" "title" .Title "lead" .Content) }}
+{{ partial "page-head.html" (dict "art" .Params.headerArt "eyebrow" "Research" "title" .Title "lead" .Content) }}
 <div class="wrap narrow">
   {{- $groups := slice
       (dict "k" "preprint"   "id" "preprints"   "t" "Preprints")

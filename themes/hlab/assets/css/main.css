@@ -815,6 +815,22 @@ body.kind-home .site-footer { margin-top: 0; }
 @media (prefers-color-scheme: dark) { .hero::before { opacity: .36; } }
 @media (max-width: 900px) { .hero::before { width: 100%; opacity: .18; } }
 
+/* Headers of the section pages (Projects, Activities...): a surface drawn with lines, very faint, on the right (headerArt in the _index.md).
+   Same technique as the home header: the SVG is a single mask layer (its fade is inside the SVG) painted with the accent colour.
+   tools/make-head-surfaces.sh generates the drawings. */
+.page-head.has-art { position: relative; overflow: hidden; }
+.page-head.has-art::before { content: ""; position: absolute; top: 0; bottom: 0; right: 0; width: min(85%, 1200px); pointer-events: none; z-index: 0; background: var(--accent); opacity: .17; }
+.page-head.has-art > .wrap { position: relative; z-index: 1; }
+@media (prefers-color-scheme: dark) { .page-head.has-art::before { opacity: .22; } }
+@media (max-width: 900px) { .page-head.has-art::before { width: 100%; opacity: .1; } }
+.art-nodoid-1::before { -webkit-mask: url(../img/head/nodoid-1.svg) right center / contain no-repeat; mask: url(../img/head/nodoid-1.svg) right center / contain no-repeat; }
+.art-nodoid-2::before { -webkit-mask: url(../img/head/nodoid-2.svg) right center / contain no-repeat; mask: url(../img/head/nodoid-2.svg) right center / contain no-repeat; }
+.art-unduloid-1::before { -webkit-mask: url(../img/head/unduloid-1.svg) right center / contain no-repeat; mask: url(../img/head/unduloid-1.svg) right center / contain no-repeat; }
+.art-unduloid-2::before { -webkit-mask: url(../img/head/unduloid-2.svg) right center / contain no-repeat; mask: url(../img/head/unduloid-2.svg) right center / contain no-repeat; }
+.art-schwarzp-1::before { -webkit-mask: url(../img/head/schwarzp-1.svg) right center / contain no-repeat; mask: url(../img/head/schwarzp-1.svg) right center / contain no-repeat; }
+.art-schwarzp-2::before { -webkit-mask: url(../img/head/schwarzp-2.svg) right center / contain no-repeat; mask: url(../img/head/schwarzp-2.svg) right center / contain no-repeat; }
+.art-schwarzp-3::before { -webkit-mask: url(../img/head/schwarzp-3.svg) right center / contain no-repeat; mask: url(../img/head/schwarzp-3.svg) right center / contain no-repeat; }
+
 /* Trial (params.blog.justify): justified body text with automatic hyphenation (the language comes from <html lang>).
    Only on wide screens; maths, code and headings are not hyphenated. */
 @media (min-width: 700px) {

@@ -1,5 +1,5 @@
 {{ define "main" }}
-{{ partial "page-head.html" (dict "eyebrow" "What's new" "title" .Title "lead" .Content "feed" ((.OutputFormats.Get "rss").RelPermalink | default "")) }}
+{{ partial "page-head.html" (dict "art" .Params.headerArt "eyebrow" "What's new" "title" .Title "lead" .Content "feed" ((.OutputFormats.Get "rss").RelPermalink | default "")) }}
 <div class="wrap narrow h-feed">
   {{ partial "mf-core.html" . }}
   {{ with .Paginator.Pages }}

@@ -1,6 +1,7 @@
 +++
 draft = true
 title = "Blog"
+headerArt = "unduloid-2"   # background drawing of the page header (themes/hlab/static/img/head/unduloid-2.svg, tools/make-head-surfaces.sh)
 heading = "Research notes and outreach"  # Visible heading of the page (the title stays "Blog" for the menu and the browser tab)
 outputs = ["html", "rss"]
 +++

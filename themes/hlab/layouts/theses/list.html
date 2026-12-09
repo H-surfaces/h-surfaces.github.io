@@ -1,5 +1,5 @@
 {{ define "main" }}
-{{ partial "page-head.html" (dict "eyebrow" "Training" "title" .Title "lead" .Content) }}
+{{ partial "page-head.html" (dict "art" .Params.headerArt "eyebrow" "Training" "title" .Title "lead" .Content) }}
 <div class="wrap narrow">
   {{- $all := hugo.Data.theses.thesis | default slice -}}
   {{- $groups := slice (dict "k" "ongoing" "id" "ongoing" "t" "Ongoing theses" "sort" "startDate") (dict "k" "defended" "id" "defended" "t" "Defended theses" "sort" "defenseDate") -}}

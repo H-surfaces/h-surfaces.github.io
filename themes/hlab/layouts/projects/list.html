@@ -1,5 +1,5 @@
 {{ define "main" }}
-{{ partial "page-head.html" (dict "eyebrow" "Research" "title" .Title "lead" .Content) }}
+{{ partial "page-head.html" (dict "art" .Params.headerArt "eyebrow" "Research" "title" .Title "lead" .Content) }}
 <div class="wrap">
   <div class="project-list">
   {{ range sort .Pages "Params.startDate" "desc" }}{{ $pg := . }}

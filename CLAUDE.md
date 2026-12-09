@@ -62,7 +62,7 @@ la conversación con la persona usuaria, en español. Estilo formal: Source Seri
 * **Portada**: `latestPublications` (5; `latestActivities` = 3) = todos los preprints + lo publicado más reciente; lista de publicaciones centrada y
   de 800 px máx.; botones "View all…"; imagen de cabecera = catenoide en SVG usada como máscara (`tools/make-hero-surface.py`,
   una sola capa de máscara porque en Safari fallaba la composición). Sin sección de contacto/«Where to find us» (TASK-14: no daba contacto real);
-  los próximos eventos están en la cabecera, bajo «Latest news», como tarjeta «Upcoming activities» (`activity-mini.html`). **Pendiente**: imágenes de cabecera para el resto de páginas.
+  los próximos eventos están en la cabecera, bajo «Latest news», como tarjeta «Upcoming activities» (`activity-mini.html`). Imágenes de cabecera del resto de listados (TASK-4): `headerArt` en el `_index.md` de cada sección (nodoide, onduloide y Schwarz P cortada por x = 0; `tools/make-head-surfaces.sh`, SVG en `themes/hlab/static/img/head/`, máscara única como la portada, sin `mask-composite`); las fichas individuales no llevan imagen (decisión del usuario).
 * **Financiadores** (TASK-28): `[[financialSupport]]` de cada proyecto (`institution`, `acronym`, `url`, `logo` gris, `logoColor` color opcional). El pie «Funded by»
   sale de `fn/active-funders.html`: logos (sin repetir) de los proyectos activos hoy (misma regla que la etiqueta «Ongoing»), o los de `params.hero.project`
   si no hay ninguno; no existe `params.funders`. La ficha del proyecto tiene al final una sección «Funding bodies» con los logos (panel blanco, también en oscuro; no está en el menú
@@ -121,8 +121,7 @@ Tesis en `data/theses.toml`; autores y emails de ejemplo en las entradas de gale
 
 ## Tareas pendientes
 Se gestionan con **Backlog.md** (carpeta `backlog/`, versionada; `backlog task list`, `backlog board`, `backlog browser`). Ya no se
-listan aquí (`backlog task list`): datos de ejemplo por sustituir (TASK-1), `baseURL` definitivo (TASK-2), datos de la publicación aceptada (TASK-3),
-imágenes de cabecera del resto de páginas (TASK-4) y ancho del pager del blog (TASK-5). Los cambios en las tareas se hacen
+listan aquí (`backlog task list`): datos de ejemplo por sustituir (TASK-1), `baseURL` definitivo (TASK-2), datos de la publicación aceptada (TASK-3). Los cambios en las tareas se hacen
 con el CLI (`backlog task edit …`), no editando los ficheros a mano; `auto_commit` está desactivado, así que los commits son manuales.
 
 <!-- BACKLOG.MD GUIDELINES START -->

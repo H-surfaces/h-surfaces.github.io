@@ -1,6 +1,6 @@
 {{ define "main" }}
 {{- $acts := partial "fn/activities-sorted.html" . -}}
-{{ partial "page-head.html" (dict "eyebrow" "Agenda" "title" .Title "lead" .Content) }}
+{{ partial "page-head.html" (dict "art" .Params.headerArt "eyebrow" "Agenda" "title" .Title "lead" .Content) }}
 <div class="wrap">
   {{- $types := dict }}
   {{- range $acts }}{{ $t := partial "fn/activity-type.html" .page }}{{ $types = merge $types (dict $t.key $t.label) }}{{ end }}
