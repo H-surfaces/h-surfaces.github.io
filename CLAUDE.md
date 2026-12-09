@@ -113,6 +113,7 @@ la conversación con la persona usuaria, en español. Estilo formal: Source Seri
   desarrollo; ver README). `h-feed` en `/blog/` y `/news/`; `u-uid` y autor en cada `h-entry` (en noticias, el grupo, oculto). TASK-19: `fediverse:creator` (campo `mastodon` de members.toml),
   `og:image` por defecto `static/img/og-default.png` (PNG; se regenera con `tools/make-og-image.py`, requiere `rsvg-convert`) y `og:site_name/locale`, `article:published_time`. **JSON-LD** (schema.org: Organization/WebSite, Event, BlogPosting, NewsArticle) generado por Hugo en
   `_partials/jsonld.html`; `/publications/` lleva un `ItemList` de `ScholarlyArticle` (TASK-18; fecha del arXiv si no hay año; sin `h-cite`, decisión expresa); comprobar con `tools/check-jsonld.py`.
+* **Fotos de personas** (`static/img/people/*.png`, casi todas con transparencia): sus contenedores (`.member-photo`, `.bio-photo`, `img.avatar`) usan `--photo-bg` (claro, el mismo en modo oscuro; no sigue `--paper-2`), para que en oscuro el recorte no se vea negro (TASK-30).
 * Modo oscuro soportado (variables CSS). El texto de los botones `.button-ghost` en oscuro se corrigió.
 
 ## Datos de ejemplo / inventados (sustituir)

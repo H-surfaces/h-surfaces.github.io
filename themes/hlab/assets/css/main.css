@@ -5,6 +5,7 @@
 :root {
   --paper: #fbfaf7;
   --paper-2: #f3f0ea;
+  --photo-bg: #f3f0ea;   /* behind the (transparent) photos of people: the same in light and dark mode, so that they do not turn black */
   --card: #ffffff;
   --ink: #1e1f23;
   --ink-2: #3c3e45;
@@ -172,7 +173,7 @@ p { margin: 0 0 1em; }
 /* role (kicker) on top, like the type/category of the activity and blog cards */
 .member-role { font-family: var(--sans); font-size: .74rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin: 0; padding: .8rem 1.1rem 0; }
 .member-main { display: flex; align-items: center; gap: .9rem; padding: .6rem 1.1rem .8rem; }
-.member-photo { flex: none; width: 84px; height: 84px; border-radius: 50%; overflow: hidden; background: var(--paper-2); border: 1px solid var(--rule); }
+.member-photo { flex: none; width: 84px; height: 84px; border-radius: 50%; overflow: hidden; background: var(--photo-bg); border: 1px solid var(--rule); }
 .member-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 22%; filter: grayscale(18%); }
 .member-initials { display: grid; place-items: center; width: 100%; height: 100%; font-family: var(--serif); font-size: 1.7rem; color: var(--accent); background: var(--accent-soft); letter-spacing: .04em; }
 .member-id { min-width: 0; }
@@ -421,6 +422,7 @@ h1 .katex, h2 .katex, h3 .katex { font-size: 1em; }
 .post-meta { display: flex; flex-wrap: nowrap; gap: 1rem 2rem; align-items: center; margin-top: 1.2rem; position: relative; }
 .post-author { display: flex; align-items: center; gap: .8rem; }
 .post-author .avatar { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; object-position: center 25%; border: 1px solid var(--rule); flex: none; }
+img.avatar { background: var(--photo-bg); }
 .avatar-initials { display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); font-family: var(--serif); font-size: 1.2rem; }
 .post-author p { margin: 0; line-height: 1.35; }
 .author-name { font-family: var(--sans); font-weight: 600; font-size: 1.05rem; }
@@ -782,7 +784,7 @@ body.kind-home .site-footer { margin-top: 0; }
 .author-bio .block-title .icon { color: var(--accent); }
 .bio-card { display: flex; gap: 1rem; align-items: flex-start; padding: 1rem 0; border-top: 1px solid var(--rule); }
 .bio-card:first-of-type { border-top: 0; padding-top: .2rem; }
-.bio-photo { flex: none; width: 64px; height: 64px; border-radius: 50%; overflow: hidden; background: var(--paper-2); border: 1px solid var(--rule); }
+.bio-photo { flex: none; width: 64px; height: 64px; border-radius: 50%; overflow: hidden; background: var(--photo-bg); border: 1px solid var(--rule); }
 .bio-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 22%; }
 .bio-initials { display: grid; place-items: center; width: 100%; height: 100%; font-family: var(--serif); font-size: 1.3rem; color: var(--accent); background: var(--accent-soft); }
 .bio-main { min-width: 0; flex: 1; }
