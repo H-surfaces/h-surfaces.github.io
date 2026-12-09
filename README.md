@@ -356,7 +356,7 @@ solo aparecen al recompilar) y se puede lanzar a mano desde la pestaña *Actions
   el cambio en un *pull request*. Al fusionarlo en `main` la web se recompila sola (1-2 minutos). Si falla, la pestaña
   *Actions* muestra el error (suele ser un TOML mal escrito o una fórmula LaTeX inválida).
 * **Enlaces dentro del sitio**: en Markdown se pueden escribir como `[texto](/projects/mi-proyecto/)`; los *render hooks*
-  (`layouts/_markup/render-link.html` y `render-image.html`) les añaden el prefijo del `baseURL` cuando el sitio no está en la raíz (por ejemplo `/CMC-web/` si el repositorio no fuera el sitio de la organización).
+  (`layouts/_markup/render-link.html` y `render-image.html`) les añaden el prefijo del `baseURL` cuando el sitio no está en la raíz (por ejemplo `/web/` si el repositorio no fuera el sitio de la organización).
 * Si el repositorio tuviera otro nombre, o se usara un dominio propio, hay que ajustar el `baseURL` de `config/production/hugo.toml` (con otro nombre de repositorio la URL lleva su nombre al final).
 
 ## Tareas del proyecto (Backlog.md)

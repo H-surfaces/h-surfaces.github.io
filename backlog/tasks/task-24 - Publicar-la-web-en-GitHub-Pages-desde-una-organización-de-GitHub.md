@@ -4,7 +4,7 @@ title: Publicar la web en GitHub Pages desde una organización de GitHub
 status: To Do
 assignee: []
 created_date: '2026-12-09T12:32:03Z'
-updated_date: '2026-12-09T15:07:43Z'
+updated_date: '2026-12-09T20:15:14Z'
 labels:
   - config
 dependencies: []
@@ -28,8 +28,8 @@ Se quiere alojar la web en una organización de GitHub para que el resto de miem
 - [ ] #6 Se invita a los miembros y se les da permiso de escritura mediante un equipo; se protege main (pull request con una aprobación) y se exige verificación en dos pasos en la organización
 - [x] #7 Un push a main ejecuta el workflow en verde y la web se ve en la URL de Pages: enlaces, imágenes, modelos .obj, RSS (/blog/index.xml y /news/index.xml), canonical y sitemap con la URL real
 - [ ] #8 Se prueba el flujo completo con un pull request de otra cuenta
-- [ ] #9 Opcional: dominio propio en Settings > Pages (con registro DNS y Enforce HTTPS), quitando /CMC-web/ del baseURL
-- [ ] #10 Se comprueba que el contenido es apto para repositorio público (emails, borradores) o se decide mantenerlo privado y se elige otro alojamiento
+- [ ] #9 Se comprueba que el contenido es apto para repositorio público (emails, borradores) o se decide mantenerlo privado y se elige otro alojamiento
+- [ ] #10 Opcional: dominio propio en Settings > Pages (con registro DNS y Enforce HTTPS) y ajustar el baseURL de config/production/hugo.toml
 <!-- AC:END -->
 
 ## Implementation Notes

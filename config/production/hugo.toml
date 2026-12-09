@@ -1,7 +1,7 @@
 # Se aplica al compilar con `hugo` (entorno "production", también en el workflow de GitHub Pages).
 # `hugo server` usa el entorno "development" y se queda con el baseURL de la raíz de hugo.toml (http://localhost:1313/).
 # El repositorio debe llamarse exactamente `h-surfaces.github.io` (sitio de organización de GitHub Pages) para que la web salga en la raíz.
-# Si el repositorio tuviera otro nombre (p. ej. CMC-web), la URL sería https://h-surfaces.github.io/CMC-web/ y habría que añadir "CMC-web/".
+# Si el repositorio tuviera otro nombre (p. ej. `web`), la URL sería https://h-surfaces.github.io/web/ y habría que añadir "web/".
 baseURL = "https://h-surfaces.github.io/"
 
 # Files of static/ that are not published: the backup copies of photos (img/people/bak).

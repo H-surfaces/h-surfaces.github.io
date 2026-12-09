@@ -1,4 +1,4 @@
-project_name: "CMC web"
+project_name: "H-surfaces web"
 default_status: "To Do"
 statuses: ["To Do", "In Progress", "Done"]
 labels: []
