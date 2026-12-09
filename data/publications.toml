@@ -22,7 +22,7 @@
 	mrcode = ""
 	zbl = ""
   toAppear = ""
-  openaccess = ""
+  openAccess = ""
 
   projects = ["PID2025-174972NB-I00"]
 
@@ -52,7 +52,7 @@
 
 	[paper.arxiv]
 		id = "2612.11952"
-		cathegory = "math.DG"
+		category = "math.DG"
 # }}}
 # {{{ 2
 [[paper]]
@@ -65,7 +65,7 @@
 	mrcode = ""
 	zbl = ""
   toAppear = ""
-  openaccess = ""
+  openAccess = ""
 
   projects = ["PID2025-174972NB-I00"]
 
