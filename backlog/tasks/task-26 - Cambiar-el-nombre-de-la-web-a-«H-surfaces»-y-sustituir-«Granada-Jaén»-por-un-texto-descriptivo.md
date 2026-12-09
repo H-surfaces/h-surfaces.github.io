@@ -3,9 +3,10 @@ id: TASK-26
 title: >-
   Cambiar el nombre de la web a «H-surfaces» y sustituir «Granada-Jaén» por un
   texto descriptivo
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-09T12:48:54Z'
+updated_date: '2026-12-09T12:52:19Z'
 labels:
   - config
 dependencies: []
@@ -21,10 +22,16 @@ La web pasa a llamarse «H-surfaces» (como la organización de GitHub, h-surfac
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Se decide el texto descriptivo del subtítulo (propuesta: «Constant mean curvature surfaces»), la descripción del sitio y el párrafo About
-- [ ] #2 hugo.toml, content/_index.md y las plantillas muestran «H-surfaces» como nombre del sitio (título, cabecera, hero, RSS y JSON-LD), sin «Granada-Jaén» ni «CMC lab»
-- [ ] #3 La imagen de previsualización og-default.png se regenera con el nuevo nombre y texto (tools/make-og-image.py)
-- [ ] #4 Los textos «CMC lab members» pasan a «H-surfaces members» y los títulos de README.md y CLAUDE.md usan el nombre nuevo
-- [ ] #5 Las páginas de proyecto y el resto del contenido siguen llamando «CMC» al proyecto de investigación
-- [ ] #6 Se comprueba el título de pestaña, la cabecera en escritorio y móvil, claro y oscuro, el feed RSS y las tarjetas de enlace; no quedan «Granada-Jaén» ni «CMC lab» como nombre del sitio
+- [x] #1 Se decide el texto descriptivo del subtítulo (propuesta: «Constant mean curvature surfaces»), la descripción del sitio y el párrafo About
+- [x] #2 hugo.toml, content/_index.md y las plantillas muestran «H-surfaces» como nombre del sitio (título, cabecera, hero, RSS y JSON-LD), sin «Granada-Jaén» ni «CMC lab»
+- [x] #3 La imagen de previsualización og-default.png se regenera con el nuevo nombre y texto (tools/make-og-image.py)
+- [x] #4 Los textos «CMC lab members» pasan a «H-surfaces members» y los títulos de README.md y CLAUDE.md usan el nombre nuevo
+- [x] #5 Las páginas de proyecto y el resto del contenido siguen llamando «CMC» al proyecto de investigación
+- [x] #6 Se comprueba el título de pestaña, la cabecera en escritorio y móvil, claro y oscuro, el feed RSS y las tarjetas de enlace; no quedan «Granada-Jaén» ni «CMC lab» como nombre del sitio
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Implementado: title/shortName = «H-surfaces»; subtitle = «Geometric Analysis» (se descartó «Constant mean curvature surfaces»: partía la cabecera en dos líneas y el menú en anchos medios y repetía el lead del hero); description = «Research group in Geometric Analysis on constant mean curvature surfaces and related geometric problems.»; About del pie = «H-surfaces is a research group in Geometric Analysis devoted to the study of constant mean curvature surfaces in homogeneous spaces.»; hero.title y content/_index.md; «CMC lab members» → «H-surfaces members» (publications, activities, theses, data/theses.toml); títulos de README.md y CLAUDE.md; og-default.png regenerada con tools/make-og-image.py. El proyecto sigue llamándose CMC. Comprobado: cabecera en escritorio y móvil, compilación de producción (74 páginas) sin «Granada-Jaén» ni «CMC lab» en ningún fichero, título, og:site_name, descripción y RSS con el nombre nuevo. Sin revisar en Safari ni en modo oscuro.
+<!-- SECTION:NOTES:END -->

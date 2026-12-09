@@ -20,10 +20,10 @@ svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" view
 <rect width="1200" height="10" fill="{ACCENT}"/>
 {surface}
 <g font-family="Source Serif 4, Source Serif 4 48pt, Georgia, serif">
-<text x="72" y="300" font-size="84" font-weight="700" fill="{INK}">CMC</text>
-<text x="72" y="388" font-size="60" font-weight="600" fill="{INK}">Granada-Jaén</text>
-<rect x="72" y="425" width="96" height="5" fill="{ACCENT}"/>
-<text x="72" y="480" font-size="28" fill="{MUTED}">Geometric Analysis</text>
+<text x="72" y="320" font-size="96" font-weight="700" fill="{INK}">H-surfaces</text>
+<rect x="72" y="360" width="96" height="5" fill="{ACCENT}"/>
+<text x="72" y="420" font-size="30" fill="{MUTED}">Geometric Analysis</text>
+<text x="72" y="462" font-size="30" fill="{MUTED}">Constant mean curvature surfaces</text>
 </g>
 </svg>'''
 out = os.path.join(IMG, "og-default.png")

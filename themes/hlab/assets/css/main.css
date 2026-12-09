@@ -1,5 +1,5 @@
 /* ==========================================================================
-   CMC lab — tema Hugo
+   H-surfaces — tema Hugo
    Texto: Source Serif 4 · Títulos e interfaz: Source Sans 3
    ========================================================================== */
 :root {
@@ -107,7 +107,7 @@ p { margin: 0 0 1em; }
   background: var(--accent); color: #fff; font-family: var(--serif); font-style: italic; font-size: 1.6rem; line-height: 1;
 }
 @media (prefers-color-scheme: dark) { .brand-mark { color: #15161a; } }
-.brand-text { display: flex; flex-direction: column; line-height: 1.1; }
+.brand-text { display: flex; flex-direction: column-reverse; line-height: 1.1; }   /* the small subtitle above the name (the HTML keeps the name first) */
 .brand-name { font-family: var(--sans); font-weight: 700; font-size: 1.2rem; letter-spacing: .01em; }
 .brand-sub { font-family: var(--sans); font-size: .74rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
 .site-nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: .25rem; flex-wrap: wrap; }

@@ -1,4 +1,4 @@
-# Web del grupo «CMC lab Granada-Jaén» (Hugo)
+# Web del grupo «H-surfaces» (Hugo)
 
 Sitio estático generado con [Hugo](https://gohugo.io) (≥ 0.169) y un tema propio, `hlab`
 (`themes/hlab`). Estilo formal: Source Serif 4 para el texto y Source Sans 3 para los títulos.

@@ -1,4 +1,4 @@
 +++
 title = "PhD theses"
 +++
-PhD theses supervised by CMC lab members.
+PhD theses supervised by H-surfaces members.

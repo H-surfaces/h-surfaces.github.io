@@ -1,7 +1,7 @@
 baseURL      = "http://localhost:1313/"   # Only for `hugo server`; the production baseURL is in config/production/hugo.toml
 locale       = "en-GB"
 defaultContentLanguage = "en"
-title        = "CMC lab Granada-Jaén"
+title        = "H-surfaces"
 theme        = "hlab"
 enableRobotsTXT = true
 
@@ -73,9 +73,9 @@ enableRobotsTXT = true
 # Site parameters
 # ---------------------------------------------------------------------------
 [params]
-  shortName   = "CMC"
-  subtitle    = "Granada · Jaén"
-  description = "Research group in Geometric Analysis: constant mean curvature surfaces in homogeneous spaces."
+  shortName   = "H-surfaces"
+  subtitle    = "Geometric Analysis"
+  description = "Research group in Geometric Analysis on constant mean curvature surfaces and related geometric problems."
   # Show each member's position / contract type (position in data/members.toml) on the home page cards
   showMemberPosition = true
   # News newer than this many days are shown on the home page
@@ -94,7 +94,7 @@ enableRobotsTXT = true
   latestPublications = 5
 
   # "About" block in the footer
-  about = "*CMC Granada-Jaén* brings together researchers from the University of Granada and the University of Jaén working in Geometric Analysis, in particular in the theory of constant mean curvature surfaces in homogeneous spaces."
+  about = "Research group in Geometric Analysis on constant mean curvature surfaces and related geometric problems."
 
   # Blog: default license shown in "Share this article" (can be overridden per post)
   [params.blog]
@@ -109,8 +109,8 @@ enableRobotsTXT = true
 
   # Home page, section 1
   [params.hero]
-    title = "CMC Granada-Jaén"
-    lead  = "A research group in Geometric Analysis devoted to the study of constant mean curvature surfaces in three-dimensional homogeneous manifolds."
+    title = "H-surfaces"
+    lead  = "Research group in Geometric Analysis on constant mean curvature surfaces and related geometric problems."
     text  = "The group arises from the collaboration between the Department of Geometry and Topology of the University of Granada and the Department of Mathematics of the University of Jaén. Our research lines include conjugate Plateau and Jenkins-Serrin constructions in product spaces, surface theory in Killing submersions, minimal and constant mean curvature surfaces with finite total curvature, and invariant Weingarten surfaces. Beyond research, the group is firmly committed to the dissemination of mathematics."
     # Featured project (projectCode) linked from the home page
     project = "PID2025-174972NB-I00"

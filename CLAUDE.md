@@ -1,4 +1,4 @@
-# CMC lab Granada-Jaén: contexto del proyecto (para Claude Code)
+# H-surfaces: contexto del proyecto (para Claude Code)
 
 Este fichero resume lo decidido y aprendido en las sesiones de trabajo. Claude Code lo lee al abrir la carpeta, así que
 sirve de memoria si el proyecto cambia de ubicación. La documentación para personas está en `README.md`; aquí solo hay
