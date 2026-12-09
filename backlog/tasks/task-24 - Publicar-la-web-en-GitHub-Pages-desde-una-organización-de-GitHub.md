@@ -4,6 +4,7 @@ title: Publicar la web en GitHub Pages desde una organización de GitHub
 status: To Do
 assignee: []
 created_date: '2026-12-09T12:32:03Z'
+updated_date: '2026-12-09T15:07:43Z'
 labels:
   - config
 dependencies: []
@@ -19,14 +20,20 @@ Se quiere alojar la web en una organización de GitHub para que el resto de miem
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Se crea la organización h-surfaces en GitHub (tipo institución/grupo de investigación, plan Free; nombre visible «CMC lab» o similar)
+- [x] #1 Se crea la organización h-surfaces en GitHub (tipo institución/grupo de investigación, plan Free; nombre visible «CMC lab» o similar)
 - [x] #2 Se actualiza baseURL en config/production/hugo.toml, README.md, CLAUDE.md y la nota de TASK-2 con el nombre elegido (el workflow no cambia)
-- [ ] #3 Se hace commit de los cambios pendientes (workflow, render hooks, relURL, baseURL, README y CLAUDE.md)
-- [ ] #4 El repositorio se transfiere a la organización (Settings > Danger Zone > Transfer ownership), se renombra a h-surfaces.github.io (Settings > General > Repository name) y se actualiza el remoto local
-- [ ] #5 Settings > Pages > Source: GitHub Actions
+- [x] #3 Se hace commit de los cambios pendientes (workflow, render hooks, relURL, baseURL, README y CLAUDE.md)
+- [x] #4 El repositorio se transfiere a la organización (Settings > Danger Zone > Transfer ownership), se renombra a h-surfaces.github.io (Settings > General > Repository name) y se actualiza el remoto local
+- [x] #5 Settings > Pages > Source: GitHub Actions
 - [ ] #6 Se invita a los miembros y se les da permiso de escritura mediante un equipo; se protege main (pull request con una aprobación) y se exige verificación en dos pasos en la organización
-- [ ] #7 Un push a main ejecuta el workflow en verde y la web se ve en la URL de Pages: enlaces, imágenes, modelos .obj, RSS (/blog/index.xml y /news/index.xml), canonical y sitemap con la URL real
+- [x] #7 Un push a main ejecuta el workflow en verde y la web se ve en la URL de Pages: enlaces, imágenes, modelos .obj, RSS (/blog/index.xml y /news/index.xml), canonical y sitemap con la URL real
 - [ ] #8 Se prueba el flujo completo con un pull request de otra cuenta
 - [ ] #9 Opcional: dominio propio en Settings > Pages (con registro DNS y Enforce HTTPS), quitando /CMC-web/ del baseURL
 - [ ] #10 Se comprueba que el contenido es apto para repositorio público (emails, borradores) o se decide mantenerlo privado y se elige otro alojamiento
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+2026-12-09: organización H-surfaces creada; repositorio transferido y renombrado a H-surfaces/h-surfaces.github.io (hecho público); Pages con GitHub Actions (el primer run falló en configure-pages hasta activar Pages); segundo run en verde. Comprobado en https://h-surfaces.github.io/: CSS e imágenes 200, canonical y sitemap con la URL de la organización, RSS de noticias con 3 elementos, /blog/ y /gallery/ 404 como se espera (entradas en draft), menú sin Blog ni Gallery, enlaces internos 200. Pendiente: invitar miembros/equipo, proteger main, exigir 2FA, probar un PR de otra cuenta, dominio propio opcional y revisar que el contenido sea apto para repositorio público.
+<!-- SECTION:NOTES:END -->
