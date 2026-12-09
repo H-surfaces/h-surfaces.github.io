@@ -1,5 +1,5 @@
 {{- /* Markdown links. A destination that starts with "/" (e.g. [x](/projects/foo/)) is relative to the site root; relURL adds
-       the path of baseURL, so it also works when the site is served from a subpath (https://cmc-lab.github.io/CMC-web/). */ -}}
+       the path of baseURL, so it also works when the site is served from a subpath (p. ej. https://h-surfaces.github.io/CMC-web/ si el repositorio no fuera el sitio de la organización). */ -}}
 {{- $d := .Destination -}}
 {{- if and (hasPrefix $d "/") (not (hasPrefix $d "//")) }}{{ $d = (strings.TrimPrefix "/" $d) | relURL }}{{ end -}}
 <a href="{{ $d | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}>{{ .Text | safeHTML }}</a>

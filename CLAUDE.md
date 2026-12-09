@@ -144,7 +144,7 @@ Do not edit Backlog task, draft, document, decision, or milestone markdown files
 <!-- BACKLOG.MD GUIDELINES END -->
 
 ## Publicación (GitHub Pages)
-* Organización `cmc-lab`; web en `https://cmc-lab.github.io/CMC-web/` (`baseURL` de `config/production/hugo.toml`), compilada por `.github/workflows/hugo.yml`
+* Organización `h-surfaces`; repositorio `h-surfaces.github.io` y web en `https://h-surfaces.github.io/` (`baseURL` de `config/production/hugo.toml`), compilada por `.github/workflows/hugo.yml`
   en cada push a `main` y a diario (fechas futuras). Fijar `HUGO_VERSION` igual que `hugo version` local.
 * **Trampa:** `relURL` deja **sin tocar** las rutas que empiezan por `/` (no añade el subdirectorio del `baseURL`); hay que pasarle la
   ruta sin la barra inicial (`"projects/" | relURL`, `strings.TrimPrefix "/" $p | relURL`). Por eso los *render hooks* de enlaces e imágenes

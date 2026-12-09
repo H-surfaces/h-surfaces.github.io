@@ -29,5 +29,5 @@ baseURL vale https://example.org/ (provisional). Lo usan las URL absolutas de lo
 ## Implementation Notes
 
 <!-- SECTION:NOTES:BEGIN -->
-baseURL de producción = https://cmc-lab.github.io/CMC-web/ (config/production/hugo.toml; hugo.toml lleva http://localhost:1313/ para la vista previa). Comprobado en una compilación de producción: canonical, sitemap y enlaces con el prefijo /CMC-web/; el RSS usa el mismo baseURL. Pendiente de comprobar tras el primer despliegue real.
+baseURL de producción = https://h-surfaces.github.io/ (config/production/hugo.toml; hugo.toml lleva http://localhost:1313/ para la vista previa). Comprobado en una compilación de producción: canonical, sitemap y enlaces con el prefijo /CMC-web/; el RSS usa el mismo baseURL. Pendiente de comprobar tras el primer despliegue real.
 <!-- SECTION:NOTES:END -->
