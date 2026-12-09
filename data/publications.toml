@@ -11,6 +11,49 @@
 
 
 # Preprints {{{1
+# {{{ 2 Entire minimal graphs in $\\mathrm{Sol}_3$ via anti-de Sitter geometry
+[[paper]]
+	preprint = true
+	title = "Entire minimal graphs in $\\mathrm{Sol}_3$ via anti-de Sitter geometry"
+
+	abstract = "We construct a large family of entire minimal graphs in the homogeneous space $\\mathrm{Sol}_3$ by means of a conformal duality between minimal graphs in $\\mathrm{Sol}_3$ and spacelike maximal graphs in the Poincaré model of the anti-de Sitter space. The theory of Wan and Au provides, for each holomorphic quadratic differential on $\\mathbb{C}$ or on the unit disk (non-zero in the parabolic case), a family of entire minimal graphs in $\\mathrm{Sol}_3$ that generically depends on three parameters. These parameters account for the isometries of the anti-de Sitter space that are not inherited by $\\mathrm{Sol}_3$, and non-equivalent differentials give rise to non-congruent graphs. We also show that every minimal graph in $\\mathrm{Sol}_3$ carries an analytic harmonic map into the hyperbolic plane, given in terms of the graph and its dual, whose holomorphic quadratic differential coincides, up to a constant factor, with that of Daniel and Mira. Finally, we show that parabolic entire minimal graphs with non-zero polynomial quadratic differential are determined by their asymptotic boundary, and we provide several explicit examples, including some that do not arise from this construction."
+    
+  DOI = ""
+	mrcode = ""
+	zbl = ""
+  toAppear = ""
+  openaccess = ""
+
+  projects = ["PID2025-174972NB-I00"]
+
+  [[paper.author]]
+    name = "Andrea Del Prete"
+    mathscinet = "1599615"
+    url = "https://sites.google.com/view/andreadelprete/en"
+
+  [[paper.author]]
+    name = "José M. Manzano"
+    mathscinet = "944440"
+    url = "https://www4.ujaen.es/~jmprego/"
+
+  [[paper.author]]
+    name = "José S. Santiago"
+    mathscinet = "1656204"
+    url = ""
+
+	# [paper.journal]
+	# 	name = ""
+	# 	abbr = ""
+	# 	volume = ""
+    # number = ""
+	# 	year = ""
+	# 	pageStart = ""
+    # pageEnd = ""
+
+	[paper.arxiv]
+		id = "2612.11952"
+		cathegory = "math.DG"
+# }}}
 # {{{ 2
 [[paper]]
 	preprint = true
@@ -57,7 +100,7 @@
   toAppear = ""
   openAccess = ""
 
-  projects = ["PID2022-142559NB-I00"]
+  projects = ["PID2025-174972NB-I00"]
 
   [[paper.author]]
     name = "Ildefonso Castro"
@@ -95,7 +138,7 @@
   toAppear = ""
   openAccess = ""
 
-  projects = ["PID2022-142559NB-I00"]
+  projects = ["PID2025-174972NB-I00"]
 
   [[paper.author]]
     name = "Paula Carretero"
