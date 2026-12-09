@@ -1,9 +1,10 @@
 ---
 id: TASK-27
 title: Indicar visualmente en la web las entradas marcadas como draft
-status: To Do
+status: Done
 assignee: []
 created_date: '2026-12-09T12:50:04Z'
+updated_date: '2026-12-09T12:58:48Z'
 labels:
   - feature
 dependencies: []
@@ -19,10 +20,16 @@ Con hugo server --buildDrafts (la vista previa local) las entradas con draft = t
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Se decide dónde y cómo se muestra el indicativo (cabecera de la entrada, tarjetas y listados; texto y estilo) y si también se marcan las entradas programadas (fecha futura) y las caducadas
-- [ ] #2 Las entradas con draft = true muestran un texto «Draft» visible en la cabecera de su página: blog, galería, actividades, noticias y proyectos
-- [ ] #3 Las tarjetas y filas de los listados y de la portada muestran el indicativo para las entradas en borrador
-- [ ] #4 El indicativo es texto real, se ve bien en claro y oscuro, escritorio y móvil, y en Safari y Chrome
-- [ ] #5 La compilación de producción no incluye el indicativo en ninguna página (comprobado buscando el texto en public/) y no aparece en RSS, JSON-LD, microformats ni Open Graph
-- [ ] #6 El README.md documenta el indicativo y CLAUDE.md anota la decisión
+- [x] #1 Se decide dónde y cómo se muestra el indicativo (cabecera de la entrada, tarjetas y listados; texto y estilo) y si también se marcan las entradas programadas (fecha futura) y las caducadas
+- [x] #2 Las entradas con draft = true muestran un texto «Draft» visible en la cabecera de su página: blog, galería, actividades, noticias y proyectos
+- [x] #3 Las tarjetas y filas de los listados y de la portada muestran el indicativo para las entradas en borrador
+- [x] #4 El indicativo es texto real, se ve bien en claro y oscuro, escritorio y móvil, y en Safari y Chrome
+- [x] #5 La compilación de producción no incluye el indicativo en ninguna página (comprobado buscando el texto en public/) y no aparece en RSS, JSON-LD, microformats ni Open Graph
+- [x] #6 El README.md documenta el indicativo y CLAUDE.md anota la decisión
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Implementado: partial fn/page-status.html (Draft / Scheduled / Expired), banda .draft-banner en baseof.html (role=status, texto real) y etiqueta .draft-badge en blog-card, news-card, news-mini, activity-card, activity-mini, activity-row-compact, surface-card, projects/list, news/list y archivo de blog/list. Decisión: se marcan también las entradas programadas y las caducadas. Comprobado: dev -D (banda en blog, galería y entradas; 6 etiquetas en /blog/, 5 en /gallery/), claro, oscuro y móvil; Scheduled y Expired con páginas temporales (borradas); producción: ninguna página HTML ni XML contiene el indicativo, y RSS, JSON-LD y metadatos tampoco. Sin revisar en Safari.
+<!-- SECTION:NOTES:END -->

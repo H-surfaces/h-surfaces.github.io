@@ -5,6 +5,7 @@
   <a class="activity-image" href="{{ $p.RelPermalink }}" tabindex="-1" aria-hidden="true"><img src="{{ . | relURL }}" alt="" loading="lazy"></a>
   {{- end }}
   <div class="activity-body">
+    {{ partial "draft-badge.html" $p }}
     {{ partial "mf-core.html" $p }}
     {{ partial "mf-authors.html" $p }}
     <p class="kicker">{{ with $cat }}<span class="type p-category {{ partial "fn/type-color.html" . }}">{{ . }}</span>{{ end }}

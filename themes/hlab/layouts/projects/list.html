@@ -12,6 +12,7 @@
         <span class="period">{{ $start.Year }}–{{ $end.Year }}</span>
         {{ if $active }}<span class="badge">Ongoing</span>{{ else if gt $start.Unix now.Unix }}<span class="badge badge-soft">Upcoming</span>{{ end }}
       </div>
+      {{ partial "draft-badge.html" . }}
       <h2><a href="{{ .RelPermalink }}">{{ with .Params.acronym }}{{ if ne . $pg.Title }}<span class="acronym">{{ . }}</span> {{ end }}{{ end }}{{ .Title }}</a></h2>
       <div class="project-summary">{{ .Params.summary | default .Summary | partial "md.html" }}</div>
       {{ with .Params.financialSupport }}

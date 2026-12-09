@@ -8,6 +8,7 @@
     <li class="news-item h-entry{{ if .Params.image }} has-image{{ end }}">
       {{ with .Params.image }}<a class="news-image" href="{{ $p.RelPermalink }}" tabindex="-1" aria-hidden="true"><img src="{{ . | relURL }}" alt="" loading="lazy"></a>{{ end }}
       <div>
+        {{ partial "draft-badge.html" . }}
         {{ partial "mf-core.html" . }}
         {{ partial "mf-group-author.html" . }}
         <p class="kicker"><time class="dt-published" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time></p>

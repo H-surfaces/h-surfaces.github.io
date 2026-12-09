@@ -2,6 +2,7 @@
 {{- $start := partial "fn/activity-start.html" . -}}
 {{- $ev := .Params.event | default dict -}}
 <li class="news-mini h-event">
+  {{ partial "draft-badge.html" . }}
   {{ partial "mf-core.html" . }}
   <time class="kicker dt-start" datetime="{{ $start.Format "2006-01-02" }}">{{ $start | time.Format ":date_long" }}</time>
   <h3 class="news-mini-title"><a href="{{ .RelPermalink }}">{{ .Title | partial "md.html" }}</a></h3>

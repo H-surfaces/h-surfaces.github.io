@@ -157,3 +157,7 @@ Do not edit Backlog task, draft, document, decision, or milestone markdown files
 * `config/production/hugo.toml` monta `static/` sin `img/people/bak/**` (copias de seguridad de fotos); la opción antigua `excludeFiles` ya no
   existe, se usa `files = ["! patrón", "**"]`. Decisión del usuario: **no** se excluye `static/gallery/` (los dos `.obj` de ejemplo se publican aunque
   no estén enlazados), para no tener que acordarse de quitar la exclusión al publicar entradas reales de la galería.
+* Indicativo de borrador (TASK-27): `baseof.html` pone una banda `.draft-banner` bajo la cabecera y `draft-badge.html` una etiqueta en tarjetas y
+  filas (blog, noticias, actividades, galería, proyectos, archivo del blog, portada) cuando `fn/page-status.html` devuelve «Draft», «Scheduled»
+  (fecha futura, `-F`) o «Expired» (`expiryDate`, `-E`). Al añadir un listado o tarjeta nuevos de páginas hay que incluir `{{ partial "draft-badge.html" . }}`.
+  En producción esas páginas no existen, así que no hay aviso en `public/` (solo la regla CSS).

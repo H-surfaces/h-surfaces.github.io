@@ -9,6 +9,7 @@
   </a>
   {{- end }}
   <div class="activity-body">
+    {{ partial "draft-badge.html" $p }}
     {{ partial "mf-core.html" $p }}
     <p class="kicker"><span class="type {{ partial "fn/type-color.html" $type.key }}">{{ $type.label }}</span>
       <time class="dt-start" datetime="{{ $start.Format "2006-01-02" }}">{{ $start | time.Format ":date_long" }}</time></p>

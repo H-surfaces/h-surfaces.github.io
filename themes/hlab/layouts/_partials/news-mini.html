@@ -1,5 +1,6 @@
 {{- /* Compact news item for the home page. Input: a news page. */ -}}
 <li class="news-mini h-entry">
+  {{ partial "draft-badge.html" . }}
   {{ partial "mf-core.html" . }}
   {{ partial "mf-group-author.html" . }}
   <time class="kicker dt-published" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time>

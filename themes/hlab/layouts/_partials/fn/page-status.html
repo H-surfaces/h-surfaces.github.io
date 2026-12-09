@@ -1,0 +1,9 @@
+{{- /* Publication status of a page that is only built in preview: "Draft" (draft = true; hugo server -D),
+       "Scheduled" (future date/publishDate; -F) or "Expired" (expiryDate in the past; -E). "" for a normal page.
+       In a production build (hugo) these pages do not exist, so this never reaches the published site. */ -}}
+{{- $s := "" -}}
+{{- if .Draft }}{{ $s = "Draft" }}
+{{- else if .PublishDate.After now }}{{ $s = "Scheduled" }}
+{{- else if and (not .ExpiryDate.IsZero) (.ExpiryDate.Before now) }}{{ $s = "Expired" }}
+{{- end -}}
+{{- return $s -}}

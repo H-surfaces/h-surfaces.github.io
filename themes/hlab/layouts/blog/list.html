@@ -38,6 +38,7 @@
         <li class="archive-item {{ partial "fn/type-color.html" .Params.category }}" data-category="{{ .Params.category | default "" | urlize }}">
           <time class="archive-date" datetime="{{ .Date.Format "2006-01-02" }}"><span class="d">{{ .Date.Format "2" }}</span> <span class="m">{{ .Date | time.Format "Jan" }}</span></time>
           <a class="archive-title" href="{{ .RelPermalink }}">{{ .Title | partial "md.html" }}</a>
+          {{ partial "draft-badge.html" . }}
           {{ with .Params.category }}<span class="archive-type {{ partial "fn/type-color.html" . }}">{{ . }}</span>{{ end }}
         </li>
         {{ end }}

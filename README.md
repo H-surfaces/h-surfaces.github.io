@@ -129,7 +129,10 @@ la bio no se muestra en las páginas de proyecto. Cada proyecto lista automátic
 > **Entradas de ejemplo en borrador (TASK-25).** Todas las entradas actuales del blog y de la galería, y los índices `/blog/` y
 > `/gallery/`, llevan `draft = true`: la web publicada no las compila y los menús de la cabecera y del pie omiten Blog y Gallery
 > mientras no tengan URL. Para verlas en local, `hugo server -D` (`--buildDrafts`; ya lo lleva `.claude/launch.json`). Cuando haya
-> entradas reales, quita `draft = true` de ellas y del `_index.md` de la sección. Los modelos 3D de ejemplo de `static/gallery/`
+> entradas reales, quita `draft = true` de ellas y del `_index.md` de la sección. En la vista previa, las páginas no publicadas llevan una
+> banda **«Draft — this page is not published on the site»** bajo la cabecera y una etiqueta «Draft» en sus tarjetas y filas de los listados
+> (el mismo mecanismo muestra «Scheduled» para fecha futura, con `-F`, y «Expired» para `expiryDate` pasada, con `-E`). Como Hugo no genera
+> esas páginas en producción, el aviso nunca llega a la web publicada (partials `fn/page-status.html` y `draft-badge.html`). Los modelos 3D de ejemplo de `static/gallery/`
 > sí se copian a la web publicada (no están enlazados desde ninguna página).
 
 `content/blog/*.md`. Campos: `title`, `subtitle`, `date`, `category` (filtro y color), `summary`, `image`,

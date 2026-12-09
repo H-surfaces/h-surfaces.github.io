@@ -6,6 +6,9 @@
 <body class="kind-{{ .Kind }} section-{{ .Section | default "home" }}">
   <a class="skip-link" href="#main">Skip to content</a>
   {{ partial "header.html" . }}
+  {{- with partial "fn/page-status.html" . }}
+  <div class="draft-banner" role="status"><div class="wrap"><strong>{{ . }}</strong> — this page is not published on the site{{ if eq . "Scheduled" }} yet (future date){{ else if eq . "Expired" }} any more (expired){{ end }}. It only appears in the local preview.</div></div>
+  {{- end }}
   <main id="main">
     {{ block "main" . }}{{ end }}
   </main>

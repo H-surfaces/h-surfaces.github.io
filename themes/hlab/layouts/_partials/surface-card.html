@@ -7,6 +7,7 @@
     {{- if $img }}<img src="{{ $img }}" alt="" loading="lazy">{{ else }}<span class="surface-ph">{{ partial "icon.html" "cube" }}</span>{{ end -}}
   </a>
   <div class="surface-card-body">
+    {{ partial "draft-badge.html" $p }}
     <p class="kicker">{{ with $cat }}<span class="type {{ partial "fn/type-color.html" . }}">{{ . }}</span>{{ end }}<time datetime="{{ $p.Date.Format "2006-01-02" }}">{{ $p.Date | time.Format ":date_medium" }}</time></p>
     <h3 class="activity-title"><a href="{{ $p.RelPermalink }}">{{ $p.Title | partial "md.html" }}</a></h3>
     {{ with $p.Params.subtitle }}<p class="post-subtitle">{{ . | partial "md.html" }}</p>{{ end }}

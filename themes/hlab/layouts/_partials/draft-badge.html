@@ -1,0 +1,2 @@
+{{- /* Small label "Draft" / "Scheduled" / "Expired" for cards and rows of unpublished pages (preview only). Input: a page. */ -}}
+{{- with partial "fn/page-status.html" . }}<span class="draft-badge" title="Not published on the site">{{ . }}</span>{{ end -}}
