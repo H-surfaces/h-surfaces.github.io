@@ -49,6 +49,7 @@ la conversación con la persona usuaria, en español. Estilo formal: Source Seri
   debajo de la tarjeta con `<details>` nativo (el `<summary>` va en posición absoluta en la esquina). Solo si hay `abstract`; en publicaciones,
   portada, proyectos y actas, no en las *References* de blog/galería. Ojo: ahora todos los abstracts se renderizan con KaTeX en servidor, así
   que una fórmula inválida en `publications.toml` rompe la compilación (p. ej. `\widetilde\mathrm{SL}` → `\widetilde{\mathrm{SL}}`).
+* **Tesis** (`data/theses.toml`, TASK-31): `projects` = proyectos dentro de los cuales se desarrolló la tesis («Developed within project…»; **no** dice que lo financiaran); la financiación real va en el campo opcional `funding` (texto, «Funding»), que hoy no se rellena en ninguna tesis hasta confirmarlo con cada persona.
 * **Miembros** (`data/members.toml`): recoge a todas las personas, incluidos antiguos participantes de proyectos; `current = true` (miembro
   actual de CMC, nombre elegido por la persona usuaria; alternativa `active`) hace que salga en la portada y `false` no; aviso si falta. `position` (posición/contrato en inglés; vacío = no se muestra; Benoît Daniel pendiente) se
   ve en las tarjetas de la portada entre nombre e institución, con `params.showMemberPosition` (true) para ocultarla. Las tarjetas de
@@ -117,7 +118,7 @@ la conversación con la persona usuaria, en español. Estilo formal: Source Seri
 * Modo oscuro soportado (variables CSS). El texto de los botones `.button-ghost` en oscuro se corrigió.
 
 ## Datos de ejemplo / inventados (sustituir)
-Tesis en `data/theses.toml`; autores y emails de ejemplo en las entradas de galería; el segundo autor del post
+Autores y emails de ejemplo en las entradas de galería; el segundo autor del post
 `prescribed-curvature-rotational-surfaces` (Daniel López-López) y las bios de muestra. Faltan los datos de año/volumen de una publicación aceptada en
 *American Journal of Mathematics* (aparece como "To appear in").
 

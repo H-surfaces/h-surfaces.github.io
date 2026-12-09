@@ -125,7 +125,9 @@ de compilación, el workflow diario (04:15) lo actualiza cuando un proyecto empi
 
 ## Tesis
 
-`data/theses.toml` (los datos actuales son de ejemplo). Los campos están descritos en la cabecera del fichero.
+`data/theses.toml` (tesis reales, TASK-1.1). Los campos están descritos en la cabecera del fichero. `projects` indica los proyectos **dentro de los cuales**
+se desarrolló la tesis (se muestra como «Developed within project…», con enlace) y no afirma que el proyecto la financiara; la financiación real
+(contrato predoctoral, beca…) va en el campo opcional `funding` (texto, Markdown en línea), que se muestra como «Funding» solo si se rellena (TASK-31).
 
 ## Noticias
 

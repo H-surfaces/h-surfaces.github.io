@@ -3,9 +3,10 @@ id: TASK-31
 title: >-
   En la sección de tesis, eliminar o precisar mejor la información de
   financiación
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-09T21:08:39Z'
+updated_date: '2026-12-09T21:12:27Z'
 labels:
   - contenido
   - tesis
@@ -23,8 +24,14 @@ Cada tesis de la sección Theses (data/theses.toml, themes/hlab/layouts/_partial
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Se decide si se elimina la información de financiación de las tesis, se reformula como vínculo con el proyecto o se añade un campo propio de financiación
-- [ ] #2 La plantilla y data/theses.toml reflejan la decisión, sin afirmar una financiación que no se conoce con certeza
+- [x] #1 Se decide si se elimina la información de financiación de las tesis, se reformula como vínculo con el proyecto o se añade un campo propio de financiación
+- [x] #2 La plantilla y data/theses.toml reflejan la decisión, sin afirmar una financiación que no se conoce con certeza
 - [ ] #3 Los datos de cada una de las 4 tesis se revisan con la persona usuaria
-- [ ] #4 La cabecera de data/theses.toml y la sección Tesis del README (incluida la frase sobre datos de ejemplo) se actualizan
+- [x] #4 La cabecera de data/theses.toml y la sección Tesis del README (incluida la frase sobre datos de ejemplo) se actualizan
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+2026-12-09: decisión del usuario: quitar «Funded by» pero mantener `projects` para indicar que la tesis se desarrolló dentro de uno o varios proyectos, y añadir un campo `funding`. Implementado: thesis-item.html muestra «Developed within project(s): <código>» (enlace) y, si existe, «Funding: …» (Markdown en línea); CSS .thesis-funding; cabecera de data/theses.toml y sección Tesis del README actualizadas (ya no dicen que los datos sean de ejemplo). Verificado: compila sin avisos y el campo funding se renderiza (probado con un valor temporal, revertido). Pendiente #3: confirmar con el usuario el campo funding de cada una de las 4 tesis (hoy ninguna lo lleva).
+<!-- SECTION:NOTES:END -->

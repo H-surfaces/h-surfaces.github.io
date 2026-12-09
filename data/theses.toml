@@ -13,7 +13,10 @@
 #   grade        Grade, e.g. "Sobresaliente cum laude" (optional)
 #   mentions     Extra mentions, e.g. ["International Doctorate"] (optional)
 #   url          Link to the institutional repository (optional)
-#   projects     Project codes that funded the thesis (optional)
+#   projects     Codes of the projects within which the thesis was developed (optional); shown as "Developed within project(s)".
+#                It does NOT say that the project paid for the thesis.
+#   funding      What actually funded the thesis (optional, inline Markdown): entity and reference of the contract or grant,
+#                e.g. "FPI predoctoral contract (reference ...)"; shown as "Funding". Leave it out when it is not known.
 #   abstract     Short abstract (optional, markdown allowed)
 
 [[thesis]]

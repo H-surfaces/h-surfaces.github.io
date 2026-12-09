@@ -401,7 +401,7 @@ h1 .katex, h2 .katex, h3 .katex { font-size: 1em; }
 .thesis .kicker .badge { letter-spacing: .08em; }
 .thesis-meta { margin-bottom: .25rem !important; }
 .thesis-mention { font-style: italic; color: var(--accent) !important; margin: 0 0 .2rem !important; }
-.thesis-program, .thesis-projects { font-family: var(--sans); font-size: .9rem; color: var(--muted); margin: 0 0 .2rem; }
+.thesis-program, .thesis-projects, .thesis-funding { font-family: var(--sans); font-size: .9rem; color: var(--muted); margin: 0 0 .2rem; }
 .thesis-abstract { margin-top: .5rem; }
 .thesis-abstract summary { font-family: var(--sans); font-weight: 600; font-size: .9rem; color: var(--accent); cursor: pointer; }
 .thesis-abstract div { margin-top: .5rem; color: var(--ink-2); font-size: .98rem; }
