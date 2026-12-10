@@ -18,7 +18,7 @@
   institution = "University of Jaén"
   url         = "https://www4.ujaen.es/~jmprego/"
   photo       = "img/people/jmmanzano.png"
-  bio         = ""
+  bio         = "Associate Professor at the University of Jaén. He works on surface theory in homogeneous 3-manifolds, with emphasis on constant mean curvature and minimal surfaces. PhD from the University of Granada (2012). Member of [IMAG](https://imag.ugr.es)."
   mrauthid    = "944440"
   zbmathid    = "manzano.jose-maria"
   orcid       = "0000-0003-3913-5984"
@@ -34,7 +34,7 @@
   institution = "University of Granada"
   url         = "https://www.ugr.es/~ftorralbo/"
   photo       = "img/people/ftorralbo.png"
-  bio         = ""
+  bio         = "Associate Professor at the University of Granada, with a PhD in Mathematics. His research deals with minimal and constant mean curvature surfaces, mainly in three- and four-dimensional manifolds. Member of [IMAG](https://imag.ugr.es)."
   mrauthid    = "874912"
   zbmathid    = "torralbo.francisco"
   orcid       = "0000-0001-7799-7919"
@@ -50,7 +50,7 @@
   institution = "University of Jaén"
   url         = "http://www4.ujaen.es/~icastro/"
   photo       = "img/people/icastro.png"
-  bio         = ""
+  bio         = "Full Professor at the University of Jaén. His research covers differential geometry and geometric analysis: Lagrangian submanifolds, mean curvature flow, Weingarten surfaces and constant mean curvature surfaces. Member of [IMAG](https://imag.ugr.es)."
   mrauthid    = "343059"
   zbmathid    = "castro.ildefonso"
   orcid       = "0000-0003-3853-4967"
@@ -63,7 +63,7 @@
   current     = true
   institution = "Universidad Politécnica de Madrid"
   photo       = "img/people/Jesus-Castro-Infantes.png"
-  bio         = ""
+  bio         = "Permanent Lecturer at the Universidad Politécnica de Madrid. PhD from the University of Granada (2022) on minimal and constant mean curvature surfaces in homogeneous spaces."
   orcid       = "0000-0003-1893-4453"
 
 [[member]]
@@ -74,7 +74,7 @@
   institution = "University of L’Aquila"
   url         = "http://people.disim.univaq.it/~nelli/Barbara_Nelli/Barbara_Nelli.html"
   photo       = "img/people/barbaraNelli.png"
-  bio         = ""
+  bio         = "Full Professor of Geometry at the University of L’Aquila. Her research is in differential geometry, in particular problems related to the theory of submanifolds with curvature constraints."
   gscholar    = "XoaYqfwAAAAJ"
   orcid       = "0000-0002-0879-8390"
 
@@ -86,7 +86,7 @@
   institution = "University of Jaén"
   url         = "https://www.ujaen.es/departamentos/matema/contactos/santiago-villanueva-jose-santiago"
   photo       = "img/people/jsantiago.png"
-  bio         = ""
+  bio         = "PhD in Mathematics from the University of Jaén (2026), with a thesis on surface theory in semi-Riemannian homogeneous spaces."
 
 [[member]]
   name        = "Andrea Del Prete"
@@ -96,7 +96,7 @@
   institution = "University of Granada"
   url         = "https://sites.google.com/view/andreadelprete/en"
   photo       = "img/people/adelprete.png"
-  bio         = ""
+  bio         = "Juan de la Cierva postdoctoral researcher at the University of Granada. PhD (2024, joint programme L’Aquila–Jaén) on minimal graphs in Killing submersions; he studies minimal and constant mean curvature surfaces in homogeneous 3-manifolds."
   orcid       = "0009-0007-2490-5380"
 
 [[member]]
@@ -107,7 +107,7 @@
   institution = "University of Lorraine"
   url         = "https://iecl.univ-lorraine.fr/membre-iecl/daniel-benoit/"
   photo       = ""
-  bio         = ""
+  bio         = "Professor at the Université de Lorraine (Institut Élie Cartan de Lorraine). He works on constant mean curvature surfaces in homogeneous manifolds."
 
 [[member]]
   name        = "Paula Carretero Hermoso"
@@ -116,7 +116,7 @@
   current     = true
   institution = "University of Jaén"
   photo       = ""
-  bio         = ""
+  bio         = "PhD student at the University of Jaén, working on invariant surfaces in Euclidean and Lorentz–Minkowski spaces."
 
 [[member]]
   name        = "Magdalena Rodríguez"

@@ -52,7 +52,7 @@ la conversación con la persona usuaria, en español. Estilo formal: Source Seri
 * **Tesis** (`data/theses.toml`, TASK-31): `projects` = proyectos dentro de los cuales se desarrolló la tesis («Developed within project…»; **no** dice que lo financiaran); la financiación real va en el campo opcional `funding` (texto, «Funding»), que hoy no se rellena en ninguna tesis hasta confirmarlo con cada persona.
 * **Miembros** (`data/members.toml`): recoge a todas las personas, incluidos antiguos participantes de proyectos; `current = true` (miembro
   actual de CMC, nombre elegido por la persona usuaria; alternativa `active`) hace que salga en la portada y `false` no; aviso si falta. `position` (posición/contrato en inglés; vacío = no se muestra; Benoît Daniel pendiente) se
-  ve en las tarjetas de la portada entre nombre e institución, con `params.showMemberPosition` (true) para ocultarla. Las tarjetas de
+  ve en las tarjetas de la portada entre nombre e institución, con `params.showMemberPosition` (true) para ocultarla. La `bio` de las tarjetas de la portada queda tras un botón «+» arriba a la derecha (`<details class="member-more">`, sin JS; TASK-1.4). Decisiones del usuario: Benoît Daniel y Paula Carretero sin foto (iniciales, a propósito); bio vacía a propósito para Magdalena Rodríguez, Barbara Nelli y Joeri Van der Veken. Las tarjetas de
   las páginas de proyecto también la muestran, pero con la posición escrita en cada `[[member]]` del proyecto (PID2025 la tiene
   completa, copiada de `members.toml`; PID2019 y PID2022 la tienen vacía y PENDIENTE). `member-card.html` la pide con `showPosition`
   (lo pasan `home.html` y `projects/single.html` según `fn/show-member-position.html`).

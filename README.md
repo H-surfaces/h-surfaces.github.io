@@ -245,7 +245,7 @@ los que tienen `current = true`** (miembros actuales; `false` para los demás, y
 `role` (papel en el grupo), `position` (posición o tipo de contrato, en inglés: se
 muestra entre el nombre y la institución en las tarjetas de la portada y en las de las páginas de proyecto (en estas, la posición
 es la que figura en cada `[[member]]` del proyecto, no la de `members.toml`), y se oculta en todas con
-`params.showMemberPosition = false`; vacío = no se muestra), `institution`, `photo`, `bio` (Markdown), `url`, `email`,
+`params.showMemberPosition = false`; vacío = no se muestra), `institution`, `photo`, `bio` (Markdown; en la portada se despliega con el botón «+» de la tarjeta y también sale en «About the authors» del blog), `url`, `email`,
 `orcid`, `mrauthid` (MathSciNet), `zbmathid`, `arxiv`, `gscholar`, `researchgate`, `linkedin`, `twitter`,
 `mastodon` (`"@usuario@instancia"`, el enlace lleva `rel="me"`) y `bluesky` (`"usuario.bsky.social"`).
 Sin foto se muestra un avatar con las iniciales.

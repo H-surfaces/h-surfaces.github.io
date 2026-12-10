@@ -19,7 +19,11 @@
     </div>
   </div>
   <div class="member-body">
-    {{ with $m.bio }}<div class="member-bio p-note">{{ . | partial "md.html" }}</div>{{ end }}
+    {{- /* bio: hidden behind a "+" button at the top right of the card (native <details>, no JavaScript) */ -}}
+    {{ with $m.bio }}<details class="member-more">
+      <summary title="Biography" aria-label="Biography of {{ $m.name }}"><span aria-hidden="true">+</span></summary>
+      <div class="member-bio p-note">{{ . | partial "md.html" }}</div>
+    </details>{{ end }}
     {{- $links := partial "fn/member-links.html" (dict "m" $m) -}}
     {{- with $links }}
     <ul class="member-links" aria-label="Links of {{ $m.name }}">
