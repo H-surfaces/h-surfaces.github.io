@@ -1,11 +1,13 @@
 {{- /* Link buttons of a person (member entry or author): dict "m" (fields: url, email, orcid, arxiv, gscholar, mrauthid,
-       zbmathid, researchgate, linkedin, twitter, mastodon, bluesky) and optional "email" (false = do not include the e-mail).
+       zbmathid, researchgate, linkedin, github, twitter, mastodon, bluesky) and optional "email" (false = do not include the e-mail) and "website" (false = no globe button for the personal website:
+       the member cards link it from the name).
        Returns a slice of {i (icon) | txt (text badge), u (url), t (title), rel (optional)}. */ -}}
 {{- $m := .m -}}
 {{- $withEmail := ne .email false -}}
+{{- $withWebsite := ne .website false -}}
     {{- /* i = icon (see assets/css/icons.css); txt = text badge for sites without an icon */ -}}
     {{- $links := slice -}}
-    {{- with $m.url }}{{ $links = $links | append (dict "i" "globe" "u" . "t" "Personal website") }}{{ end -}}
+    {{- if $withWebsite }}{{ with $m.url }}{{ $links = $links | append (dict "i" "globe" "u" . "t" "Personal website") }}{{ end }}{{ end -}}
     {{- if $withEmail }}{{ with $m.email }}{{ $links = $links | append (dict "i" "envelope" "u" (printf "mailto:%s" .) "t" "Email") }}{{ end }}{{ end -}}
     {{- with $m.orcid }}{{ $links = $links | append (dict "i" "orcid" "u" (printf "https://orcid.org/%s" .) "t" "ORCID") }}{{ end -}}
     {{- with $m.arxiv }}{{ $links = $links | append (dict "i" "arxiv" "u" (printf "https://arxiv.org/a/%s" .) "t" "arXiv") }}{{ end -}}
@@ -17,5 +19,6 @@
     {{- with $m.bluesky }}{{ $links = $links | append (dict "i" "bluesky" "u" (printf "https://bsky.app/profile/%s" (strings.TrimPrefix "@" .)) "t" "Bluesky") }}{{ end -}}
     {{- with $m.researchgate }}{{ $links = $links | append (dict "txt" "RG" "u" (printf "https://www.researchgate.net/profile/%s" .) "t" "ResearchGate") }}{{ end -}}
     {{- with $m.linkedin }}{{ $links = $links | append (dict "txt" "in" "u" (printf "https://www.linkedin.com/in/%s" .) "t" "LinkedIn") }}{{ end -}}
+    {{- with $m.github }}{{ $links = $links | append (dict "i" "github" "u" (printf "https://github.com/%s" .) "t" "GitHub") }}{{ end -}}
     {{- with $m.twitter }}{{ $links = $links | append (dict "i" "x-twitter" "u" (printf "https://x.com/%s" .) "t" "X / Twitter") }}{{ end -}}
 {{- return $links -}}

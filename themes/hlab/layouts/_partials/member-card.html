@@ -12,7 +12,7 @@
       {{- end }}
     </div>
     <div class="member-id">
-      <h3 class="member-name p-name">{{ with $m.url }}<a class="u-url" href="{{ . }}" rel="noopener">{{ $m.name }}</a>{{ else }}{{ $m.name }}{{ end }}</h3>
+      <h3 class="member-name p-name">{{ with $m.url }}<a class="u-url" href="{{ . }}" rel="noopener">{{ $w := split $m.name " " }}{{ if gt (len $w) 1 }}{{ delimit (first (sub (len $w) 1) $w) " " }} {{ end }}<span class="nw">{{ index $w (sub (len $w) 1) }}<span class="icon icon-arrow-up-right-from-square ext-mark" aria-hidden="true"></span></span></a>{{ else }}{{ $m.name }}{{ end }}</h3>
       {{- /* position: only when the card asks for it (showPosition: home and project pages, params.showMemberPosition) */ -}}
       {{ if $m.showPosition }}{{ with $m.position }}<p class="member-position p-job-title">{{ . }}</p>{{ end }}{{ end }}
       {{ with $m.institution }}<p class="member-inst p-org">{{ . }}</p>{{ end }}
@@ -24,7 +24,7 @@
       <summary title="Biography" aria-label="Biography of {{ $m.name }}"><span aria-hidden="true">+</span></summary>
       <div class="member-bio p-note">{{ . | partial "md.html" }}</div>
     </details>{{ end }}
-    {{- $links := partial "fn/member-links.html" (dict "m" $m) -}}
+    {{- $links := partial "fn/member-links.html" (dict "m" $m "website" false) -}}
     {{- with $links }}
     <ul class="member-links" aria-label="Links of {{ $m.name }}">
       {{- range . }}<li><a class="icon-btn {{ if strings.HasPrefix .u "mailto:" }}u-email{{ else }}u-url{{ end }}" href="{{ .u }}" rel="{{ .rel | default "noopener" }}" title="{{ .t }}" aria-label="{{ .t }}">{{ if .i }}{{ partial "icon.html" .i }}{{ else }}<span class="icon-text" aria-hidden="true">{{ .txt }}</span>{{ end }}</a></li>{{ end }}

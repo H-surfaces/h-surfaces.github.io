@@ -7,7 +7,7 @@
 #   only shown on project pages; REQUIRED, Hugo warns if it is missing),
 #   institution, photo (path inside static/), bio (short text, markdown allowed),
 #   url (personal website), email, orcid, mrauthid (MathSciNet), zbmathid, arxiv, gscholar,
-#   researchgate, linkedin, twitter, mastodon ("@user@instance"), bluesky (handle, e.g. "name.bsky.social")
+#   researchgate, linkedin, github (user name), twitter, mastodon ("@user@instance"), bluesky (handle, e.g. "name.bsky.social")
 # If "photo" is empty, an avatar with the initials is shown.
 
 [[member]]
@@ -19,11 +19,12 @@
   url         = "https://www4.ujaen.es/~jmprego/"
   photo       = "img/people/jmmanzano.png"
   bio         = "Associate Professor at the University of Jaén. He works on surface theory in homogeneous 3-manifolds, with emphasis on constant mean curvature and minimal surfaces. PhD from the University of Granada (2012). Member of [IMAG](https://imag.ugr.es)."
-  mrauthid    = "944440"
-  zbmathid    = "manzano.jose-maria"
+  # mrauthid    = "944440"
+  # zbmathid    = "manzano.jose-maria"
   orcid       = "0000-0003-3913-5984"
   arxiv       = "manzano_j_1"
   gscholar    = "mEmQ6IQAAAAJ"
+  github      = "mathzano"
   twitter     = "mathzano"
 
 [[member]]
@@ -35,11 +36,12 @@
   url         = "https://www.ugr.es/~ftorralbo/"
   photo       = "img/people/ftorralbo.png"
   bio         = "Associate Professor at the University of Granada, with a PhD in Mathematics. His research deals with minimal and constant mean curvature surfaces, mainly in three- and four-dimensional manifolds. Member of [IMAG](https://imag.ugr.es)."
-  mrauthid    = "874912"
-  zbmathid    = "torralbo.francisco"
+  # mrauthid    = "874912"
+  # zbmathid    = "torralbo.francisco"
   orcid       = "0000-0001-7799-7919"
   arxiv       = "torralbo_f_1"
   gscholar    = "R1oJj1YAAAAJ"
+  github      = "torralbofco"
   mastodon    = "@torralbofco@mathstodon.xyz"
 
 [[member]]

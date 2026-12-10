@@ -8,7 +8,7 @@
 {{- range hugo.Data.members.member }}{{ if eq .name $p.name }}{{ $person = . }}{{ end }}{{ end -}}
 {{- if not $person }}{{ warnf "project member %q not found in data/members.toml (photo and links are taken from there)" $p.name }}{{ end -}}
 {{- $out := dict "name" $p.name "role" ($p.role | default "") "position" ($p.position | default "") "institution" ($p.institution | default "") -}}
-{{- range $k := slice "photo" "url" "email" "orcid" "mrauthid" "zbmathid" "arxiv" "gscholar" "researchgate" "linkedin" "twitter" "mastodon" "bluesky" -}}
+{{- range $k := slice "photo" "url" "email" "orcid" "mrauthid" "zbmathid" "arxiv" "gscholar" "researchgate" "linkedin" "github" "twitter" "mastodon" "bluesky" -}}
   {{- with index $person $k }}{{ $out = merge $out (dict $k .) }}{{ end -}}
 {{- end -}}
 {{- return $out -}}
