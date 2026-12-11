@@ -179,6 +179,20 @@ lectura se calcula siempre automáticamente.
 * Portada del blog: bloque «Latest posts» (`params.blog.latestCount`) y archivo por años con filtro por
   categoría.
 
+### Visor 3D dentro de una entrada
+
+El shortcode `{{< obj >}}` de la galería (ver *Galería de superficies*) también sirve en el cuerpo de una entrada de blog, y en
+cualquier otra página. Convierte la entrada en un *page bundle* (`content/blog/mi-entrada/index.md`), copia el `.obj` en la misma
+carpeta y escribe en el texto `{{< obj file="superficie.obj" caption="Pie de figura con $H=0$." >}}`. `file` también admite una ruta de
+`static/` (`/gallery/x.obj`) o una URL; sin `file` usa los `[[file]]` del frontmatter, como en la galería. Opciones: `caption`, `ratio`,
+`color`, `colorback`, `autoload`. Cada visor carga el modelo al hacer clic, con el mismo panel «Options» (cortes, color por curvatura,
+apariencia, PNG). **Pieza con simetrías:** declara en el frontmatter de la entrada el `[[file]]` con `role = "piece"` y el `[symmetry]` (mismo formato que en la
+galería) y usa `{{< obj file="pieza.obj" >}}` (o `{{< obj >}}`): el visor genera el grupo y ofrece «Symmetries». Solo cabe un grupo de simetrías
+por entrada (el del `[symmetry]`, aplicado al fichero con `role = "piece"`); un fichero no declarado en `[[file]]` se muestra tal cual, y
+`curvature = false` afecta a todos los visores de la entrada. Ejemplo (catenoide completo, cargado desde `static/gallery/catenoid.obj` con `file="/gallery/catenoid.obj"`, y cuña con el grupo $D_3$ en la
+carpeta de la entrada): `content/blog/prescribed-curvature-rotational-surfaces/` (entrada de prueba en `draft`). Los modelos pesados
+(varios MB) conviene dejarlos en `static/` o en un repositorio externo y enlazarlos por URL.
+
 ### RSS
 
 Dos feeds, uno por sección: `/blog/index.xml` y `/news/index.xml` (plantillas `layouts/blog/rss.xml` y

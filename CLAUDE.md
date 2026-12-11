@@ -168,3 +168,7 @@ Do not edit Backlog task, draft, document, decision, or milestone markdown files
   filas (blog, noticias, actividades, galería, proyectos, archivo del blog, portada) cuando `fn/page-status.html` devuelve «Draft», «Scheduled»
   (fecha futura, `-F`) o «Expired» (`expiryDate`, `-E`). Al añadir un listado o tarjeta nuevos de páginas hay que incluir `{{ partial "draft-badge.html" . }}`.
   En producción esas páginas no existen, así que no hay aviso en `public/` (solo la regla CSS).
+* Visor 3D en entradas de blog: `{{< obj file="x.obj" >}}` funciona en cualquier página (la entrada debe ser un *page bundle* con el `.obj` al lado, o usar
+  una ruta de `static/` o una URL). La entrada de prueba `content/blog/prescribed-curvature-rotational-surfaces/` lo usa con el catenoide (en `static/gallery/catenoid.obj`, ruta `/gallery/catenoid.obj`) y con una cuña (`wedge.obj`, en el bundle) con simetrías;
+  las simetrías se declaran con `[[file]]` `role = "piece"` + `[symmetry]` en el frontmatter de la entrada (un solo grupo por entrada).
+
