@@ -116,7 +116,7 @@
   position    = ""
   current     = true
   institution = "University of Jaén"
-  photo       = ""
+  photo       = "img/people/paula-carretero.png"
   bio         = "PhD student at the University of Jaén, working on invariant surfaces in Euclidean and Lorentz–Minkowski spaces."
 
 [[member]]
