@@ -1,8 +1,8 @@
 +++
 # Entry info
-title      = "k-unduloides de curvatura media constante"
+title      = "k-onduloides de curvatura media constante"
 summary     = "Es bien sabido que las superficies de revolución con curvara media constante (no nula) forman una familia de superficies conocidas como superficies de Delaunay. Dentro de esta tenemos la esfera, el cilindro, los unduloides y los nodoides. Obtener más ejemplos con curvatura media constante es en general un problema difícil, que requiere de técnicas más sofisticadas. En esta charla se pretende construir superficies de curvatura media constante con  finales, cada uno de ellos asintótico a un unduloide."
-projects    = ["PID2022-142559NB-I00", "FQM 268"] # List of projects code that funded the talk
+projects    = ["PID2022-142559NB-I00"] # List of projects code that funded the talk
 date        = "2025-05-29T09:00:00+02:00"
 # license     = ""
 draft       = false
@@ -19,8 +19,7 @@ categories  = []
   institution = "Universidad Politécnica de Madrid"
 
 [event]
-#name      = "VII Seminario de Análisis Geométrico en la UJA"
-  name      = "Programa Interuniversitario Matemáticas"
+  name      = "VII Seminario de Análisis Geométrico en la UJA"
   url       = "https://www4.ujaen.es/~jmprego/seminario/index.html"
   location  = "University of Jaén (Jaén, Spain)"  # Institution (City, Country) 
   type      = "talk"  # Talk | Course

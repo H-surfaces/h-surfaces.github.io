@@ -18,6 +18,11 @@ categories  = ["Divulgación", "dissemination"]
   member      = true
   institution = "University of Jaén"
 
+[[author]]
+  name        = "José M. Manzano"
+  member      = true
+  institution = "University of Jaén"
+
 [event]
   name      = "Semana de la Ciencia"
   url       = ""

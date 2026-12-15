@@ -1,9 +1,9 @@
 +++
 # Entry info
-title      = "Generalizando un problema de S.T.Yau sobre el elipsoide de revolución"
+title      = "Hacia el problema de Bernstein para superficies mínimas en Sol3 mediante una correspondencia con AdS3"
 summary     = ""
 projects    = ["PID2022-142559NB-I00"] # List of projects code that funded the talk
-date        = "2024-01-22"
+date        = "2026-01-19T09:00:00+02:00"
 # license     = ""
 draft       = false
 selected    = false
@@ -16,20 +16,15 @@ categories  = []
 [[author]]
   name        = "Andrea Del Prete"
   member      = true
-  institution = "University of Jaén"
-
-[[author]]
-  name        = "José S. Santiago"
-  member      = "José S. Santiago"
-  institution = "University of Jaén"
+  institution = "University of Pavia"
 
 [event]
-  name      = "Congreso bienal de la RSME"
+  name      = "Congreso Bienal de la RSME 2026"
   url       = ""
-  location  = "Pamplona, Spain"  # Institution (City, Country) 
+  location  = "Alicante (Spain)"  # Institution (City, Country) 
   type      = "talk"  # Talk | Course
-  dateBegin = "2024-01-22"
-  dateEnd   = "2024-01-26"
+  dateBegin = "2026-01-19"
+  dateEnd   = "2026-01-23"
 
 [file]
   slides = ""

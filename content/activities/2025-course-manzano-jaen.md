@@ -19,8 +19,7 @@ categories  = []
   institution = "University of Jaén"
 
 [event]
-#name      = "VII Seminario de Análisis Geométrico en la UJA"
-  name      = "Programa Interuniversitario Matemáticas"
+  name      = "VII Seminario de Análisis Geométrico en la UJA"
   url       = "https://www4.ujaen.es/~jmprego/seminario/index.html"
   location  = "University of Jaén (Jaén, Spain)"  # Institution (City, Country) 
   type      = "course"  # Talk | Course

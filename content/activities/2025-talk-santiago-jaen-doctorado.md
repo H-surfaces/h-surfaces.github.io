@@ -1,29 +1,28 @@
 +++
 # Entry info
-title       = "Simulando pompas de jabón"
+title       = "Inmersiones Isométricas en Grupos de Lie Unimodulares"
 summary     = ""  # It will appear in the entry card
 description = ""  # First highlighted paragraph in the entry
 projects    = ["PID2022-142559NB-I00"] # List of projects code that funded the talk
-date        = 2024-11-11
+date        = 2025-07-10
 # license     = ""
 draft       = false
 selected    = false
 math        = true
 
 # Categorization of the entry
-tags        = ["constant mean curvature", "dissemination"]  # Comma separated list
 categories  = []
 
 [[author]]
-  name        = "José M. Manzano"
+  name        = "José S. Santiago"
   member      = true
   institution = "University of Jaén"
 
 [event]
-  name      = "Semana de la Ciencia (2024)" 
+  name      = "Programa de doctorado Interuniversitario en Matemáticas" 
   url       = ""
-  location  = "University of Jaén"  # Institution (City, Country) 
+  location  = "University of Jaén (Jaén, Spain)"  # Institution (City, Country) 
   type      = "talk"  # Talk | Course
-  dateBegin = 2024-11-11
-  dateEnd   = 2024-11-11
+  dateBegin = 2025-07-10
+  dateEnd   = 2025-07-10
 +++
