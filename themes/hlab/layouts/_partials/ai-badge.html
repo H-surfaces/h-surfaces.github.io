@@ -1,7 +1,7 @@
-{{- /* Badge "AI: n/5" with tooltip. Input: a page with an optional [ai_usage] table. */ -}}
+{{- /* Badge "AI: n/N" (N = number of levels in data/ai_usage.toml) with tooltip. Input: a page with an optional [ai_usage] table. */ -}}
 {{ $page := . }}{{ with partial "fn/ai-usage.html" . }}
 <span class="dateline-item ai-badge" tabindex="0" aria-describedby="ai-tip">
-  {{ partial "icon.html" "robot" }} <span>AI: {{ .n }}/5</span> <span class="ai-info">{{ partial "icon.html" "circle-info" }}</span>
+  {{ partial "icon.html" "robot" }} <span>AI: {{ .n }}/{{ len hugo.Data.ai_usage.level }}</span> <span class="ai-info">{{ partial "icon.html" "circle-info" }}</span>
   <span class="ai-tip" id="ai-tip" role="tooltip">
     <strong>Level {{ .n }} · {{ .word }}</strong>
     <span>{{ .text }}</span>

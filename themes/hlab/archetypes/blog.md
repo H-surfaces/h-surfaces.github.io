@@ -41,8 +41,8 @@ publications = []        # e.g. ["10.1016/j.difgeo.2025.102298", "2512.01602"]
   # bio       = ""       # Short bio (Markdown). With a bio the "About the author(s)" block appears at the end of the post
 
 # ---- Use of generative AI (optional; delete the block to show nothing) ------
-# level: 1 Proofread | 2 Assisted | 3 Collaborated | 4 Guided | 5 Generated
-# (texts in data/ai_usage.toml). `label` is extra text for the tooltip; tool and note are informational.
+# level: 1 Assisted | 2 Co-written | 3 Generated (texts in data/ai_usage.toml). Proofreading only is not a level: delete the block.
+# `label` is extra text for the tooltip (Markdown allowed); `tool` is shown as "Tool: …"; `note` is informational.
 [ai_usage]
   level = 1
   label = ""

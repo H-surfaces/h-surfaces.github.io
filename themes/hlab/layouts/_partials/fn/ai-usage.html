@@ -9,7 +9,7 @@
   {{- if $lv -}}
     {{- $out = dict "n" $n "word" $lv.word "text" $lv.text "label" (.label | default "") "tool" (.tool | default "") -}}
   {{- else -}}
-    {{- warnf "%s: ai_usage.level must be an integer from 1 to 5 (got %v)" $page.File.Path .level -}}
+    {{- warnf "%s: ai_usage.level must be an integer from 1 to %d (got %v); see data/ai_usage.toml" $page.File.Path (len hugo.Data.ai_usage.level) .level -}}
   {{- end -}}
 {{- end -}}
 {{- return $out -}}

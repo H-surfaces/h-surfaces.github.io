@@ -33,7 +33,7 @@ publications = []
   url         = ""
 
 # ---- Generative AI used to create the surface (optional; delete the block to hide) ---
-# level: 1 Proofread | 2 Assisted | 3 Collaborated | 4 Guided | 5 Generated  (texts in data/ai_usage.toml)
+# level: 1 Assisted | 2 Co-written | 3 Generated  (texts in data/ai_usage.toml). Proofreading only is not a level: delete the block.
 [ai_usage]
   level = 1
   label = ""

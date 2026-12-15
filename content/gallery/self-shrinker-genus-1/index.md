@@ -14,10 +14,6 @@ publications = ["2012.13192"]   # SAMPLE reference, only to test the "References
   name        = "Author Name"
   institution = "University of Granada"
 
-[ai_usage]
-  level = 2
-  label = "Sample value: language polishing of the description only."
-  tool  = "an LLM chat assistant"
 
 [code]
   url   = "https://github.com/example/surface-code"   # SAMPLE link

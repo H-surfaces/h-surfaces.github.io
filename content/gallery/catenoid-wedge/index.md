@@ -11,7 +11,7 @@ summary  = "A catenoid generated from a wedge of angle $\\pi/3$ by the dihedral 
   institution = "University of Granada"
 
 [ai_usage]
-  level = 2
+  level = 1
   label = "Sample entry to test the symmetries."
   tool  = "an LLM chat assistant"
 

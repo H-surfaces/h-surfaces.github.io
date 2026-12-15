@@ -472,7 +472,7 @@ img.avatar { background: var(--photo-bg); }
 .ai-badge .ai-info .icon { color: var(--muted); margin: 0; font-size: .95em; }
 .ai-badge:hover .ai-info .icon, .ai-badge:focus .ai-info .icon { color: var(--accent); }
 .ai-tip { display: none; position: absolute; top: calc(100% + .5rem); left: 0; z-index: 20; width: max-content; max-width: min(340px, 100%); background: var(--card); color: var(--ink); border: 1px solid var(--rule); border-top: 3px solid var(--accent); border-radius: var(--radius); box-shadow: 0 6px 24px rgba(20,20,30,.18); padding: .7rem .9rem; font-family: var(--sans); font-size: .9rem; line-height: 1.45; text-align: left; cursor: default; }
-.ai-tip strong, .ai-tip span, .ai-tip em { display: block; }
+.ai-tip > strong, .ai-tip > span, .ai-tip > em { display: block; }  /* direct children only: a descendant selector also made the spans of KaTeX formulas in `label`/`tool` block */
 .ai-tip strong { margin-bottom: .2rem; }
 .ai-tip em { margin-top: .5rem; padding-top: .5rem; border-top: 1px solid var(--rule); color: var(--ink-2); }
 .ai-badge:hover .ai-tip, .ai-badge:focus .ai-tip, .ai-badge:focus-within .ai-tip { display: block; }

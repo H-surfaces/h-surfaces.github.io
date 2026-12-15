@@ -1,34 +1,28 @@
-# Levels of generative-AI use that a blog post can declare in its frontmatter:
+# Levels of generative-AI use that a blog post or a gallery entry can declare in its front matter.
 #
 #   [ai_usage]
-#   level = 2        # 1-5 (see below)
-#   label = ""       # optional short text shown in the tooltip next to the level description
-#   tool  = ""       # optional: which tool was used (not displayed)
-#   note  = ""       # optional (not displayed)
+#   level = 2        # 1-3 (see below). Leave the whole table out if AI was not used, or only for proofreading.
+#   tool  = ""       # optional: which tool(s), e.g. "Claude"; shown in the tooltip as "Tool: …"
+#   label = ""       # optional: short sentence shown at the end of the tooltip (Markdown and formulas allowed)
 #
-# Edit the texts here to change what the tooltip shows.
+# Proofreading (spelling, grammar and minor style remarks) does not count as a level: such posts carry no label.
+# Use `label` for uses of AI other than writing the text, which the levels do not describe, for instance:
+#   label = "AI wrote the Python code of the examples; the author tested it."
+#   label = "The figures were drawn with AI-generated TikZ code, checked by the author."
+#   label = "AI helped to find references; all of them were read by the author."
+# The badge shows "AI: level/number of levels", so adding or removing levels here needs no template change.
 
 [[level]]
   n    = 1
-  word = "Proofread"
-  text = "AI only checked spelling and grammar; the text is entirely human-written."
+  word = "Assisted"
+  text = "AI was used beyond proofreading (feedback, rewordings, structure suggestions), but the text was written by the author."
 
 [[level]]
   n    = 2
-  word = "Assisted"
-  text = "AI helped occasionally: rephrasing sentences, improving flow, minor suggestions."
+  word = "Co-written"
+  text = "Significant parts were drafted with AI and then rewritten and checked by the author; authorship is shared."
 
 [[level]]
   n    = 3
-  word = "Collaborated"
-  text = "Genuinely shared authorship: structure, paragraphs or sections co-written with AI."
-
-[[level]]
-  n    = 4
-  word = "Guided"
-  text = "The human provided the idea and the instructions; AI wrote most of the text."
-
-[[level]]
-  n    = 5
   word = "Generated"
-  text = "Text entirely produced by AI; the human verified the facts and made minor edits."
+  text = "Most or all of the text was written by AI following the author's directions; the author checked the facts."

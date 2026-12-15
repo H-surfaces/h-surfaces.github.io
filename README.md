@@ -166,7 +166,7 @@ lectura se calcula siempre automáticamente.
   al final, con enlaces de ida y vuelta. Una segunda referencia a la misma nota es un enlace a la primera. Si la entrada tiene notas, la tabla de contenido
   va encima del texto en todos los anchos (la columna derecha es de las notas). Una entrada sin notas no cambia. Ejemplo: `prescribed-curvature-rotational-surfaces`.
 * **«About the author(s)»** aparece al final solo para los autores con `bio`.
-* **Uso de IA:** bloque `[ai_usage]` con `level` (1–5), `label`, `tool`, `note`; se muestra como «AI: n/5»
+* **Uso de IA:** bloque `[ai_usage]` con `level` (1–3: Assisted, Co-written, Generated; solo corregir ortografía y estilo **no** es un nivel y no lleva etiqueta), `label`, `tool`, `note`; se muestra como «AI: n/3» (el total sale de `data/ai_usage.toml`)
   con tooltip.
 * La cabecera incluye el icono de la licencia (texto al pasar el ratón) y «Share this article»
   (cita, BibTeX y botón de correo con asunto y resumen).
