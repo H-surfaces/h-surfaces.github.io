@@ -33,9 +33,9 @@ projects    = ["PID2019-111531GA-I00", "E-FQM-309-UGR18"] # List of projects cod
   notes = ""
 +++
 
-{{< figure src="/img/activities/2022-pompa-festival-solidario.jp2" title="Una de los experimentos del taller" >}}
+{{< figure src="/img/activities/2022-pompa-festival-solidario.webp" title="Una de los experimentos del taller" >}}
 
-{{< figure src="/img/activities/2022-participantes-festival-solidario.jp2" title="Participantes" >}}
+{{< figure src="/img/activities/2022-participantes-festival-solidario.webp" title="Participantes" >}}
 
 ## Pósters
 
