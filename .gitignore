@@ -17,3 +17,6 @@ node_modules/
 # Python virtual environment of the development tools (tools/check-microformats.py)
 /tools/.venv/
 __pycache__/
+
+# Guía de traspaso a otros proyectos (solo local)
+PORTING.md
