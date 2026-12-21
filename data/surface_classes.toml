@@ -1,0 +1,48 @@
+# Classification of the gallery entries (content/gallery/<name>/index.md). The frontmatter of each entry uses these ids:
+#
+#   space  = "s2xr"            # ambient space                 -> [[space]]
+#   kind   = "minimal"         # type of surface               -> [[kind]]
+#   genus  = 1                 # optional, a number (shown on the card; orders the entries of a family)
+#   family = "self-shrinkers-dihedral"   # optional, series of related surfaces -> [[family]]
+#   related = ["catenoid"]     # optional, folders of other entries ("Related surfaces"; the link is shown on both pages)
+#
+# The order of this file is the order of the filter chips. An id that is not here makes Hugo warn and is shown in gray.
+# `color` of a kind: granate | blue | green | amber | teal | plum | gray (themes/hlab/assets/css/main.css, --c-<name>).
+# (Hugo taxonomies, with a page per term, are left for when the gallery grows: TASK-39.)
+
+[[space]]
+  id    = "r3"
+  label = "ℝ³"
+[[space]]
+  id    = "s2xr"
+  label = "𝕊²×ℝ"
+[[space]]
+  id    = "h2xr"
+  label = "ℍ²×ℝ"
+[[space]]
+  id    = "nil"
+  label = "Nil₃"
+[[space]]
+  id    = "sl2r"
+  label = "SL₂(ℝ)"
+
+[[kind]]
+  id    = "minimal"
+  label = "Minimal surfaces"
+  color = "granate"
+[[kind]]
+  id    = "cmc"
+  label = "CMC surfaces"
+  color = "blue"
+[[kind]]
+  id    = "self-shrinker"
+  label = "Self-shrinkers"
+  color = "teal"
+[[kind]]
+  id    = "weingarten"
+  label = "Weingarten surfaces"
+  color = "amber"
+
+[[family]]
+  id    = "self-shrinkers-dihedral"
+  label = "Self-shrinkers with dihedral symmetry"

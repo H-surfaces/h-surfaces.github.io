@@ -1,6 +1,7 @@
 {{ define "main" }}
 {{- partial "fn/require-author.html" . -}}
-{{- $cat := .Params.category | default "" -}}
+{{- $cls := partial "fn/surface-class.html" . -}}
+{{- $rel := partial "fn/related-surfaces.html" . -}}
 {{- $files := partial "fn/surface-files.html" . -}}
 {{- $refs := partial "fn/post-refs.html" . -}}
 {{- $img := partial "surface-image.html" (dict "page" . "image" .Params.image "spec" "900x675 q85") -}}
@@ -8,13 +9,15 @@
   <header class="page-head">
     <div class="wrap surface-wrap surface-head">
       <div class="surface-head-text">
-        <p class="eyebrow"><a href="{{ "gallery/" | relURL }}">Gallery</a>{{ with $cat }} · <a class="type {{ partial "fn/type-color.html" . }}" href="{{ printf "gallery/#%s" (urlize .) | relURL }}">{{ . }}</a>{{ end }}</p>
+        <p class="eyebrow"><a href="{{ "gallery/" | relURL }}">Gallery</a>{{ with $cls.kind }} · <a class="type tc-{{ .color }}" href="{{ printf "gallery/#kind=%s" .id | relURL }}">{{ .label }}</a>{{ end }}</p>
         <h1>{{ .Title | partial "md.html" }}</h1>
         {{ with .Params.subtitle }}<p class="post-subtitle lead">{{ . | partial "md.html" }}</p>{{ end }}
         <div class="post-meta">
           {{ partial "blog-author.html" . }}
           <p class="post-dateline">
             <span class="dateline-item">{{ partial "icon.html" "calendar-days" }} <time datetime="{{ .Date.Format "2006-01-02" }}"><span class="d-long">{{ .Date | time.Format ":date_long" }}</span><span class="d-short">{{ .Date | time.Format ":date_medium" }}</span></time></span>
+            {{ with $cls.space }}<a class="dateline-item" href="{{ printf "gallery/#space=%s" .id | relURL }}" title="Ambient space">{{ .label }}</a>{{ end }}
+            {{ if ne $cls.genus false }}<span class="dateline-item">genus {{ $cls.genus }}</span>{{ end }}
             {{ with $files.code }}<a class="dateline-item" href="{{ .url }}" rel="noopener" title="Repository with the code that reproduces the surface">{{ partial "icon.html" "code-branch" }} <span>{{ .label | default "Code" }}</span></a>{{ end }}
             {{ partial "ai-badge.html" . }}
           </p>
@@ -51,6 +54,20 @@
       <ol class="publication-list">
         {{ range . }}{{ partial "publication.html" (dict "item" .item "kind" .kind "noblog" true "numbered" true) }}{{ end }}
       </ol>
+    </section>
+    {{ end }}
+
+    {{ with $rel.family }}
+    <section class="block surface-related" id="family" aria-labelledby="family-title">
+      <h2 id="family-title" class="block-title">{{ partial "icon.html" "cube" }} Same family <span class="count">{{ len . }}</span></h2>
+      <p class="muted refs-note">{{ with $cls.family }}{{ .label }}.{{ end }}</p>
+      <div class="surface-grid">{{ range . }}{{ partial "surface-card.html" . }}{{ end }}</div>
+    </section>
+    {{ end }}
+    {{ with $rel.related }}
+    <section class="block surface-related" id="related" aria-labelledby="related-title">
+      <h2 id="related-title" class="block-title">{{ partial "icon.html" "cube" }} Related surfaces <span class="count">{{ len . }}</span></h2>
+      <div class="surface-grid">{{ range . }}{{ partial "surface-card.html" . }}{{ end }}</div>
     </section>
     {{ end }}
 

@@ -1,0 +1,26 @@
+{{- /* Entries related to a gallery entry (page context). Returns dict:
+         family: the other entries of the same `family`, ordered by genus then date;
+         related: entries listed in `related` of this one or that list this one (the link is symmetric), without those of the family.
+       `related` holds folder names of content/gallery/ (warns if the folder does not exist; a draft is simply not listed in production). */ -}}
+{{- $p := . -}}
+{{- $all := where site.RegularPages "Section" "gallery" -}}
+{{- $fam := slice -}}
+{{- with $p.Params.family -}}
+  {{- $f := . -}}
+  {{- $fam = sort (where (where $all "Params.family" $f) "RelPermalink" "ne" $p.RelPermalink) "Date" "desc" -}}
+  {{- $fam = sort $fam "Params.genus" "asc" -}}
+{{- end -}}
+{{- $rel := slice -}}
+{{- range $p.Params.related -}}
+  {{- $name := . -}}
+  {{- $q := site.GetPage (printf "/gallery/%s" $name) -}}
+  {{- if $q }}{{ $rel = $rel | append $q }}{{ else if not (os.FileExists (printf "content/gallery/%s/index.md" $name)) }}{{ warnf "%s: related = %q does not match any entry of content/gallery/" $p.File.Path $name }}{{ end -}}
+{{- end -}}
+{{- $me := $p.File.ContentBaseName -}}
+{{- range $all -}}
+  {{- if and (ne .RelPermalink $p.RelPermalink) (in (.Params.related | default slice) $me) }}{{ $rel = $rel | append . }}{{ end -}}
+{{- end -}}
+{{- $rel = $rel | uniq -}}
+{{- $out := slice -}}
+{{- range $rel }}{{ if not (in $fam .) }}{{ $out = $out | append . }}{{ end }}{{ end -}}
+{{- return dict "family" $fam "related" $out -}}

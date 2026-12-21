@@ -207,11 +207,27 @@ autodescubrimiento en todas las páginas.
 Véase la nota sobre las entradas de ejemplo en borrador en la sección *Blog*.
 
 Cada superficie es un *page bundle*: `content/gallery/<nombre>/index.md` con sus ficheros al lado
-(`hugo new gallery/mi-superficie`). Frontmatter: `title`, `subtitle`, `date`, `category`, `summary`,
+(`hugo new gallery/mi-superficie`). Frontmatter: `title`, `subtitle`, `date`, `kind`, `space`, `genus`, `family`, `related`, `summary`,
 `image`, `publications`, `license`, `[author]`, `[ai_usage]`, `[code]` (enlace al repositorio) y una lista
 `[[file]]` con `type` (`obj`, `evolver`, `stl`, `ply`, `mathematica`, `matlab`… según
 `data/surface_files.toml`), `file` (en la carpeta de la entrada o ruta dentro de `static/`), `title`,
 `color` y `view = false` (solo descarga).
+
+### Clasificación y relaciones (TASK-36)
+
+Cada entrada es una superficie con su propia URL, cita y ficheros; las relaciones se declaran con campos, no metiendo
+varias superficies en una entrada (salvo el modo de superficies conjugadas, que es una vista de dos). El vocabulario está en
+`data/surface_classes.toml` (`[[space]]`, `[[kind]]` con `color`, `[[family]]`; su orden es el de los chips) y las plantillas
+avisan (`warnf`) si un valor no está allí:
+
+* `space` — ambiente (`r3`, `s2xr`, `h2xr`, `nil`, `sl2r`); `kind` — tipo (`minimal`, `cmc`, `self-shrinker`, `weingarten`);
+  `genus` — número (opcional); `family` — serie de superficies relacionadas (opcional, p. ej. mismos Schwarz P de distinto género).
+  `category` (texto libre) sigue funcionando como `kind` pero avisa de que está obsoleto.
+* `related = ["catenoid"]` — carpetas de otras entradas; el enlace sale en las dos páginas. En la ficha, «Same family» (misma `family`,
+  ordenada por género) y «Related surfaces» (`fn/related-surfaces.html`). Un `related` hacia un borrador no se lista en producción.
+* `/gallery/` muestra una fila de chips por criterio (Space, Type; solo si hay ≥ 2 valores), combinadas con AND, con el estado en el
+  hash (`#space=s2xr&kind=minimal`; `gallery-filter.html`, aparte del filtro del blog). Sin JS se ven todas las tarjetas.
+* No se usan taxonomías de Hugo (páginas por ambiente o tipo): TASK-39, para cuando la galería crezca.
 
 ### Visor 3D
 

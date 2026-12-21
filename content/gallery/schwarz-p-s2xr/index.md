@@ -3,7 +3,8 @@ draft = true   # Example entry (TASK-25): not published until replaced by a real
 title    = "Schwarz P-type minimal surface"
 subtitle = "A surface with 16 symmetric pieces in the product space"
 date     = 2026-11-25T10:00:00+01:00
-category = "Minimal surfaces"
+kind     = "minimal"
+space    = "s2xr"
 summary  = "A Schwarz P-type minimal surface in $\\mathbb{S}^2\\times\\mathbb{R}$, drawn in the model $\\mathbb{R}^3\\setminus\\{0\\}$ with metric $|dq|^2/|q|^2$. The whole surface is obtained from a fundamental piece by reflections."
 
 # The curvature colouring uses the Euclidean metric of R^3, which is not the metric of this model

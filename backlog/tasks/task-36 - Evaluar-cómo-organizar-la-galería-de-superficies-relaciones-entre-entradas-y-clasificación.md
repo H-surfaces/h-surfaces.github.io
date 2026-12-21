@@ -3,9 +3,10 @@ id: TASK-36
 title: >-
   Evaluar cómo organizar la galería de superficies: relaciones entre entradas y
   clasificación
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-15T15:38:04Z'
+updated_date: '2026-12-21T19:16:44Z'
 labels:
   - galería
   - diseño
@@ -23,10 +24,23 @@ Hoy cada entrada de la galería (content/gallery/<nombre>/index.md) es una super
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Se comparan al menos dos modelos de relación entre superficies (entrada única con varios modelos frente a entradas separadas y enlazadas) con ventajas, inconvenientes y una recomendación
-- [ ] #2 Se define el esquema de clasificación (ambiente, tipo, género u otros campos) y se decide si usa taxonomías de Hugo o campos del frontmatter
-- [ ] #3 Se decide cómo se filtra y agrupa la galería (más de un criterio) y cómo se muestra la relación entre entradas, sin aumentar el uso de JavaScript
-- [ ] #4 El usuario aprueba la propuesta antes de implementar
-- [ ] #5 Se aplica el modelo elegido a las entradas existentes y a las plantillas, y se documenta en el README y en CLAUDE.md
-- [ ] #6 La decisión se tiene en cuenta en TASK-1.3 (entradas reales) y TASK-33 (visor de conjugadas)
+- [x] #1 Se comparan al menos dos modelos de relación entre superficies (entrada única con varios modelos frente a entradas separadas y enlazadas) con ventajas, inconvenientes y una recomendación
+- [x] #2 Se define el esquema de clasificación (ambiente, tipo, género u otros campos) y se decide si usa taxonomías de Hugo o campos del frontmatter
+- [x] #3 Se decide cómo se filtra y agrupa la galería (más de un criterio) y cómo se muestra la relación entre entradas, sin aumentar el uso de JavaScript
+- [x] #4 El usuario aprueba la propuesta antes de implementar
+- [x] #5 Se aplica el modelo elegido a las entradas existentes y a las plantillas, y se documenta en el README y en CLAUDE.md
+- [x] #6 La decisión se tiene en cuenta en TASK-1.3 (entradas reales) y TASK-33 (visor de conjugadas)
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+Decisiones del usuario (2026-12-21): relación = híbrido C (una entrada por superficie + campos family y related, bloques «Same family» y «Related surfaces»); clasificación = campos del frontmatter con vocabulario en data/surface_classes.toml (space, kind, genus, family), SIN taxonomías de Hugo por ahora (anotado en TASK-39 para cuando la galería crezca); filtro = chips por criterio (Space, Type) combinados con AND y estado en el hash.
+Implementación: 1) data/surface_classes.toml ([[space]], [[kind]] con color, [[family]]) y fn/surface-class.html (resuelve valores, warnf si no existen; category queda como alias de kind). 2) surface-card y single.html muestran espacio/tipo/género; eyebrow enlaza a gallery/#kind=... 3) fn/related-surfaces.html: misma familia (orden por genus) + related (simétrico) y bloque en la ficha. 4) gallery-filter.html propio (el category-filter del blog no se toca) con una fila de chips por criterio. 5) Migrar las 6 entradas de ejemplo, README y CLAUDE.md, verificar y avisar en TASK-1.3 y TASK-33.
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Implementado: data/surface_classes.toml, fn/surface-class.html, fn/related-surfaces.html, gallery-filter.html (chips por criterio), tarjeta y ficha con espacio/tipo/género, bloques Same family / Related surfaces, 6 entradas migradas (category → kind/space/genus/family/related), README y CLAUDE.md. Taxonomías de Hugo: TASK-39. Para TASK-1.3: usar kind/space/genus/family/related en las entradas reales (vocabulario en data/surface_classes.toml). Para TASK-33: el par conjugado es una entrada propia con related hacia las superficies individuales.
+<!-- SECTION:NOTES:END -->

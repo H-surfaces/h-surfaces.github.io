@@ -7,7 +7,11 @@ title    = "{{ replace .File.ContentBaseName "-" " " | title }}"
 subtitle = ""            # Optional
 date     = {{ .Date }}
 draft    = true
-category = ""            # e.g. "Minimal surfaces", "Self-shrinkers" (filter in /gallery/)
+kind     = ""            # type of surface: id in data/surface_classes.toml ("minimal", "self-shrinker"...)
+space    = ""            # ambient space: id in data/surface_classes.toml ("r3", "s2xr"...)
+# genus   = 1            # optional
+# family  = ""           # optional: series of related surfaces (id in data/surface_classes.toml)
+# related = []           # optional: folders of other entries ("Related surfaces")
 summary  = ""            # Shown on the card and at the top of the page
 
 # ---- Static image (card + page header) ---------------------------------------

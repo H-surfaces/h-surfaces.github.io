@@ -4,7 +4,10 @@ draft = true   # Example entry (TASK-25): not published until replaced by a real
 title    = "Self-shrinker of genus 1"
 subtitle = "Dihedral symmetry"
 date     = 2026-11-05T10:00:00+01:00
-category = "Self-shrinkers"
+kind     = "self-shrinker"
+space    = "r3"
+genus    = 1
+family   = "self-shrinkers-dihedral"
 summary  = "Numerical solution of genus one, with dihedral symmetry, of the self-shrinker equation $H=\\langle x,\\nu\\rangle/2$. It was computed with Newton's method and a free boundary at $r=8$."
 publications = ["2012.13192"]   # SAMPLE reference, only to test the "References" section
 

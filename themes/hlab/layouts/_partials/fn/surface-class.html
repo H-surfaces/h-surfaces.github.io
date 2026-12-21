@@ -1,0 +1,38 @@
+{{- /* Classification of a gallery entry (page context), from data/surface_classes.toml. Returns dict:
+         space, kind: {id, label, color} or false;  genus: number or false;  family: {id, label} or false.
+       An id that is not in the vocabulary warns and is kept as it is (gray). The old `category` (free text) still works as a
+       `kind` when `kind` is missing (it warns). */ -}}
+{{- $p := . -}}
+{{- $d := hugo.Data.surface_classes | default dict -}}
+{{- $kind := false -}}
+{{- $space := false -}}
+{{- $family := false -}}
+{{- with $p.Params.kind -}}
+  {{- $id := . -}}
+  {{- $kind = dict "id" $id "label" $id "color" "gray" -}}
+  {{- $found := false -}}
+  {{- range $d.kind }}{{ if eq .id $id }}{{ $kind = dict "id" .id "label" .label "color" (.color | default "gray") }}{{ $found = true }}{{ end }}{{ end -}}
+  {{- if not $found }}{{ warnf "%s: kind = %q is not in data/surface_classes.toml" $p.File.Path $id }}{{ end -}}
+{{- else -}}
+  {{- with $p.Params.category -}}
+    {{- warnf "%s: `category` is deprecated, use kind = \"...\" (data/surface_classes.toml)" $p.File.Path -}}
+    {{- $kind = dict "id" (urlize .) "label" . "color" (cond (ne (partial "fn/type-color.html" .) "tc-gray") (strings.TrimPrefix "tc-" (partial "fn/type-color.html" .)) "gray") -}}
+  {{- end -}}
+{{- end -}}
+{{- with $p.Params.space -}}
+  {{- $id := . -}}
+  {{- $space = dict "id" $id "label" $id -}}
+  {{- $found := false -}}
+  {{- range $d.space }}{{ if eq .id $id }}{{ $space = dict "id" .id "label" .label }}{{ $found = true }}{{ end }}{{ end -}}
+  {{- if not $found }}{{ warnf "%s: space = %q is not in data/surface_classes.toml" $p.File.Path $id }}{{ end -}}
+{{- end -}}
+{{- with $p.Params.family -}}
+  {{- $id := . -}}
+  {{- $family = dict "id" $id "label" $id -}}
+  {{- $found := false -}}
+  {{- range $d.family }}{{ if eq .id $id }}{{ $family = dict "id" .id "label" .label }}{{ $found = true }}{{ end }}{{ end -}}
+  {{- if not $found }}{{ warnf "%s: family = %q is not in data/surface_classes.toml" $p.File.Path $id }}{{ end -}}
+{{- end -}}
+{{- $genus := false -}}
+{{- if isset $p.Params "genus" }}{{ $genus = $p.Params.genus }}{{ end -}}
+{{- return dict "space" $space "kind" $kind "genus" $genus "family" $family -}}

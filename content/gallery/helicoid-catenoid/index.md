@@ -3,7 +3,9 @@ draft = true   # Example entry (TASK-33): conjugate-surfaces viewer; not publish
 title    = "Helicoid and catenoid"
 subtitle = "A minimal surface and its conjugate"
 date     = 2026-12-21T12:00:00+01:00
-category = "Minimal surfaces"
+kind     = "minimal"
+space    = "r3"
+genus    = 0
 summary  = "The helicoid and the catenoid are conjugate minimal surfaces: they share the isothermal parametrization $(u,v)$, and each pair of corresponding curves has the same length."
 
 [author]

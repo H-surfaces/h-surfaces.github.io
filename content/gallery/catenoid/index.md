@@ -3,7 +3,10 @@ draft = true   # Example entry (TASK-25): not published until replaced by a real
 title    = "Catenoid"
 subtitle = "The minimal surface of revolution"
 date     = 2026-11-25T10:00:00+01:00
-category = "Minimal surfaces"
+kind     = "minimal"
+space    = "r3"
+genus    = 0
+related  = ["catenoid-wedge", "helicoid-catenoid"]
 summary  = "The catenoid $x=a\\cosh v\\cos\\theta,\\ y=a\\cosh v\\sin\\theta,\\ z=av$: the only non-planar minimal surface of revolution. Its mean curvature vanishes and its Gauss curvature is $K=-1/(a^2\\cosh^4 v)$."
 
 [author]

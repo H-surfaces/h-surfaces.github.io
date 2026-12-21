@@ -4,6 +4,7 @@ title: Entradas de galería reales o eliminar las de ejemplo
 status: To Do
 assignee: []
 created_date: '2026-11-29T17:51:54Z'
+updated_date: '2026-12-21T19:16:44Z'
 labels:
   - contenido
   - galeria
@@ -24,3 +25,9 @@ Las entradas de content/gallery llevan autor y fecha de ejemplo (author@example.
 - [ ] #1 Cada entrada tiene autor, institución, descripción y referencias reales, o se ha eliminado
 - [ ] #2 Los ficheros OBJ que no se usen se han retirado del repositorio
 <!-- AC:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+TASK-36: las entradas reales deben llevar kind, space (y genus, family, related si procede) del vocabulario de data/surface_classes.toml; category está obsoleto.
+<!-- SECTION:NOTES:END -->

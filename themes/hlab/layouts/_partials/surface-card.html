@@ -1,14 +1,14 @@
 {{- $p := . -}}
-{{- $cat := $p.Params.category | default "" -}}
+{{- $cls := partial "fn/surface-class.html" $p -}}
 {{- $img := partial "surface-image.html" (dict "page" $p "image" $p.Params.image "spec" "720x540 q85") -}}
 {{- $files := partial "fn/surface-files.html" $p -}}
-<article class="surface-card" data-category="{{ $cat | urlize }}">
+<article class="surface-card"{{ with $cls.kind }} data-kind="{{ .id }}"{{ end }}{{ with $cls.space }} data-space="{{ .id }}"{{ end }}>
   <a class="surface-thumb" href="{{ $p.RelPermalink }}" tabindex="-1" aria-hidden="true">
     {{- if $img }}<img src="{{ $img }}" alt="" loading="lazy">{{ else }}<span class="surface-ph">{{ partial "icon.html" "cube" }}</span>{{ end -}}
   </a>
   <div class="surface-card-body">
     {{ partial "draft-badge.html" $p }}
-    <p class="kicker">{{ with $cat }}<span class="type {{ partial "fn/type-color.html" . }}">{{ . }}</span>{{ end }}<time datetime="{{ $p.Date.Format "2006-01-02" }}">{{ $p.Date | time.Format ":date_medium" }}</time></p>
+    <p class="kicker">{{ with $cls.kind }}<span class="type tc-{{ .color }}">{{ .label }}</span>{{ end }}{{ with $cls.space }}<span class="surface-space" title="Ambient space">{{ .label }}</span>{{ end }}{{ if ne $cls.genus false }}<span>genus {{ $cls.genus }}</span>{{ end }}<time datetime="{{ $p.Date.Format "2006-01-02" }}">{{ $p.Date | time.Format ":date_medium" }}</time></p>
     <h3 class="activity-title"><a href="{{ $p.RelPermalink }}">{{ $p.Title | partial "md.html" }}</a></h3>
     {{ with $p.Params.subtitle }}<p class="post-subtitle">{{ . | partial "md.html" }}</p>{{ end }}
     {{ with $p.Params.summary }}<p class="activity-summary">{{ partial "md-excerpt.html" (dict "text" . "n" 160) }}</p>{{ end }}

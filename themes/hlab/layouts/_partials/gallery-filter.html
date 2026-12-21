@@ -1,0 +1,33 @@
+{{- /* Filters of the gallery: one row of chips ".filters[data-key] .chip[data-filter]" per criterion (space, kind) and cards
+       ".surface-card[data-<key>]". The criteria combine (AND). State in the hash: #space=s2xr&kind=minimal (a missing key = All).
+       Without JavaScript every card is shown. The blog and the news have their own filter (category-filter.html). */ -}}
+<script>
+(function(){
+  var rows=[].slice.call(document.querySelectorAll('.filters[data-key]')),
+      cards=[].slice.call(document.querySelectorAll('.surface-grid .surface-card')),
+      none=document.getElementById('no-items'), state={};
+  function hash(){
+    var p=[]; rows.forEach(function(r){var k=r.dataset.key; if(state[k]&&state[k]!=='all') p.push(k+'='+encodeURIComponent(state[k]));});
+    try{history.replaceState(null,'',p.length?'#'+p.join('&'):location.pathname+location.search);}catch(e){}
+  }
+  function render(){
+    var any=false;
+    rows.forEach(function(r){var k=r.dataset.key; [].forEach.call(r.querySelectorAll('.chip'),function(c){c.setAttribute('aria-pressed',c.dataset.filter===(state[k]||'all'));});});
+    cards.forEach(function(el){
+      var show=rows.every(function(r){var k=r.dataset.key, v=state[k]||'all'; return v==='all'||el.dataset[k]===v;});
+      el.hidden=!show; if(show) any=true;
+    });
+    if(none) none.hidden=any;
+  }
+  rows.forEach(function(r){r.addEventListener('click',function(ev){
+    var c=ev.target.closest('.chip'); if(!c) return;
+    state[r.dataset.key]=c.dataset.filter; render(); hash();
+  });});
+  location.hash.slice(1).split('&').forEach(function(kv){
+    var i=kv.indexOf('='); if(i<1) return;
+    var k=kv.slice(0,i), v=decodeURIComponent(kv.slice(i+1));
+    if(document.querySelector('.filters[data-key="'+k+'"] .chip[data-filter="'+v+'"]')) state[k]=v;
+  });
+  render();
+})();
+</script>

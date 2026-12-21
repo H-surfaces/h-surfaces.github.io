@@ -3,7 +3,9 @@ draft = true   # Example entry (TASK-25): not published until replaced by a real
 title    = "Catenoid from a wedge"
 subtitle = "Test of rotations and reflections"
 date     = 2026-11-25T11:00:00+01:00
-category = "Minimal surfaces"
+kind     = "minimal"
+space    = "r3"
+genus    = 0
 summary  = "A catenoid generated from a wedge of angle $\\pi/3$ by the dihedral group $D_3$: a rotation of order 3 about the $z$-axis and the reflection in the plane $y=0$."
 
 [author]
