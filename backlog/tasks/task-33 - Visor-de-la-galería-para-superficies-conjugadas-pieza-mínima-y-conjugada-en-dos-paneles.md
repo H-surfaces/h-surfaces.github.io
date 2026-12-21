@@ -3,10 +3,10 @@ id: TASK-33
 title: >-
   Visor de la galería para superficies conjugadas (pieza mínima y conjugada, en
   dos paneles)
-status: In Progress
+status: Done
 assignee: []
 created_date: '2026-12-11T12:07:13Z'
-updated_date: '2026-12-21T17:47:47Z'
+updated_date: '2026-12-21T19:34:29Z'
 labels:
   - feature
 dependencies: []
@@ -37,7 +37,7 @@ Aspectos técnicos a evaluar. Reutilizar la lógica existente de generación del
 - [x] #4 Las simetrías de las dos piezas se declaran en listas con el mismo orden y longitud; el visor valida que coincidan y aplica la pareja i en ambos paneles con una sola casilla; el orden está documentado en README.md y en el frontmatter de ejemplo
 - [x] #5 Una entrada de ejemplo (p. ej. helicoide y catenoide) demuestra el modo conjugado, en draft si es ficticia
 - [x] #6 El modo de un solo panel y las entradas existentes siguen funcionando sin cambios; el PNG exportado puede incluir los dos paneles
-- [ ] #7 obj-viewer.min.js se reconstruye con tools/build-viewer.sh y se versiona; el visor se prueba en claro y oscuro, escritorio y móvil, Safari y Chrome, y el README.md y CLAUDE.md documentan el modo nuevo
+- [x] #7 obj-viewer.min.js se reconstruye con tools/build-viewer.sh y se versiona; el visor se prueba en claro y oscuro, escritorio y móvil, Safari y Chrome, y el README.md y CLAUDE.md documentan el modo nuevo
 <!-- AC:END -->
 
 ## Implementation Plan
@@ -55,4 +55,12 @@ Aspectos técnicos a evaluar. Reutilizar la lógica existente de generación del
 
 <!-- SECTION:NOTES:BEGIN -->
 Implementado: createView() (una vista = canvas+cámara+controles) y mount() con modo conjugado; parseOBJ lee g/l (arcos); simetrías en pares (minimal/conjugate); cámaras enlazadas; PNG compuesto; ejemplo content/gallery/helicoid-catenoid (draft) + tools/make-conjugate-example.py. Verificado en Chrome del panel (claro/oscuro, móvil) y regresión en catenoid-wedge. Pendiente: probar en Safari (AC 7) y que la persona usuaria dé el visto bueno.
+
+Safari verificado por el usuario (2026-12-21).
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Modo conjugado del visor 3D: dos vistas independientes (canvas, cámara y controles propios) con un único panel Options; cámaras enlazadas con botón «Link cameras»; arcos del borde como polilíneas «l» con «g nombre» en los OBJ, coloreados por nombre (Okabe-Ito) con leyenda bajo los paneles; simetrías en pares (minimal/conjugate en cada generador); PNG compuesto; sin «Colour by function» en este modo. Ejemplo en borrador content/gallery/helicoid-catenoid generado con tools/make-conjugate-example.py. Documentado en README.md y CLAUDE.md; obj-viewer.min.js reconstruido. Verificado en el navegador del panel (claro/oscuro, escritorio/móvil, regresión en un panel) y en Safari por el usuario. Seguimiento: TASK-38 (fórmulas KaTeX en las etiquetas).
+<!-- SECTION:FINAL_SUMMARY:END -->
