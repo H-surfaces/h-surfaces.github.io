@@ -252,6 +252,48 @@ casilla por generador en «Symmetries». La pieza debe ser un dominio fundamenta
 Por defecto el color de las caras continúa a través de los espejos; la casilla «Swap the face colours on
 mirrored copies» (o `swap_colors = true`) lo invierte en las copias que invierten la orientación.
 
+**Superficies conjugadas (dos paneles).** Para mostrar una superficie mínima y su conjugada lado a lado (apiladas en
+móvil), el frontmatter declara dos ficheros con `role = "minimal"` y `role = "conjugate"` y una tabla `[conjugate]`;
+`{{< obj >}}` detecta la tabla y monta el visor de dos paneles (ejemplo: `content/gallery/helicoid-catenoid`,
+generado con `tools/make-conjugate-example.py`). Cada panel es un visor independiente (su cámara, sus cortes) y las
+opciones son comunes: un solo panel «Options» actúa sobre los dos. Con un solo fichero el visor no cambia.
+
+```toml
+[[file]]
+  type = "obj"; file = "helicoid.obj"; role = "minimal"
+[[file]]
+  type = "obj"; file = "catenoid.obj"; role = "conjugate"
+
+[conjugate]
+  labels = ["Helicoid", "Catenoid"]          # opcional: rótulo de cada panel
+  [[conjugate.arc]]                          # opcional: texto de la leyenda de cada arco
+    id = "v0"; label = "v = 0: the axis ↔ the neck circle"
+```
+
+* **Arcos correspondientes.** En cada OBJ, cada arco del borde es una polilínea `l` precedida por `g nombre`
+  (el mismo `nombre` en los dos ficheros; el resto del OBJ sigue siendo `v` y `f`). El visor da a cada nombre un color
+  de una paleta apta para daltonismo (Okabe-Ito) y lo usa en ambos paneles; la leyenda queda bajo los paneles, con el
+  `label` de `[[conjugate.arc]]` (texto plano) o, si falta, con el nombre. Si un nombre falta en un fichero, aviso en la consola.
+  Los arcos siguen a las simetrías (se copian con la pieza) y a los cortes. Casilla «Colour the corresponding curves».
+* **Simetrías en pares.** Cada `[[symmetry.generator]]` lleva un `label` y dos subtablas, `minimal` y `conjugate`, con el generador
+  de cada lado (mismos tipos que arriba); así las dos listas nunca quedan desalineadas. Una casilla por par activa el
+  generador `i` en los dos paneles. Si falta un lado, el visor ignora las simetrías y avisa en la consola. Las etiquetas son texto plano.
+
+  ```toml
+  [symmetry]
+    [[symmetry.generator]]
+      label = "(u, v) → (u, −v): rotation about the z-axis ↔ reflection in z = 0"
+      [symmetry.generator.minimal]
+        type = "rotation"; axis = [0, 0, 1]; order = 2
+      [symmetry.generator.conjugate]
+        type = "reflection"; normal = [0, 0, 1]
+  ```
+* **Cámaras.** Enlazadas por defecto (misma orientación y distancia relativa al tamaño de cada superficie); el botón
+  «Link cameras» de la barra las desvincula. En modo enlazado, «Auto-rotate» gira la primera y la otra la sigue.
+* **Se desactiva** «Colour by function» (curvatura): no tiene sentido comparar escalas de dos superficies. **PNG:** compone los
+  dos paneles en una sola imagen (uno al lado del otro o apilados, como en pantalla).
+* El panel de opciones empieza plegado para no tapar el segundo panel.
+
 ## Miembros y enlaces
 
 `data/members.toml` recoge a todas las personas de CMC, también a los antiguos participantes de proyectos; **la portada solo lista a

@@ -11,11 +11,14 @@ import { LineSegmentsGeometry } from 'three/addons/lines/LineSegmentsGeometry.js
 import { LineMaterial } from 'three/addons/lines/LineMaterial.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
-// Minimal OBJ parser: `v` and `f` lines only (triangles, quads and n-gons -> triangle fans).
+// Minimal OBJ parser: `v` and `f` lines (triangles, quads and n-gons -> triangle fans), plus the named polylines of the
+// conjugate mode: `g name` (or `o name`) followed by `l i j k ...` defines a boundary arc called `name` (geometry.userData.arcs).
 // Produces an indexed geometry so that smooth vertex normals can be computed.
 export function parseOBJ(text) {
   const pos = [];
   const idx = [];
+  const arcs = [];
+  let group = '';
   const n = text.length;
   let i = 0;
   while (i < n) {
@@ -33,6 +36,15 @@ export function parseOBJ(text) {
         return k < 0 ? nv + k : k - 1;
       });
       for (let j = 1; j < p.length - 1; j++) idx.push(p[0], p[j], p[j + 1]);
+    } else if ((c0 === 103 || c0 === 111) && c1 === 32) {   // "g name" / "o name"
+      group = text.substring(i + 2, e).trim().split(/\s+/)[0] || '';
+    } else if (c0 === 108 && c1 === 32) {     // "l i j k ...": a polyline; it is an arc only if it has a name
+      const nv = pos.length / 3;
+      const p = text.substring(i + 2, e).trim().split(/\s+/).map((s) => {
+        const k = parseInt(s, 10);
+        return k < 0 ? nv + k : k - 1;
+      });
+      if (group && p.length > 1) arcs.push({ name: group, idx: p });
     }
     i = e + 1;
   }
@@ -43,7 +55,21 @@ export function parseOBJ(text) {
     g.setIndex(new BufferAttribute(new Uint32Array(idx), 1));
     g.computeVertexNormals();
   }
+  g.userData.arcs = arcs;
   return g;
+}
+
+// Segments (pairs of points) of the arcs, grouped by name, from the vertex array P minus the offset c.
+function addArcs(out, arcs, P, c) {
+  for (const a of arcs) {
+    let list = out.get(a.name);
+    if (!list) { list = []; out.set(a.name, list); }
+    for (let k = 0; k + 1 < a.idx.length; k++) {
+      const u = a.idx[k], w = a.idx[k + 1];
+      list.push(P[3 * u] - c.x, P[3 * u + 1] - c.y, P[3 * u + 2] - c.z, P[3 * w] - c.x, P[3 * w + 1] - c.y, P[3 * w + 2] - c.z);
+    }
+  }
+  return out;
 }
 
 // ---------------------------------------------------------------------------
@@ -123,6 +149,7 @@ export function makeSymmetry(cfg, piece) {
   const raw = Array.isArray(cfg.generator) ? cfg.generator : [];
   if (!raw.length) throw new Error('no generators');
   const gens = raw.map(parseGenerator);
+  const arcs = piece.userData.arcs || [];
   const P = piece.attributes.position.array;
   const I = piece.index ? piece.index.array : null;
   if (!I) throw new Error('the piece has no faces');
@@ -221,10 +248,12 @@ export function makeSymmetry(cfg, piece) {
     };
     const index = [];
     const seenTri = new Set();
+    const arcOut = new Map();
     let split = -1;
     for (const el of els) {
       if (el.rev && split < 0) split = index.length;
       const t = transformed(el);
+      if (arcs.length) addArcs(arcOut, arcs, t, center);
       const map = new Uint32Array(nv);
       for (let v = 0; v < nv; v++) {
         const x = t[3 * v] - center.x, y = t[3 * v + 1] - center.y, z = t[3 * v + 2] - center.z;
@@ -252,7 +281,7 @@ export function makeSymmetry(cfg, piece) {
     g.setIndex(new BufferAttribute(new Uint32Array(index), 1));
     g.computeVertexNormals();
     setGroups(g, split < 0 ? Infinity : split);
-    return { geometry: g, count: els.length, truncated };
+    return { geometry: g, count: els.length, truncated, arcs: arcOut };
   }
 
   return { gens, fullBox, assemble, swapColors: cfg.swap_colors === true };
@@ -263,34 +292,29 @@ function fmt(bytes) { return (bytes / 1048576).toFixed(1) + ' MB'; }
 const AXIS_COLORS = ['#d1432f', '#2e9a4d', '#2f6fc9'];
 const BG = { page: '', light: '#f4f4f2', dark: '#1c1e23' };
 
-export async function mount(fig) {
-  const stage = fig.querySelector('.obj-stage');
-  const status = fig.querySelector('.obj-status');
-  const src = fig.dataset.src;
-  const say = (t) => { if (status) { status.textContent = t; status.hidden = !t; } };
+// Colour-blind-safe palette (Okabe-Ito, reordered) for the corresponding arcs of the conjugate mode
+// (the pink and blue of the two sides of the surface come last)
+const ARC_COLORS = ['#d55e00', '#009e73', '#f0e442', '#7a2fc0', '#e69f00', '#56b4e9', '#cc79a7', '#0072b2'];
 
-  say('Downloading…');
-  const res = await fetch(src);
-  if (!res.ok) throw new Error('HTTP ' + res.status);
-  const text = await res.text();
-  say('Preparing the surface… (' + fmt(text.length) + ')');
-  await new Promise((r) => setTimeout(r, 30));   // let the browser paint the message
-  let geometry = parseOBJ(text);
-  let sym = null;
-  if (fig.dataset.symmetry) {
-    try { sym = makeSymmetry(JSON.parse(fig.dataset.symmetry), geometry); }
-    catch (e) { console.warn('Symmetry ignored: ' + e.message); }
-  }
+// One view = one canvas with its own scene, camera and controls, showing one surface (the piece, or the whole
+// surface generated from it by the symmetries). The usual viewer has one view; the conjugate mode has two that
+// share the options panel (ctx.views).
+function createView(o) {
+  const { fig, host, sym, arcColors, label } = o;
+  let geometry = o.geometry;
+  const arcs0 = geometry.userData.arcs || [];
   geometry.computeBoundingBox();
   const box = (sym ? sym.fullBox : geometry.boundingBox).clone();
   const center = box.getCenter(new Vector3());
   const size = box.getSize(new Vector3());
   const radius = Math.max(size.x, size.y, size.z) / 2 || 1;
   const symState = { mask: sym ? sym.gens.map(() => true) : null, count: 1, truncated: false, swap: !!(sym && sym.swapColors) };
+  let arcPts;
   if (sym) {
     const a = sym.assemble(symState.mask, center);
-    geometry = a.geometry; symState.count = a.count; symState.truncated = a.truncated;
+    geometry = a.geometry; symState.count = a.count; symState.truncated = a.truncated; arcPts = a.arcs;
   } else {
+    arcPts = addArcs(new Map(), arcs0, geometry.attributes.position.array, center);
     geometry.translate(-center.x, -center.y, -center.z);
     setGroups(geometry, Infinity);
   }
@@ -302,13 +326,13 @@ export async function mount(fig) {
   renderer.localClippingEnabled = true;
   const canvas = renderer.domElement;
   canvas.setAttribute('role', 'img');
-  canvas.setAttribute('aria-label', fig.dataset.label || '3D surface');
+  canvas.setAttribute('aria-label', label || fig.dataset.label || '3D surface');
   canvas.tabIndex = 0;
 
   const scene = new Scene();
   const camera = new PerspectiveCamera(40, 1, radius / 100, radius * 100);
   camera.up.set(0, 0, 1);                      // mathematical convention: z is "up"
-  const home = new Vector3(1.6, -2.1, 1.1).normalize().multiplyScalar(radius * 3.2);
+  const home = new Vector3(1.6, -2.1, 1.1).normalize().multiplyScalar(radius * (o.far ? 4.3 : 3.2));   // `far`: narrower panes (conjugate mode)
   camera.position.copy(home);
   scene.add(camera);
   scene.add(new HemisphereLight(0xffffff, 0x8a8f99, 1.1));
@@ -331,7 +355,7 @@ export async function mount(fig) {
   const frontB = mkMat(color, FrontSide), backB = mkMat(colorBack, BackSide);
   const materials = [frontA, backA, frontB, backB];
   const meshes = [new Mesh(geometry, [frontA, frontB]), new Mesh(geometry, [backA, backB])];
-  meshes.forEach((o) => scene.add(o));
+  meshes.forEach((m) => scene.add(m));
 
   const controls = new OrbitControls(camera, canvas);
   controls.enableDamping = true;
@@ -341,7 +365,7 @@ export async function mount(fig) {
 
   const lineMats = [];                         // fat-line materials need the canvas size
   function resize() {
-    const w = stage.clientWidth, h = stage.clientHeight;
+    const w = host.clientWidth, h = host.clientHeight;
     if (!w || !h) return;
     renderer.setSize(w, h, false);
     canvas.style.width = '100%';
@@ -350,14 +374,12 @@ export async function mount(fig) {
     camera.updateProjectionMatrix();
     lineMats.forEach((m) => m.resolution.set(w, h));
   }
-  stage.querySelector('.obj-poster')?.remove();
-  stage.appendChild(canvas);
+  host.appendChild(canvas);
   resize();
-  new ResizeObserver(resize).observe(stage);
-  say('');
+  new ResizeObserver(resize).observe(host);
 
   let visible = true;
-  new IntersectionObserver((es) => { visible = es[0].isIntersecting; }).observe(stage);
+  new IntersectionObserver((es) => { visible = es[0].isIntersecting; }).observe(host);
   (function loop() {
     requestAnimationFrame(loop);
     if (!visible) return;
@@ -365,26 +387,41 @@ export async function mount(fig) {
     renderer.render(scene, camera);
   })();
 
-  // toolbar
-  const bar = fig.querySelector('.obj-toolbar');
-  bar.hidden = false;
-  bar.addEventListener('click', (ev) => {
-    const b = ev.target.closest('button[data-act]');
-    if (!b) return;
-    const act = b.dataset.act;
-    if (act === 'reset') { controls.reset(); camera.position.copy(home); controls.target.set(0, 0, 0); controls.update(); }
-    if (act === 'wire') { const w = !frontA.wireframe; materials.forEach((m) => { m.wireframe = w; }); b.setAttribute('aria-pressed', w); }
-    if (act === 'spin') { controls.autoRotate = !controls.autoRotate; b.setAttribute('aria-pressed', controls.autoRotate); }
-    if (act === 'full') { document.fullscreenElement ? document.exitFullscreen() : fig.requestFullscreen?.(); }
-  });
-  document.addEventListener('fullscreenchange', resize);
-
   // clipping planes are shared by every object that must be cut
   const clipTargets = [...materials];
   let clipPlanes = [];
+
+  // Corresponding arcs (conjugate mode): one fat polyline per name, coloured by the name
+  const arcLines = [];
+  let arcsOn = true;
+  function setArcs(map) {
+    arcLines.forEach(({ line, mat }) => {
+      scene.remove(line); line.geometry.dispose(); mat.dispose();
+      const a = lineMats.indexOf(mat); if (a >= 0) lineMats.splice(a, 1);
+      const b = clipTargets.indexOf(mat); if (b >= 0) clipTargets.splice(b, 1);
+    });
+    arcLines.length = 0;
+    for (const [name, pts] of map) {
+      const hex = arcColors && arcColors.get(name);
+      if (!hex || !pts.length) continue;
+      const g = new LineSegmentsGeometry();
+      g.setPositions(new Float32Array(pts));
+      const mat = new LineMaterial({ color: new Color(hex).getHex(), linewidth: 4, worldUnits: false });
+      mat.resolution.set(host.clientWidth, host.clientHeight);
+      mat.clippingPlanes = clipPlanes;
+      lineMats.push(mat); clipTargets.push(mat);
+      const line = new LineSegments2(g, mat);
+      line.visible = arcsOn;
+      line.renderOrder = 4;
+      scene.add(line);
+      arcLines.push({ line, mat });
+    }
+  }
+  setArcs(arcPts);
+
   const ctx = {
-    fig, stage, renderer, canvas, scene, camera, geometry, box, center, size, radius, materials, meshes,
-    color, colorBack, lineMats, bg: 'page', sym, symState, listeners: [],
+    fig, host, stage: host, renderer, canvas, scene, camera, controls, home, geometry, box, center, size, radius, materials, meshes,
+    color, colorBack, lineMats, bg: 'page', sym, symState, listeners: [], label,
     curvature: fig.dataset.curvature !== 'false', vertexOn: false,
     // colours of the four materials; with `swap`, copies from orientation-reversing symmetries use the opposite colours
     applyColours() {
@@ -398,18 +435,141 @@ export async function mount(fig) {
       if (on) { frontA.color.set(0xffffff); frontB.color.set(0xffffff); backA.color.set(0xb8b8b8); backB.color.set(0xb8b8b8); }
       else ctx.applyColours();
     },
-    setGeometry(g) {
+    setGeometry(g, arcMap) {
       const old = ctx.geometry;
       ctx.geometry = g;
-      ctx.meshes.forEach((o) => { o.geometry = g; });
+      ctx.meshes.forEach((m) => { m.geometry = g; });
       old.dispose();
+      if (arcMap) setArcs(arcMap);
       ctx.listeners.forEach((fn) => fn());
     },
+    setArcsVisible(v) { arcsOn = v; arcLines.forEach(({ line }) => { line.visible = v; }); },
     setClip(planes) { clipPlanes = planes; clipTargets.forEach((m) => { m.clippingPlanes = planes; m.needsUpdate = true; }); },
     addClipTarget(m) { clipTargets.push(m); m.clippingPlanes = clipPlanes; },
+    resetView() { controls.reset(); camera.position.copy(home); controls.target.set(0, 0, 0); controls.update(); },
     resize
   };
   ctx.applyColours();
+  return ctx;
+}
+
+// Conjugate mode: the generators are declared in pairs, [[symmetry.generator]] with `minimal` and `conjugate`
+// (one generator of each side per pair; the pair is switched on and off together). Returns the two group configs.
+function splitPairs(cfg) {
+  const raw = Array.isArray(cfg.generator) ? cfg.generator : [];
+  const name = (s) => (s && (s.label || s.type)) || '?';
+  const side = (key) => ({
+    swap_colors: cfg.swap_colors === true,
+    generator: raw.map((g, i) => {
+      const s = g && g[key];
+      if (!s) throw new Error('generator ' + (i + 1) + ' needs both `minimal` and `conjugate`');
+      return Object.assign({}, s, { label: g.label || (name(g.minimal) + ' ↔ ' + name(g.conjugate)) });
+    })
+  });
+  return [side('minimal'), side('conjugate')];
+}
+
+export async function mount(fig) {
+  const stage = fig.querySelector('.obj-stage');
+  const status = fig.querySelector('.obj-status');
+  const src = fig.dataset.src;
+  const say = (t) => { if (status) { status.textContent = t; status.hidden = !t; } };
+  const conj = fig.dataset.conjugate ? JSON.parse(fig.dataset.conjugate) : null;   // { src2, labels: [a, b], arcs: [{id, label}] }
+
+  say('Downloading…');
+  const get = async (u) => {
+    const res = await fetch(u);
+    if (!res.ok) throw new Error('HTTP ' + res.status + (conj ? ' (' + u.split('/').pop() + ')' : ''));
+    return res.text();
+  };
+  const texts = await Promise.all(conj ? [get(src), get(conj.src2)] : [get(src)]);
+  say('Preparing the surface… (' + fmt(texts.reduce((n, t) => n + t.length, 0)) + ')');
+  await new Promise((r) => setTimeout(r, 30));   // let the browser paint the message
+  const geoms = texts.map(parseOBJ);
+
+  // symmetries: one group per view (in conjugate mode, from the pairs)
+  let syms = geoms.map(() => null);
+  if (fig.dataset.symmetry) {
+    try {
+      const raw = JSON.parse(fig.dataset.symmetry);
+      const cfgs = conj ? splitPairs(raw) : [raw];
+      syms = geoms.map((g, i) => makeSymmetry(cfgs[i], g));
+    } catch (e) { console.warn('Symmetry ignored: ' + e.message); syms = geoms.map(() => null); }
+  }
+
+  // colours of the arcs: by name, in the order of the first OBJ (the names must be the same in both files)
+  let arcColors = null, arcInfo = null;
+  if (conj) {
+    const names = [];
+    geoms.forEach((g) => (g.userData.arcs || []).forEach((a) => { if (!names.includes(a.name)) names.push(a.name); }));
+    geoms.forEach((g, i) => names.forEach((nm) => {
+      if (!(g.userData.arcs || []).some((a) => a.name === nm)) console.warn('The arc "' + nm + '" is not in the ' + (i ? 'conjugate' : 'minimal') + ' OBJ');
+    }));
+    arcColors = new Map(names.map((nm, i) => [nm, ARC_COLORS[i % ARC_COLORS.length]]));
+    const labels = new Map((conj.arcs || []).map((a) => [a.id, a.label]));
+    arcInfo = { names, colors: arcColors, labels };
+  }
+
+  stage.querySelector('.obj-poster')?.remove();
+  let hosts = [stage];
+  if (conj) {
+    stage.classList.add('is-conjugate');
+    hosts = (conj.labels || ['Minimal surface', 'Conjugate surface']).slice(0, 2).map((t) => {
+      const pane = el('div', 'obj-pane');
+      pane.append(el('span', 'obj-pane-label', t));
+      stage.append(pane);
+      return pane;
+    });
+  }
+  const views = geoms.map((g, i) => createView({
+    fig, host: hosts[i], geometry: g, sym: syms[i], arcColors, far: !!conj,
+    label: conj ? (fig.dataset.label || '3D surface') + ' — ' + hosts[i].querySelector('.obj-pane-label').textContent.toLowerCase() : null
+  }));
+  const ctx = views[0];
+  ctx.views = views;
+  ctx.panelHost = stage;
+  ctx.arcInfo = arcInfo;
+  say('');
+
+  // cameras of the two panes follow each other (same direction, same relative distance); the button of the toolbar unlinks them
+  const state = { linked: true, spin: false };
+  if (views.length === 2) {
+    let busy = false;
+    const copyCamera = (a, b) => {
+      const off = a.camera.position.clone().sub(a.controls.target).multiplyScalar(b.radius / a.radius);
+      b.camera.position.copy(b.controls.target).add(off);
+      b.controls.update();
+    };
+    views.forEach((a, i) => a.controls.addEventListener('change', () => {
+      if (!state.linked || busy) return;
+      busy = true;
+      try { copyCamera(a, views[1 - i]); } finally { busy = false; }
+    }));
+    state.syncNow = () => { busy = true; try { copyCamera(views[0], views[1]); } finally { busy = false; } };
+  }
+  // with linked cameras only the first one rotates by itself (the other follows it)
+  const applySpin = () => views.forEach((v, i) => { v.controls.autoRotate = state.spin && (!state.linked || i === 0); });
+
+  // toolbar
+  const bar = fig.querySelector('.obj-toolbar');
+  bar.hidden = false;
+  if (views.length === 2) {
+    const link = el('button', null, 'Link cameras');
+    link.type = 'button'; link.dataset.act = 'link'; link.setAttribute('aria-pressed', 'true');
+    link.title = 'Move both views together';
+    bar.querySelector('[data-act="spin"]').after(link);
+  }
+  bar.addEventListener('click', (ev) => {
+    const b = ev.target.closest('button[data-act]');
+    if (!b) return;
+    const act = b.dataset.act;
+    if (act === 'reset') { views.forEach((v) => v.resetView()); }
+    if (act === 'wire') { const w = !views[0].materials[0].wireframe; views.forEach((v) => v.materials.forEach((m) => { m.wireframe = w; })); b.setAttribute('aria-pressed', w); }
+    if (act === 'spin') { state.spin = !state.spin; applySpin(); b.setAttribute('aria-pressed', state.spin); }
+    if (act === 'link') { state.linked = !state.linked; if (state.linked) state.syncNow(); applySpin(); b.setAttribute('aria-pressed', state.linked); }
+    if (act === 'full') { document.fullscreenElement ? document.exitFullscreen() : fig.requestFullscreen?.(); }
+  });
+  document.addEventListener('fullscreenchange', () => views.forEach((v) => v.resize()));
   buildPanel(ctx);
 }
 
@@ -534,7 +694,7 @@ function section(title, open) {
 }
 
 function buildPanel(ctx) {
-  const { stage } = ctx;
+  const stage = ctx.panelHost || ctx.stage;
   const panel = el('div', 'obj-panel');
   panel.setAttribute('role', 'group');
   panel.setAttribute('aria-label', 'Viewer options');
@@ -553,8 +713,9 @@ function buildPanel(ctx) {
   stage.append(panel, reopen);
 
   if (ctx.sym) body.append(symmetrySection(ctx));
+  if (ctx.arcInfo && ctx.arcInfo.names.length) body.append(arcsSection(ctx));
   body.append(clipSection(ctx));
-  if (ctx.curvature) body.append(colourSection(ctx));
+  if (ctx.curvature && ctx.views.length === 1) body.append(colourSection(ctx));   // not in the conjugate mode
   body.append(appearanceSection(ctx), imageSection(ctx));
 
   // collapse / hide
@@ -567,7 +728,7 @@ function buildPanel(ctx) {
   });
   btnClose.addEventListener('click', () => { panel.hidden = true; reopen.hidden = false; });
   reopen.addEventListener('click', () => { panel.hidden = false; reopen.hidden = true; keepInside(); });
-  if (stage.clientWidth < 560) btnCollapse.click();   // small screens: start collapsed
+  if (stage.clientWidth < 560 || ctx.views.length > 1) btnCollapse.click();   // small screens, and the conjugate mode (two panes): start collapsed
 
   // drag by the header
   let drag = null;
@@ -598,81 +759,112 @@ function buildPanel(ctx) {
   new ResizeObserver(() => { if (!panel.hidden) keepInside(); }).observe(stage);
 }
 
-// --- Symmetries: which generators are applied to the fragment ---
+// --- Symmetries: which generators are applied to the fragment (in conjugate mode, to both fragments: pair i of the two lists) ---
 function symmetrySection(ctx) {
-  const { sym, symState } = ctx;
+  const views = ctx.views;
   const sec = section('Symmetries', true);
   const info = el('p', 'obj-note');
-  const update = () => {
-    const a = sym.assemble(symState.mask, ctx.center);
-    symState.count = a.count; symState.truncated = a.truncated;
-    ctx.setGeometry(a.geometry);
-    info.textContent = a.count + (a.count === 1 ? ' copy' : ' copies') + ' of the piece'
-      + (a.truncated ? ' (limited: the group is too large to show completely)' : '') + '.';
+  const describe = () => {
+    const n = views.map((v) => v.symState.count + (v.symState.count === 1 ? ' copy' : ' copies'));
+    info.textContent = (views.length > 1 ? 'Minimal: ' + n[0] + ' · conjugate: ' + n[1] + ' of the pieces' : n[0] + ' of the piece')
+      + (views.some((v) => v.symState.truncated) ? ' (limited: the group is too large to show completely).' : '.');
   };
-  const boxes = sym.gens.map((g, i) => {
-    const cb = check(g.label, true, (v) => { symState.mask[i] = v; update(); });
+  const update = () => {
+    views.forEach((v) => {
+      const a = v.sym.assemble(v.symState.mask, v.center);
+      v.symState.count = a.count; v.symState.truncated = a.truncated;
+      v.setGeometry(a.geometry, a.arcs);
+    });
+    describe();
+  };
+  const boxes = ctx.sym.gens.map((g, i) => {
+    const cb = check(g.label, true, (on) => { views.forEach((v) => { v.symState.mask[i] = on; }); update(); });
     sec.body.append(cb);
     return cb;
   });
-  const swapCb = check('Swap the face colours on mirrored copies', symState.swap, (v) => {
-    symState.swap = v;
-    if (!ctx.vertexOn) ctx.applyColours();
+  const swapCb = check('Swap the face colours on mirrored copies', ctx.symState.swap, (on) => {
+    views.forEach((v) => { v.symState.swap = on; if (!v.vertexOn) v.applyColours(); });
   });
   swapCb.title = 'Copies made by an orientation-reversing symmetry (reflection, inversion…) show the pink side where the original shows the blue one';
   sec.body.append(swapCb);
   const row = el('div', 'obj-btnrow');
   const bAll = el('button', 'obj-sec-reset', 'Full surface'); bAll.type = 'button';
   const bOne = el('button', 'obj-sec-reset', 'Piece only'); bOne.type = 'button';
-  const setAll = (v) => { boxes.forEach((b, i) => { b.input.checked = v; symState.mask[i] = v; }); update(); };
+  const setAll = (on) => { boxes.forEach((b, i) => { b.input.checked = on; views.forEach((v) => { v.symState.mask[i] = on; }); }); update(); };
   bAll.addEventListener('click', () => setAll(true));
   bOne.addEventListener('click', () => setAll(false));
   row.append(bAll, bOne);
   sec.body.append(row, info);
-  info.textContent = symState.count + ' copies of the piece' + (symState.truncated ? ' (limited: the group is too large to show completely).' : '.');
+  describe();
   return sec;
 }
 
-// --- Cut with half-spaces perpendicular to the axes, with visible planes ---
+// --- Corresponding curves (conjugate mode): colour legend and switch ---
+function arcsSection(ctx) {
+  const { names, colors, labels } = ctx.arcInfo;
+  const sec = section('Corresponding curves', true);
+  sec.body.append(check('Colour the corresponding curves', true, (on) => ctx.views.forEach((v) => v.setArcsVisible(on))));
+  // the legend stays visible under the views (not inside the panel)
+  const list = el('ul', 'obj-arcs');
+  list.setAttribute('aria-label', 'Corresponding curves: curves of the same colour correspond to each other under the conjugation');
+  names.forEach((nm) => {
+    const li = el('li');
+    const sw = el('span', 'obj-swatch'); sw.style.background = colors.get(nm); sw.setAttribute('aria-hidden', 'true');
+    li.append(sw, el('span', null, labels.get(nm) || nm));
+    list.append(li);
+  });
+  ctx.fig.querySelector('.obj-toolbar').before(list);
+  sec.body.append(el('p', 'obj-note', 'Curves of the same colour correspond to each other under the conjugation (legend under the views).'));
+  return sec;
+}
+
+// --- Cut with half-spaces perpendicular to the axes, with visible planes (in every view; in conjugate mode the position is
+//     a fraction of the extent of each surface) ---
 function clipSection(ctx) {
-  const { box, center, size } = ctx;
+  const views = ctx.views;
   const sec = section('Cut with planes', !ctx.sym);
   const axes = ['x', 'y', 'z'];
-  const state = axes.map((a, i) => ({ a, i, on: false, keepLow: true, c: 0, plane: new Plane() }));
-  const lo = [box.min.x - center.x, box.min.y - center.y, box.min.z - center.z];
-  const hi = [box.max.x - center.x, box.max.y - center.y, box.max.z - center.z];
-  const off = [center.x, center.y, center.z];
-  const dims = [size.x, size.y, size.z];
+  const geo = views.map((v) => ({
+    lo: [v.box.min.x - v.center.x, v.box.min.y - v.center.y, v.box.min.z - v.center.z],
+    hi: [v.box.max.x - v.center.x, v.box.max.y - v.center.y, v.box.max.z - v.center.z],
+    off: [v.center.x, v.center.y, v.center.z],
+    dims: [v.size.x, v.size.y, v.size.z]
+  }));
+  const state = axes.map((a, i) => ({ a, i, on: false, keepLow: true, frac: 0.5, per: views.map(() => ({ plane: new Plane(), quad: null, c: 0 })) }));
   let showPlanes = true;
 
   // visible planes: translucent quad + outline, same colour as the axis
-  state.forEach((s) => {
+  state.forEach((s) => s.per.forEach((p, vi) => {
     const g = new PlaneGeometry(1, 1);
     if (s.i === 0) g.rotateY(Math.PI / 2);
     if (s.i === 1) g.rotateX(Math.PI / 2);
     const m = new Mesh(g, new MeshBasicMaterial({ color: AXIS_COLORS[s.i], transparent: true, opacity: 0.16, side: DoubleSide, depthWrite: false }));
-    const sc = dims.map((d) => d * 1.12 || 1);
+    const sc = geo[vi].dims.map((d) => d * 1.12 || 1);
     sc[s.i] = 1;
     m.scale.set(sc[0], sc[1], sc[2]);
     const edge = new LineSegments(new EdgesGeometry(g), new LineBasicMaterial({ color: AXIS_COLORS[s.i], transparent: true, opacity: 0.85 }));
     m.add(edge);
     m.visible = false;
     m.renderOrder = 5;
-    ctx.scene.add(m);
-    s.quad = m;
-  });
+    views[vi].scene.add(m);
+    p.quad = m;
+  }));
 
   function apply() {
-    ctx.setClip(state.filter((s) => s.on).map((s) => s.plane));
-    state.forEach((s) => { s.quad.visible = s.on && showPlanes; });
+    views.forEach((v, vi) => v.setClip(state.filter((s) => s.on).map((s) => s.per[vi].plane)));
+    state.forEach((s) => s.per.forEach((p) => { p.quad.visible = s.on && showPlanes; }));
   }
   function updatePlane(s) {
     // keep x <= c  ->  normal -e, constant c ;  keep x >= c  ->  normal e, constant -c
-    s.plane.normal.set(0, 0, 0);
-    s.plane.normal.setComponent(s.i, s.keepLow ? -1 : 1);
-    s.plane.constant = s.keepLow ? s.c : -s.c;
-    s.quad.position.set(0, 0, 0);
-    s.quad.position.setComponent(s.i, s.c);
+    s.per.forEach((p, vi) => {
+      const g = geo[vi];
+      p.c = g.lo[s.i] + (g.hi[s.i] - g.lo[s.i]) * s.frac;
+      p.plane.normal.set(0, 0, 0);
+      p.plane.normal.setComponent(s.i, s.keepLow ? -1 : 1);
+      p.plane.constant = s.keepLow ? p.c : -p.c;
+      p.quad.position.set(0, 0, 0);
+      p.quad.position.setComponent(s.i, p.c);
+    });
   }
 
   state.forEach((s) => {
@@ -686,10 +878,10 @@ function clipSection(ctx) {
     rng.setAttribute('aria-label', 'Position of the plane ' + s.a + ' = c');
     const val = el('output', 'obj-val');
     const sync = () => {
-      s.c = lo[s.i] + (hi[s.i] - lo[s.i]) * rng.value / 1000;
-      val.textContent = (s.c + off[s.i]).toFixed(2);
-      side.textContent = s.a + (s.keepLow ? ' ≤' : ' ≥');
+      s.frac = rng.value / 1000;
       updatePlane(s);
+      val.textContent = (s.per[0].c + geo[0].off[s.i]).toFixed(2);
+      side.textContent = s.a + (s.keepLow ? ' ≤' : ' ≥');
     };
     cb.addEventListener('change', () => { s.on = cb.checked; rng.disabled = !cb.checked; row.classList.toggle('is-on', cb.checked); apply(); });
     rng.addEventListener('input', sync);
@@ -705,6 +897,7 @@ function clipSection(ctx) {
   reset.type = 'button';
   reset.addEventListener('click', () => sec.querySelectorAll('.obj-clip input[type=checkbox]:checked').forEach((c) => c.click()));
   sec.body.append(showCb, reset);
+  if (views.length > 1) sec.body.append(el('p', 'obj-note', 'The position is a fraction of the extent of each surface; the value shown is that of the minimal one.'));
   return sec;
 }
 
@@ -777,9 +970,10 @@ function colourSection(ctx) {
   return sec;
 }
 
-// --- Background, axes, opacity, boundary ---
+// --- Background, axes, opacity, boundary (applied to every view) ---
 function appearanceSection(ctx) {
-  const { stage, scene, materials, size, center, box, radius } = ctx;
+  const views = ctx.views;
+  const stage = ctx.panelHost || ctx.stage;
   const sec = section('Appearance', false);
 
   // opacity
@@ -790,11 +984,11 @@ function appearanceSection(ctx) {
   opR.addEventListener('input', () => {
     const o = opR.value / 100;
     opV.textContent = opR.value + '%';
-    materials.forEach((m) => { const t = o < 1; if (m.transparent !== t) m.needsUpdate = true; m.transparent = t; m.opacity = o; m.depthWrite = !t; });
+    views.forEach((v) => v.materials.forEach((m) => { const t = o < 1; if (m.transparent !== t) m.needsUpdate = true; m.transparent = t; m.opacity = o; m.depthWrite = !t; }));
   });
   op.append(opLab, opR, opV);
 
-  // background
+  // background (of the whole stage)
   const bgRow = el('div', 'obj-row');
   bgRow.append(el('span', 'obj-row-label', 'Background'));
   const bgSel = el('select', 'obj-select');
@@ -806,90 +1000,108 @@ function appearanceSection(ctx) {
   });
   bgRow.append(bgSel);
 
-  // axes (hidden at start)
-  const axes = new Group();
-  axes.visible = false;
-  const O = [-center.x, -center.y, -center.z];                       // the origin of the original coordinates
-  const lo = [box.min.x - center.x, box.min.y - center.y, box.min.z - center.z];
-  const hi = [box.max.x - center.x, box.max.y - center.y, box.max.z - center.z];
-  const m = radius * 0.12;
-  ['x', 'y', 'z'].forEach((a, i) => {
-    const a0 = Math.min(lo[i], O[i]) - m, a1 = Math.max(hi[i], O[i]) + m;
-    const p = [O[0], O[1], O[2], O[0], O[1], O[2]];
-    p[i] = a0; p[3 + i] = a1;
-    const lg = new BufferGeometry();
-    lg.setAttribute('position', new Float32BufferAttribute(p, 3));
-    axes.add(new LineSegments(lg, new LineBasicMaterial({ color: AXIS_COLORS[i] })));
-    // label
-    const cv = document.createElement('canvas'); cv.width = cv.height = 64;
-    const c2 = cv.getContext('2d');
-    c2.fillStyle = AXIS_COLORS[i]; c2.font = 'italic 600 44px serif'; c2.textAlign = 'center'; c2.textBaseline = 'middle';
-    c2.fillText(a, 32, 34);
-    const sp = new Sprite(new SpriteMaterial({ map: new CanvasTexture(cv), depthTest: false, transparent: true }));
-    const q = [O[0], O[1], O[2]]; q[i] = a1 + m * 0.8;
-    sp.position.set(q[0], q[1], q[2]);
-    sp.scale.set(m * 1.4, m * 1.4, 1);
-    sp.renderOrder = 10;
-    axes.add(sp);
-  });
-  scene.add(axes);
-  const axCb = check('Show axes', false, (v) => { axes.visible = v; });
+  // axes and boundary: one set per view
+  const parts = views.map((v) => {
+    const { scene, size, center, box, radius } = v;
+    const axes = new Group();
+    axes.visible = false;
+    const O = [-center.x, -center.y, -center.z];                       // the origin of the original coordinates
+    const lo = [box.min.x - center.x, box.min.y - center.y, box.min.z - center.z];
+    const hi = [box.max.x - center.x, box.max.y - center.y, box.max.z - center.z];
+    const m = radius * 0.12;
+    ['x', 'y', 'z'].forEach((a, i) => {
+      const a0 = Math.min(lo[i], O[i]) - m, a1 = Math.max(hi[i], O[i]) + m;
+      const p = [O[0], O[1], O[2], O[0], O[1], O[2]];
+      p[i] = a0; p[3 + i] = a1;
+      const lg = new BufferGeometry();
+      lg.setAttribute('position', new Float32BufferAttribute(p, 3));
+      axes.add(new LineSegments(lg, new LineBasicMaterial({ color: AXIS_COLORS[i] })));
+      // label
+      const cv = document.createElement('canvas'); cv.width = cv.height = 64;
+      const c2 = cv.getContext('2d');
+      c2.fillStyle = AXIS_COLORS[i]; c2.font = 'italic 600 44px serif'; c2.textAlign = 'center'; c2.textBaseline = 'middle';
+      c2.fillText(a, 32, 34);
+      const sp = new Sprite(new SpriteMaterial({ map: new CanvasTexture(cv), depthTest: false, transparent: true }));
+      const q = [O[0], O[1], O[2]]; q[i] = a1 + m * 0.8;
+      sp.position.set(q[0], q[1], q[2]);
+      sp.scale.set(m * 1.4, m * 1.4, 1);
+      sp.renderOrder = 10;
+      axes.add(sp);
+    });
+    scene.add(axes);
 
-  // boundary
-  let bLines = null;
-  const hasB = () => { const t = topology(ctx.geometry); return t.ok && t.bEdges.length > 0; };
-  function ensureBoundary() {
-    if (bLines) return bLines;
-    const topo = topology(ctx.geometry);
-    const P = ctx.geometry.attributes.position.array, e = topo.bEdges;
-    const pos = new Float32Array(e.length * 3);
-    for (let k = 0; k < e.length; k++) for (let c = 0; c < 3; c++) pos[3 * k + c] = P[3 * e[k] + c];
-    const g = new LineSegmentsGeometry();
-    g.setPositions(pos);
-    const mat = new LineMaterial({ color: 0xe8a317, linewidth: 3, worldUnits: false });
-    mat.resolution.set(stage.clientWidth, stage.clientHeight);
-    ctx.lineMats.push(mat);
-    ctx.addClipTarget(mat);
-    bLines = new LineSegments2(g, mat);
-    bLines.visible = false;
-    scene.add(bLines);
-    return bLines;
-  }
-  const bdCb = check('Highlight the boundary', false, (v) => { ensureBoundary().visible = v; });
-  const onlyCb = check('Boundary only (hide the surface)', false, (v) => {
-    if (v) { bdCb.input.checked = true; ensureBoundary().visible = true; }
-    ctx.meshes.forEach((o) => { o.visible = !v; });
+    let bLines = null;
+    const hasB = () => { const t = topology(v.geometry); return t.ok && t.bEdges.length > 0; };
+    function ensureBoundary() {
+      if (bLines) return bLines;
+      const topo = topology(v.geometry);
+      const P = v.geometry.attributes.position.array, e = topo.bEdges;
+      const pos = new Float32Array(e.length * 3);
+      for (let k = 0; k < e.length; k++) for (let c = 0; c < 3; c++) pos[3 * k + c] = P[3 * e[k] + c];
+      const g = new LineSegmentsGeometry();
+      g.setPositions(pos);
+      const mat = new LineMaterial({ color: 0xe8a317, linewidth: 3, worldUnits: false });
+      mat.resolution.set(v.host.clientWidth, v.host.clientHeight);
+      v.lineMats.push(mat);
+      v.addClipTarget(mat);
+      bLines = new LineSegments2(g, mat);
+      bLines.visible = false;
+      scene.add(bLines);
+      return bLines;
+    }
+    return {
+      v, hasB, ensureBoundary,
+      setAxes(on) { axes.visible = on; },
+      setBoundary(on) { ensureBoundary().visible = on; },
+      setOnly(on) { v.meshes.forEach((m) => { m.visible = !on; }); },
+      reset() { if (bLines) { scene.remove(bLines); bLines.geometry.dispose(); bLines = null; } }
+    };
+  });
+
+  const axCb = check('Show axes', false, (on) => parts.forEach((p) => p.setAxes(on)));
+  const bdCb = check('Highlight the boundary', false, (on) => parts.forEach((p) => { if (p.hasB()) p.setBoundary(on); }));
+  const onlyCb = check('Boundary only (hide the surface)', false, (on) => {
+    if (on) { bdCb.input.checked = true; parts.forEach((p) => { if (p.hasB()) p.setBoundary(true); }); }
+    parts.forEach((p) => p.setOnly(on));
   });
   const syncBoundary = () => {
-    const ok = hasB();
+    const ok = parts.some((p) => p.hasB());
     bdCb.input.disabled = !ok; onlyCb.input.disabled = !ok;
     bdCb.querySelector('label').textContent = ok ? 'Highlight the boundary' : 'Highlight the boundary (closed surface)';
   };
   syncBoundary();
-  ctx.listeners.push(() => {
-    if (bLines) { scene.remove(bLines); bLines.geometry.dispose(); bLines = null; }
+  parts.forEach((p) => p.v.listeners.push(() => {
+    p.reset();
     syncBoundary();
-    if (bdCb.input.checked && hasB()) ensureBoundary().visible = true;
-  });
+    if (bdCb.input.checked && p.hasB()) p.setBoundary(true);
+  }));
 
   sec.body.append(op, bgRow, axCb, bdCb, onlyCb);
   return sec;
 }
 
-// --- Save a PNG of the current view ---
+// --- Save a PNG of the current view (in conjugate mode: both panes, side by side or one above the other as on screen) ---
 function imageSection(ctx) {
   const sec = section('Image', false);
   const btn = el('button', 'obj-sec-reset', 'Save as PNG');
   btn.type = 'button';
   btn.addEventListener('click', () => {
-    const { renderer, scene, camera, canvas } = ctx;
-    renderer.render(scene, camera);                       // the drawing buffer is only valid right after a render
+    const views = ctx.views;
+    views.forEach((v) => v.renderer.render(v.scene, v.camera));     // the drawing buffer is only valid right after a render
+    const cv = views.map((v) => v.canvas);
+    const stacked = views.length > 1 && views[1].host.getBoundingClientRect().top > views[0].host.getBoundingClientRect().top + 4;
+    const gap = views.length > 1 ? 8 : 0;
     const out = document.createElement('canvas');
-    out.width = canvas.width; out.height = canvas.height;
+    out.width = stacked ? Math.max(...cv.map((c) => c.width)) : cv.reduce((n, c) => n + c.width, 0) + gap * (cv.length - 1);
+    out.height = stacked ? cv.reduce((n, c) => n + c.height, 0) + gap * (cv.length - 1) : Math.max(...cv.map((c) => c.height));
     const g = out.getContext('2d');
     const bg = BG[ctx.bg];
     if (bg) { g.fillStyle = bg; g.fillRect(0, 0, out.width, out.height); }
-    g.drawImage(canvas, 0, 0);
+    let x = 0, y = 0;
+    cv.forEach((c) => {
+      g.drawImage(c, x, y);
+      if (stacked) y += c.height + gap; else x += c.width + gap;
+    });
     out.toBlob((blob) => {
       if (!blob) return;
       const a = document.createElement('a');

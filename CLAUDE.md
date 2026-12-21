@@ -96,6 +96,10 @@ la conversación con la persona usuaria, en español. Estilo formal: Source Seri
   `[symmetry]` (pieza con `role = "piece"`, generadores reflection/rotation/inversion/translation/matrix; `swap_colors`).
   Entradas de ejemplo: catenoid, catenoid-wedge, schwarz-p-s2xr, self-shrinker-genus-1/4. `curvature = false` oculta el color por
   curvatura cuando la métrica del modelo no es euclídea.
+  **Modo conjugado** (TASK-33): `[conjugate]` en el frontmatter + dos `[[file]]` con `role = "minimal"` / `"conjugate"`; el shortcode `obj` pone `data-conjugate`
+  y `mount()` crea dos `createView()` (cada una con su canvas, cámara y OrbitControls) que comparten un único panel (`ctx.views`; las secciones de simetrías, cortes, apariencia e imagen actúan sobre todas las vistas).
+  Arcos correspondientes = polilíneas `l` con `g nombre` en los dos OBJ (`parseOBJ` → `geometry.userData.arcs`), coloreados por nombre con paleta Okabe-Ito y leyenda bajo los paneles; simetrías por pares (`minimal`/`conjugate` en cada `[[symmetry.generator]]`);
+  cámaras enlazadas con botón «Link cameras»; sin «Colour by function»; PNG compuesto. Ejemplo (borrador): `content/gallery/helicoid-catenoid`, OBJ con `tools/make-conjugate-example.py`. Ver README.
 * **Logo** (TASK-29): símbolo `\mathcal{H}` generado con LaTeX (`tools/logo/logo.tex`, `tools/make-logo.sh` → `logo.pdf` como fuente, `img/logo-h.svg` y `favicon.svg`). Se publica como SVG (path, un color) y no como PDF, porque el navegador no usa PDF como imagen/máscara/favicon; va como fichero, no incrustado en el CSS. La cabecera lo pinta como máscara (`.brand-mark::before`, color según claro/oscuro). Si cambia, regenerar también `og-default.png` (`tools/make-og-image.py`).
 * **Iconos**: máscaras SVG en `icons.css`, generado por `tools/build-icons.py` desde `tools/icon-sources/`: solo los SVG usados
   (Font Awesome Free, Academicons, Material Design Icons) y `custom/` para SVG propios; los conjuntos completos están en

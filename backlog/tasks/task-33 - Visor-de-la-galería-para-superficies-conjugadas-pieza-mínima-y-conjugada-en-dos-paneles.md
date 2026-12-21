@@ -3,9 +3,10 @@ id: TASK-33
 title: >-
   Visor de la galería para superficies conjugadas (pieza mínima y conjugada, en
   dos paneles)
-status: To Do
+status: In Progress
 assignee: []
 created_date: '2026-12-11T12:07:13Z'
+updated_date: '2026-12-21T17:47:47Z'
 labels:
   - feature
 dependencies: []
@@ -30,11 +31,28 @@ Aspectos técnicos a evaluar. Reutilizar la lógica existente de generación del
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 Se define y documenta el formato de entrada: dos ficheros OBJ (mínima y conjugada), cómo se etiquetan o declaran los arcos de borde en correspondencia y cómo se declaran las simetrías de cada pieza
-- [ ] #2 El visor muestra dos paneles (lado a lado, apilados en móvil) con la pieza mínima y la conjugada, con cámaras enlazadas o independientes según se decida, y un panel de opciones común
-- [ ] #3 Los arcos del borde se colorean de forma que las curvas del mismo color se corresponden por la conjugación, con una paleta distinguible (también para daltonismo) y leyenda opcional
-- [ ] #4 Las simetrías de las dos piezas se declaran en listas con el mismo orden y longitud; el visor valida que coincidan y aplica la pareja i en ambos paneles con una sola casilla; el orden está documentado en README.md y en el frontmatter de ejemplo
-- [ ] #5 Una entrada de ejemplo (p. ej. helicoide y catenoide) demuestra el modo conjugado, en draft si es ficticia
-- [ ] #6 El modo de un solo panel y las entradas existentes siguen funcionando sin cambios; el PNG exportado puede incluir los dos paneles
+- [x] #1 Se define y documenta el formato de entrada: dos ficheros OBJ (mínima y conjugada), cómo se etiquetan o declaran los arcos de borde en correspondencia y cómo se declaran las simetrías de cada pieza
+- [x] #2 El visor muestra dos paneles (lado a lado, apilados en móvil) con la pieza mínima y la conjugada, con cámaras enlazadas o independientes según se decida, y un panel de opciones común
+- [x] #3 Los arcos del borde se colorean de forma que las curvas del mismo color se corresponden por la conjugación, con una paleta distinguible (también para daltonismo) y leyenda opcional
+- [x] #4 Las simetrías de las dos piezas se declaran en listas con el mismo orden y longitud; el visor valida que coincidan y aplica la pareja i en ambos paneles con una sola casilla; el orden está documentado en README.md y en el frontmatter de ejemplo
+- [x] #5 Una entrada de ejemplo (p. ej. helicoide y catenoide) demuestra el modo conjugado, en draft si es ficticia
+- [x] #6 El modo de un solo panel y las entradas existentes siguen funcionando sin cambios; el PNG exportado puede incluir los dos paneles
 - [ ] #7 obj-viewer.min.js se reconstruye con tools/build-viewer.sh y se versiona; el visor se prueba en claro y oscuro, escritorio y móvil, Safari y Chrome, y el README.md y CLAUDE.md documentan el modo nuevo
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Decisiones (usuario, 2026-12-21): arcos = polilíneas 'l' con grupo 'g nombre' en los dos OBJ + etiquetas opcionales en frontmatter [[conjugate.arc]]; simetrías = pares en una sola tabla ([[symmetry.generator]] con minimal={..} y conjugate={..}); cámaras enlazadas por defecto con casilla; arquitectura = dos vistas (dos canvas/cámaras) con panel común, PNG compuesto con drawImage.
+2. Refactor de viewer.src.js: parseOBJ lee g/o y l (arcos); mount() se divide en createView(); el modo de un panel no cambia.
+3. Modo conjugado: dos paneles lado a lado (apilados en móvil), cámaras enlazadas, secciones del panel (simetrías, cortes, apariencia, imagen) aplicadas a las dos vistas; sin 'Colour by function' en este modo.
+4. Arcos coloreados (paleta Okabe-Ito) + leyenda; simetrías aplicadas también a los arcos.
+5. Script tools/make-conjugate-example.py (catenoide/helicoide con parametrización común) y entrada de ejemplo en draft.
+6. Shortcode obj.html, README y CLAUDE.md; reconstruir obj-viewer.min.js con tools/build-viewer.sh; verificar en navegador (claro/oscuro, móvil).
+<!-- SECTION:PLAN:END -->
+
+## Implementation Notes
+
+<!-- SECTION:NOTES:BEGIN -->
+Implementado: createView() (una vista = canvas+cámara+controles) y mount() con modo conjugado; parseOBJ lee g/l (arcos); simetrías en pares (minimal/conjugate); cámaras enlazadas; PNG compuesto; ejemplo content/gallery/helicoid-catenoid (draft) + tools/make-conjugate-example.py. Verificado en Chrome del panel (claro/oscuro, móvil) y regresión en catenoid-wedge. Pendiente: probar en Safari (AC 7) y que la persona usuaria dé el visto bueno.
+<!-- SECTION:NOTES:END -->

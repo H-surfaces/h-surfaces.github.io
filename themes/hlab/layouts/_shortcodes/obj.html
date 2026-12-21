@@ -1,12 +1,24 @@
 {{- /* Interactive OBJ viewer.
        {{< obj >}}                         first `obj` entry of the frontmatter
        {{< obj file="surface.obj" >}}      an entry of the frontmatter (by `file` or by file name), or any path/URL
+       Conjugate mode (two panes): the frontmatter has a [conjugate] table and two files with role = "minimal" and
+       role = "conjugate"; `{{< obj >}}` then shows both (see README, «Conjugate surfaces»).
        Optional: caption="..." ratio="16/9" autoload="true" color="#aabbcc" (outer side) colorback="#aabbcc" (inner side) */ -}}
 {{- $page := .Page -}}
 {{- $files := partial "fn/surface-files.html" $page -}}
 {{- $want := .Get "file" | default "" -}}
+{{- $conj := false -}}
 {{- $sel := false -}}
-{{- if $want -}}
+{{- $sel2 := false -}}
+{{- if and $page.Params.conjugate (not $want) -}}
+  {{- range $files.obj }}
+    {{- if eq (.role | default "") "minimal" }}{{ $sel = . }}{{ end -}}
+    {{- if eq (.role | default "") "conjugate" }}{{ $sel2 = . }}{{ end -}}
+  {{- end -}}
+  {{- if and $sel $sel2 }}{{ $conj = true }}{{ else }}{{ warnf "%s: [conjugate] needs two [[file]] with role = \"minimal\" and role = \"conjugate\"" $page.File.Path }}{{ $sel = false }}{{ end -}}
+{{- end -}}
+{{- if $conj -}}
+{{- else if $want -}}
   {{- range $files.obj }}{{ if or (eq .file $want) (eq .name $want) }}{{ $sel = . }}{{ end }}{{ end -}}
   {{- if not $sel -}}
     {{- $r := partial "fn/resolve-file.html" (dict "page" $page "path" $want) -}}
@@ -23,15 +35,21 @@
 {{- $colorBack := .Get "colorback" | default "" -}}
 {{- /* symmetries ([symmetry] in the frontmatter) apply only to the file marked role = "piece" */ -}}
 {{- $sym := false -}}
-{{- if and $page.Params.symmetry (eq ($sel.role | default "") "piece") }}{{ $sym = $page.Params.symmetry }}{{ end -}}
+{{- if and $page.Params.symmetry (or $conj (eq ($sel.role | default "") "piece")) }}{{ $sym = $page.Params.symmetry }}{{ end -}}
+{{- $conjData := false -}}
+{{- if $conj -}}
+  {{- $arcs := slice -}}
+  {{- range $page.Params.conjugate.arc }}{{ $arcs = $arcs | append (dict "id" .id "label" (.label | default "" | plainify)) }}{{ end -}}
+  {{- $conjData = dict "src2" $sel2.url "labels" ($page.Params.conjugate.labels | default (slice "Minimal surface" "Conjugate surface")) "arcs" $arcs -}}
+{{- end -}}
 {{- $noCurv := and (isset $page.Params "curvature") (not $page.Params.curvature) -}}
-{{- $caption := .Get "caption" | default (cond (and (gt (len $files.obj) 1) (not $sym)) $sel.caption "") -}}
+{{- $caption := .Get "caption" | default (cond (and (gt (len $files.obj) 1) (not $sym) (not $conj)) $sel.caption "") -}}
 {{- $poster := partial "surface-image.html" (dict "page" $page "image" $page.Params.image "spec" "900x675 q80") -}}
 {{- $autoload := eq (.Get "autoload") "true" -}}
 {{- /* html/template would turn an unknown CSS value into "ZgotmplZ", so validate it and mark it safe */ -}}
 {{- $ratio := .Get "ratio" | default "16 / 10" -}}
 {{- if not (findRE `^[0-9.]+ ?/ ?[0-9.]+$` $ratio) }}{{ $ratio = "16 / 10" }}{{ end -}}
-<figure class="obj-viewer" data-src="{{ $sel.url }}"{{ with $color }} data-color="{{ . }}"{{ end }}{{ with $colorBack }} data-color-back="{{ . }}"{{ end }}{{ with $sym }} data-symmetry="{{ . | jsonify }}"{{ end }}{{ if $noCurv }} data-curvature="false"{{ end }} data-label="3D view: {{ $sel.caption }}"{{ if $autoload }} data-autoload="true"{{ end }} style="--obj-ratio: {{ $ratio | safeCSS }}">
+<figure class="obj-viewer" data-src="{{ $sel.url }}"{{ with $color }} data-color="{{ . }}"{{ end }}{{ with $colorBack }} data-color-back="{{ . }}"{{ end }}{{ with $sym }} data-symmetry="{{ . | jsonify }}"{{ end }}{{ with $conjData }} data-conjugate="{{ . | jsonify }}"{{ end }}{{ if $noCurv }} data-curvature="false"{{ end }} data-label="3D view: {{ if $conj }}{{ $page.Title | plainify }}{{ else }}{{ $sel.caption }}{{ end }}"{{ if $autoload }} data-autoload="true"{{ end }} style="--obj-ratio: {{ $ratio | safeCSS }}">
   <div class="obj-stage">
     <div class="obj-poster"{{ with $poster }} style="background-image:url('{{ . }}')"{{ end }}>
       <button type="button" class="obj-load button">{{ partial "icon.html" "cube" }} Load interactive 3D model{{ with $sel.size }} ({{ . }}){{ end }}</button>
