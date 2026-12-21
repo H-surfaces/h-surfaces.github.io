@@ -3,10 +3,10 @@ id: TASK-36
 title: >-
   Evaluar cómo organizar la galería de superficies: relaciones entre entradas y
   clasificación
-status: In Progress
+status: Done
 assignee: []
 created_date: '2026-12-15T15:38:04Z'
-updated_date: '2026-12-21T19:16:44Z'
+updated_date: '2026-12-21T19:34:39Z'
 labels:
   - galería
   - diseño
@@ -44,3 +44,9 @@ Implementación: 1) data/surface_classes.toml ([[space]], [[kind]] con color, [[
 <!-- SECTION:NOTES:BEGIN -->
 Implementado: data/surface_classes.toml, fn/surface-class.html, fn/related-surfaces.html, gallery-filter.html (chips por criterio), tarjeta y ficha con espacio/tipo/género, bloques Same family / Related surfaces, 6 entradas migradas (category → kind/space/genus/family/related), README y CLAUDE.md. Taxonomías de Hugo: TASK-39. Para TASK-1.3: usar kind/space/genus/family/related en las entradas reales (vocabulario en data/surface_classes.toml). Para TASK-33: el par conjugado es una entrada propia con related hacia las superficies individuales.
 <!-- SECTION:NOTES:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Galería: una entrada por superficie, clasificada con kind, space, genus, family y related (vocabulario en data/surface_classes.toml; category obsoleto = kind, con aviso). Fichas con «Same family» y «Related surfaces»; /gallery/ filtra con una fila de chips por criterio (Space, Type), combinadas con AND y estado en el hash, sin JS adicional al existente. Seis entradas de ejemplo migradas; README y CLAUDE.md actualizados. Verificado en el navegador (filtros, combinaciones sin resultados, bloque de familia) y con build limpio. Sin taxonomías de Hugo por decisión del usuario: TASK-39. Notas para TASK-1.3 (entradas reales) y TASK-33 (par conjugado como entrada propia con related).
+<!-- SECTION:FINAL_SUMMARY:END -->
