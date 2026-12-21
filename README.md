@@ -179,6 +179,9 @@ lectura se calcula siempre automáticamente.
 * Portada del blog: bloque «Latest posts» (`params.blog.latestCount`) y archivo por años con filtro por
   categoría.
 
+**Tablas.** Se escriben en Markdown (`| a | b |`, con `:---:` para alinear) y el tema les da estilo (`.prose table`); admiten fórmulas, y si no caben
+se desplazan en horizontal (`layouts/_markup/render-table.html`).
+
 ### Visor 3D dentro de una entrada
 
 El shortcode `{{< obj >}}` de la galería (ver *Galería de superficies*) también sirve en el cuerpo de una entrada de blog, y en

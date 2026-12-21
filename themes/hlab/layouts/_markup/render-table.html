@@ -1,0 +1,15 @@
+{{- /* Markdown tables: wrapped so that a wide table scrolls sideways instead of widening the page. Styles: `.prose table`. */ -}}
+<div class="table-wrap">
+  <table>
+    <thead>
+    {{- range .THead }}
+      <tr>{{ range . }}<th{{ with .Alignment }} style="{{ printf "text-align: %s" . | safeCSS }}"{{ end }}>{{ .Text }}</th>{{ end }}</tr>
+    {{- end }}
+    </thead>
+    <tbody>
+    {{- range .TBody }}
+      <tr>{{ range . }}<td{{ with .Alignment }} style="{{ printf "text-align: %s" . | safeCSS }}"{{ end }}>{{ .Text }}</td>{{ end }}</tr>
+    {{- end }}
+    </tbody>
+  </table>
+</div>

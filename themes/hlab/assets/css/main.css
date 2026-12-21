@@ -310,6 +310,14 @@ figcaption { font-family: var(--sans); font-size: .88rem; color: var(--muted); m
 .prose blockquote { margin: 1.5rem 0; padding-left: 1.2rem; border-left: 3px solid var(--rule); color: var(--ink-2); font-style: italic; }
 .prose code { font-size: .9em; background: var(--paper-2); padding: .1em .3em; border-radius: 3px; }
 .prose .figure { margin: 2rem 0; }
+/* tables: horizontal rules only (as in the printed journals), header in the sans of the titles */
+.table-wrap { overflow-x: auto; margin: 1.8rem 0; }
+.prose table { width: 100%; border-collapse: collapse; border-block: 2px solid var(--ink); font-size: .95rem; line-height: 1.45; font-variant-numeric: tabular-nums lining-nums; }
+.prose th, .prose td { padding: .55rem .8rem; text-align: left; vertical-align: top; }
+.prose th { font-family: var(--sans); font-weight: 700; vertical-align: bottom; border-bottom: 1px solid var(--ink); }
+.prose tbody tr + tr td { border-top: 1px solid var(--rule); }
+.prose tbody tr:hover { background: var(--accent-soft); }
+@media (max-width: 600px) { .prose table { font-size: .85rem; } .prose th, .prose td { padding: .45rem .35rem; } }
 .team-info { margin-top: 1.5rem; padding: 1rem 1.25rem; background: var(--paper-2); border-radius: var(--radius); font-size: .98rem; max-width: 70ch; }
 .team-info p { margin: 0; }
 .block { padding: 2.5rem 0 1rem; }
@@ -609,7 +617,7 @@ abbr.event-acronym { text-decoration: underline dotted; text-underline-offset: .
 
 /* Interactive OBJ viewer */
 .obj-viewer { --obj-color: #c98a96; --obj-color-back: #5f8fbf; margin: 2rem 0; }
-.obj-stage { position: relative; aspect-ratio: var(--obj-ratio, 16 / 10); max-height: 80vh; min-height: 260px; border: 1px solid var(--rule); border-radius: var(--radius); overflow: hidden; background: radial-gradient(ellipse at 50% 35%, var(--card), var(--paper-2)); }
+.obj-stage { position: relative; width: 100%; aspect-ratio: var(--obj-ratio, 16 / 10); max-height: 80vh; min-height: 260px; border: 1px solid var(--rule); border-radius: var(--radius); overflow: hidden; background: radial-gradient(ellipse at 50% 35%, var(--card), var(--paper-2)); }
 .obj-stage canvas { display: block; touch-action: none; cursor: grab; }
 .obj-stage canvas:active { cursor: grabbing; }
 .obj-poster { position: absolute; inset: 0; display: grid; place-items: center; background-size: cover; background-position: center; }

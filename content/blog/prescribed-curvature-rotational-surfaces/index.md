@@ -68,6 +68,17 @@ The same surface can also be generated from a single piece. Below, only the wedg
 
 {{< obj file="wedge.obj" caption="A wedge of the catenoid and the dihedral group $D_3$ that completes it." >}}
 
+The oldest example of this kind is Delaunay's classification of the rotational surfaces with constant mean curvature:
+
+| Surface | Mean curvature | Generating curve            | Embedded |
+|:--------|:--------------:|:----------------------------|:--------:|
+| Plane    | $H=0$          | a line orthogonal to the axis | yes      |
+| Catenoid | $H=0$          | a catenary                  | yes      |
+| Sphere   | $H\neq 0$      | a semicircle                | yes      |
+| Cylinder | $H\neq 0$      | a line parallel to the axis | yes      |
+| Unduloid | $H\neq 0$      | roulette of an ellipse      | yes      |
+| Nodoid   | $H\neq 0$      | roulette of a hyperbola     | no       |
+
 ## The main idea
 
 Instead of working directly with the generatrix curve, we work with its *geometric linear momentum* with respect to the axis. For many curvature conditions this turns a second-order problem into a first-order ordinary differential equation, which can often be integrated explicitly. This is the starting point of our article on rotational surfaces with prescribed curvatures, and the same technique is extended to Lorentz-Minkowski space in the preprint listed below.
