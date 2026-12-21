@@ -23,7 +23,7 @@
   </header>
 
   <div class="wrap narrow post-body">
-    {{ with .Params.summary }}
+    {{ with .RawSummary }}
     <div class="abstract" aria-label="Summary"><p class="abstract-label">Summary</p><div class="p-summary mf-wrap">{{ . | partial "md.html" }}</div></div>
     {{ end }}
     {{ partial "blog-toc.html" (dict "page" . "refs" (gt (len $refs) 0) "notes" (gt $notes.count 0)) }}

@@ -31,7 +31,7 @@ la conversación con la persona usuaria, en español. Estilo formal: Source Seri
   no se publican. Dentro de `[params]` en `hugo.toml`, `about` debe ir antes de `[params.blog]`.
 * html/template: valores CSS sin validar acaban como `ZgotmplZ` (usar regex + `safeCSS`); `with` cambia el contexto del punto.
 * Python 3 sin numpy; en macOS `sed -i ''`. Los scripts largos se pasan con `python3 - <<'E'`.
-* **Ubicación:** el proyecto vive en `~/Documents/GitHub/h-surfaces.github.io` (repositorio de la organización `h-surfaces`; antes `CMC-web`
+* **Ubicación:** el proyecto vive en `~/Documents/Git repositories/GitHub/h-surfaces.github.io` (repositorio de la organización `h-surfaces`; antes `CMC-web`
   en `~/Documents/Git repositories/GitHub/CMC-web`, cuenta personal, hoy desfasado, y antes `hlab-web` en una carpeta de OwnCloud).
   La carpeta del proyecto es la raíz de Hugo.
 * **El README.md llegó a desaparecer una vez** del disco (no se sabe cómo) y hubo que reconstruirlo: mantener copia/versionar.

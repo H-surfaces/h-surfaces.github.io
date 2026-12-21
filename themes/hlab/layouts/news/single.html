@@ -6,7 +6,7 @@
     <div class="wrap narrow">
       <p class="eyebrow"><a href="{{ "news/" | relURL }}">News</a> · <time class="dt-published" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format ":date_long" }}</time></p>
       <h1>{{ .Title | partial "md.html" }}</h1>
-      {{ with .Params.summary }}<div class="lead p-summary">{{ . | partial "md.html" }}</div>{{ end }}
+      {{ with .RawSummary }}<div class="lead p-summary">{{ . | partial "md.html" }}</div>{{ end }}
     </div>
   </header>
   <div class="wrap narrow">

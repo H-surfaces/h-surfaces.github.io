@@ -15,7 +15,7 @@
       <div>
         <p class="eyebrow"><a href="{{ "projects/" | relURL }}">Projects</a> · {{ $code }}</p>
         <h1>{{ with .Params.acronym }}{{ if ne . $.Title }}<span class="acronym">{{ . }}</span> {{ end }}{{ end }}{{ .Title }}</h1>
-        {{ with .Params.summary }}<div class="lead">{{ . | partial "md.html" }}</div>{{ end }}
+        {{ with .RawSummary }}<div class="lead">{{ . | partial "md.html" }}</div>{{ end }}
       </div>
       {{ if $showStats }}
       <aside class="stat-figures" aria-label="Project in figures">

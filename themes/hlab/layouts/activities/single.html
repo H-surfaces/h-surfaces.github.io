@@ -39,7 +39,7 @@
     </aside>
     <div class="entry-main">
       {{ with .Params.image }}<figure class="entry-image"><img src="{{ . | relURL }}" alt="{{ $.Params.imageCaption | default "" }}">{{ with $.Params.imageCaption }}<figcaption>{{ . }}</figcaption>{{ end }}</figure>{{ end }}
-      {{ $abs := .Params.description | default .Params.summary }}
+      {{ $abs := .Description | default .RawSummary }}
       {{ with $abs }}<div class="abstract p-summary">{{ . | partial "md.html" }}</div>{{ end }}
       <div class="prose e-description">{{ .Content }}</div>
     </div>

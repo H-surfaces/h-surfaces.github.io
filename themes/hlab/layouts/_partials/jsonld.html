@@ -26,7 +26,7 @@
   {{- $super := "" -}}{{- if and (ne $type.key "organization") (or $ev.name $ev.acronym) }}{{ $super = partial "fn/compact.html" (dict "@type" "Event" "name" (partial "plain.html" ($ev.name | default $ev.acronym)) "url" $ev.url) }}{{ end -}}
   {{- $nodes = $nodes | append (partial "fn/compact.html" (dict
       "@type" "Event" "name" (partial "plain.html" .Title) "url" .Permalink
-      "description" (partial "plain.html" (.Params.summary | default .Params.description))
+      "description" (partial "plain.html" (.RawSummary | default .Description))
       "startDate" ($start.Format $fmt) "endDate" ($end.Format $fmt)
       "eventStatus" "https://schema.org/EventScheduled" "eventAttendanceMode" "https://schema.org/OfflineEventAttendanceMode"
       "location" $place "superEvent" $super "image" $img
@@ -41,7 +41,7 @@
   {{- $nodes = $nodes | append (partial "fn/compact.html" (dict
       "@type" (cond (eq .Section "blog") "BlogPosting" "NewsArticle")
       "headline" (partial "plain.html" .Title) "url" .Permalink "mainEntityOfPage" .Permalink
-      "description" (partial "plain.html" (.Params.summary | default .Summary))
+      "description" (partial "plain.html" (.RawSummary | default .Summary))
       "datePublished" (.Date.Format "2006-01-02") "dateModified" (.Lastmod.Format "2006-01-02")
       "author" (cond (gt (len $people) 0) $people $publisher) "publisher" $publisher
       "image" $img "articleSection" .Params.category "inLanguage" "en")) -}}

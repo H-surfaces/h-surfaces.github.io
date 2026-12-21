@@ -14,7 +14,7 @@
       </div>
       {{ partial "draft-badge.html" . }}
       <h2><a href="{{ .RelPermalink }}">{{ with .Params.acronym }}{{ if ne . $pg.Title }}<span class="acronym">{{ . }}</span> {{ end }}{{ end }}{{ .Title }}</a></h2>
-      <div class="project-summary">{{ .Params.summary | default .Summary | partial "md.html" }}</div>
+      <div class="project-summary">{{ .RawSummary | default .Summary | partial "md.html" }}</div>
       {{ with .Params.financialSupport }}
       <ul class="mini-logos">{{ range . }}<li><img src="{{ .logo | relURL }}" alt="{{ .institution }}" loading="lazy"></li>{{ end }}</ul>
       {{ end }}

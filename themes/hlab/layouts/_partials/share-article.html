@@ -33,7 +33,7 @@
     <button type="button" class="chip" data-copy="bibtex-text">Copy BibTeX</button>
     <button type="button" class="chip" data-copy-url="{{ $p.Permalink }}">Copy link</button>
     {{- /* mailto: needs %20 for spaces ("+" would show up literally) */ -}}
-    {{- $sum := "" -}}{{- with $p.Params.summary }}{{ $sum = partial "plain.html" . }}{{ end -}}
+    {{- $sum := "" -}}{{- with $p.RawSummary }}{{ $sum = partial "plain.html" . }}{{ end -}}
     {{- $mailBody := cond (ne $sum "") (printf "%s\n\n%s" $sum $p.Permalink) $p.Permalink -}}
     {{- $mailSubject := $plainTitle | urlquery | replaceRE `\+` "%20" -}}
     {{- $mailBodyQ := $mailBody | urlquery | replaceRE `\+` "%20" -}}

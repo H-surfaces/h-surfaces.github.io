@@ -41,7 +41,7 @@
   </header>
 
   <div class="wrap surface-wrap post-body">
-    {{ with .Params.summary }}
+    {{ with .RawSummary }}
     <div class="abstract" aria-label="Summary"><p class="abstract-label">Summary</p>{{ . | partial "md.html" }}</div>
     {{ end }}
 

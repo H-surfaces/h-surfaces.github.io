@@ -12,7 +12,7 @@
       {{- with $p.Params.category }}
       <category>{{ . }}</category>
       {{- end }}
-      {{- $sum := $p.Params.summary | default $p.Summary | plainify | htmlUnescape | strings.TrimSpace -}}
+      {{- $sum := $p.RawSummary | default $p.Summary | plainify | htmlUnescape | strings.TrimSpace -}}
       {{- with $sum }}
       <description>{{ partial "plain.html" . }}</description>
       {{- end }}

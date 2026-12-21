@@ -3,7 +3,7 @@
 {{- $title := partial "plain.html" .Title -}}
 <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ $title }} · {{ site.Title }}{{ end }}</title>
 {{- $desc := "" -}}
-{{- with .Params.summary }}{{ $desc = partial "plain.html" . }}{{ else }}{{ with .Description }}{{ $desc = partial "plain.html" . }}{{ else }}{{ $desc = site.Params.description }}{{ end }}{{ end }}
+{{- with .RawSummary }}{{ $desc = partial "plain.html" . }}{{ else }}{{ with .Description }}{{ $desc = partial "plain.html" . }}{{ else }}{{ $desc = site.Params.description }}{{ end }}{{ end }}
 <meta name="description" content="{{ $desc | truncate 200 }}">
 <meta property="og:title" content="{{ if .IsHome }}{{ site.Title }}{{ else }}{{ $title }}{{ end }}">
 <meta property="og:description" content="{{ $desc | truncate 200 }}">
