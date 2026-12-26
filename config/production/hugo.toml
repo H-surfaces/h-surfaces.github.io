@@ -3,3 +3,8 @@
 # El repositorio debe llamarse exactamente `h-surfaces.github.io` (sitio de organización de GitHub Pages) para que la web salga en la raíz.
 # Si el repositorio tuviera otro nombre (p. ej. `web`), la URL sería https://h-surfaces.github.io/web/ y habría que añadir "web/".
 baseURL = "https://h-surfaces.github.io/"
+
+# Estadísticas de visitas (MintyMetrics en modo hub, sin cookies). Solo en producción: `hugo server` no cuenta visitas.
+# El dominio que se envía (`site=`) sale de baseURL y debe estar dado de alta en el panel. Quitar la línea para desactivarlo.
+[params]
+  analytics = "https://wpd.ugr.es/~ftorralbo/analytics.php"

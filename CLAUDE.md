@@ -8,7 +8,7 @@ contexto, preferencias y trampas conocidas.
 Sitio estático Hugo (≥ 0.169) con tema propio `hlab` (`themes/hlab`) para un grupo de investigación en Análisis
 Geométrico (superficies de curvatura media constante en espacios homogéneos). Todo el contenido y la interfaz, **en inglés**;
 la conversación con la persona usuaria, en español. Estilo formal: Source Serif 4 (texto) + Source Sans 3 (títulos).
-**Ningún recurso externo**: fuentes, iconos, KaTeX (renderizado en servidor con `transform.ToMath`) y JS propios.
+**Ningún recurso externo**: fuentes, iconos, KaTeX (renderizado en servidor con `transform.ToMath`) y JS propios. Única excepción, pedida por la persona usuaria: el script de estadísticas MintyMetrics (`params.analytics`, solo en `config/production/hugo.toml`).
 
 ## Preferencias de trabajo de la persona usuaria
 * Le gusta ver opciones y una recomendación antes de cambios de diseño grandes ("no cambies nada aún, analiza y

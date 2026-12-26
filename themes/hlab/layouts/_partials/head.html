@@ -31,4 +31,6 @@
 {{- /* RSS autodiscovery: the feeds of the site on every page */ -}}
 {{ with site.GetPage "/blog" }}{{ with .OutputFormats.Get "rss" }}<link rel="alternate" type="application/rss+xml" href="{{ .Permalink }}" title="{{ site.Title }} · Blog">{{ end }}{{ end }}
 {{ with site.GetPage "/news" }}{{ with .OutputFormats.Get "rss" }}<link rel="alternate" type="application/rss+xml" href="{{ .Permalink }}" title="{{ site.Title }} · News">{{ end }}{{ end }}
+{{- /* Visit statistics (MintyMetrics hub, no cookies). `params.analytics` is only set in config/production: nothing is loaded in `hugo server`. */ -}}
+{{ with site.Params.analytics }}<script defer src="{{ printf "%s?js&site=%s" . (urls.Parse site.BaseURL).Host }}"></script>{{ end }}
 {{ partial "jsonld.html" . }}

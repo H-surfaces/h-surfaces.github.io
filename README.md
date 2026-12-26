@@ -438,6 +438,13 @@ valida el JSON y las propiedades esperadas de cada página (en `/publications/` 
 * **Visor 3D:** `tools/obj-viewer/viewer.src.js` se empaqueta con `tools/build-viewer.sh` (requiere
   node/npm; three.js r187, licencia MIT).
 
+## Estadísticas de visitas
+
+[MintyMetrics](https://github.com/dobromirdikov/mintymetrics) en modo *hub* (instalado en `wpd.ugr.es`): sin cookies ni almacenamiento en el navegador,
+sin guardar IPs y respetando *Do Not Track* / *Global Privacy Control*. Es el único recurso externo del sitio. La URL está en
+`params.analytics` de `config/production/hugo.toml` (quitarla lo desactiva); en `hugo server` no se carga. El dominio enviado es el del
+`baseURL`, así que si cambia hay que darlo de alta en el panel.
+
 ## Licencia
 
 El contenido de este repositorio (textos, datos y entradas) se publica bajo **Creative Commons Attribution 4.0 International**
