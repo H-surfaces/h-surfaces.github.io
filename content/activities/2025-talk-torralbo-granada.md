@@ -1,6 +1,6 @@
 +++
 # Entry info
-title       = "Topology of minimal surfaces in $\\mathbb{S}^2 \\times \\mathbb{R}$"
+title       = "Topology of minimal surfaces in $\\mathbb{S}^2 \\times \\mathbb{S}^1(r)$"
 summary     = ""  # It will appear in the entry card
 description = ""  # First highlighted paragraph in the entry
 date        = 2025-02-14
@@ -32,4 +32,4 @@ categories  = ["Investigación"]
 
 +++
 
-In this talk we will begin by exploring when a Riemannian manifold admits compact minimal submanifolds. In the simplest affirmative cases we will study which topological types are admissible. We then focus on the Riemannian product $\mathbb{S}^2\times \mathbb{S}(r)$, for $r>0$, where we will show that every compact surface with even Euler characteristic can be minimally embedded. Finally, we will briefly present how to construct such embeddings using the "conjugate Plateau technique".
+In this talk we will begin by exploring when a Riemannian manifold admits compact minimal submanifolds. In the simplest affirmative cases we will study which topological types are admissible. We then focus on the Riemannian product $\mathbb{S}^2\times \mathbb{S}^1(r)$, for $r>0$, where we will show that every compact surface with even Euler characteristic can be minimally embedded. Finally, we will briefly present how to construct such embeddings using the "conjugate Plateau technique".
